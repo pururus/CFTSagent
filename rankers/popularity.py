@@ -17,9 +17,8 @@ class PopularityRanker(BaseRanker):
         scores = Counter({key: 0 for key in corpus})
         for docs in train_qrels.values():
             for doc, relevance in docs.items():
-                if doc not in scores:
-                    raise ValueError('Неизвестный документ')
-                scores[doc] += int(relevance > 0)
+                if relevance > 0:
+                    scores[doc] += 1
         candidates = sorted(scores, key=lambda doc: (-scores[doc], doc))
         self.scores = scores
         self.candidates = candidates

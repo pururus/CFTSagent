@@ -10,11 +10,20 @@ def mse_objective(targets, rows, items, regularization, positive_weight):
     """Посчитать MSE с учётом всех нулей через матрицы Грама."""
     rows = np.asarray(rows, dtype=np.float64)
     items = np.asarray(items, dtype=np.float64)
-    entries = targets.tocoo()
-    predicted = np.einsum('ij,ij->i', rows[entries.row], items[entries.col])
+    entries = targets.tocoo(copy=False)
     squared = np.sum((rows.T @ rows) * (items.T @ items))
-    squared += np.sum(entries.data ** 2 - 2 * entries.data * predicted)
-    squared += (positive_weight - 1) * np.sum((entries.data - predicted) ** 2)
+    correction, positive_error = 0.0, 0.0
+    # Ограничиваем суммарный размер двух временных срезов факторов до 4 МиБ.
+    batch_size = max(1, 256 * 1024 // max(1, rows.shape[1]))
+    for offset in range(0, entries.nnz, batch_size):
+        batch = slice(offset, offset + batch_size)
+        values = entries.data[batch]
+        predicted = np.einsum('ij,ij->i', rows[entries.row[batch]], items[entries.col[batch]])
+        correction += np.sum(values ** 2 - 2 * values * predicted)
+        if positive_weight != 1:
+            positive_error += np.sum((values - predicted) ** 2)
+    squared += correction
+    squared += (positive_weight - 1) * positive_error
     penalty = regularization * (np.sum(rows ** 2) + np.sum(items ** 2))
     return float((max(0.0, squared) + penalty) / np.prod(targets.shape))
 
@@ -26,12 +35,18 @@ def fit_als(targets, factors, epochs, regularization, positive_weight, seed,
     items = rng.normal(0, 0.1, (targets.shape[1], factors))
     rows = np.zeros((targets.shape[0], factors), dtype=np.float64)
     history = []
+    penalty = regularization * np.eye(factors)
 
     def update(matrix, fixed):
-        gram = fixed.T @ fixed + regularization * np.eye(factors)
+        gram = fixed.T @ fixed + penalty
+        if positive_weight == 1:
+            # Все строки имеют общую матрицу системы. Решаем её со всеми правыми частями сразу.
+            return np.linalg.solve(gram, (matrix @ fixed).T).T
         result = np.zeros((matrix.shape[0], factors), dtype=np.float64)
         for row in range(matrix.shape[0]):
             start, end = matrix.indptr[row:row + 2]
+            if start == end:
+                continue
             indices, values = matrix.indices[start:end], matrix.data[start:end]
             selected = fixed[indices]
             system = gram + (positive_weight - 1) * (selected.T @ selected)
@@ -62,20 +77,38 @@ class NegativeSampler:
         self.targets = targets.tocsr()
         self.mode = mode
         self.rng = rng
-        self.n_items = targets.shape[1]
-        self.positives = [set(targets.indices[targets.indptr[r]:targets.indptr[r + 1]])
-                          for r in range(targets.shape[0])]
+        self.n_items = self.targets.shape[1]
+        self.positives = [set(self.targets.indices[start:end])
+                          for start, end in zip(self.targets.indptr[:-1], self.targets.indptr[1:])]
         self.pools = {}
         if mode == 'semantic':
-            for offset in range(0, targets.shape[0], batch_size):
-                scores = row_embeddings[offset:offset + batch_size] @ api_embeddings.T
-                for local, values in enumerate(scores):
-                    row = offset + local
-                    valid = np.ones(self.n_items, dtype=bool)
-                    valid[list(self.positives[row])] = False
-                    ids = np.flatnonzero(valid)
-                    order = np.argsort(values[ids], kind='stable')
-                    self.pools[row] = ids[order[:hard_pool_size]]
+            self.row_embeddings = row_embeddings
+            self.api_embeddings = api_embeddings
+            self.hard_pool_size = hard_pool_size
+            eligible_rows = [row for row, positives in enumerate(self.positives)
+                             if 0 < len(positives) < self.n_items]
+            for offset in range(0, len(eligible_rows), batch_size):
+                batch = eligible_rows[offset:offset + batch_size]
+                scores = row_embeddings[batch] @ api_embeddings.T
+                for row, values in zip(batch, scores):
+                    self.pools[row] = self._semantic_pool(row, values)
+
+    def _semantic_pool(self, row: int, values: NDArray[np.floating]) -> NDArray[np.intp]:
+        valid = np.ones(self.n_items, dtype=bool)
+        valid[list(self.positives[row])] = False
+        ids = np.flatnonzero(valid)
+        count = len(ids[:self.hard_pool_size])
+        if count == 0:
+            return ids[:0]
+        scores = values[ids]
+        if count < len(ids):
+            threshold = np.partition(scores, count - 1)[count - 1]
+            lower = np.flatnonzero(scores < threshold)
+            # На границе пула при равенстве берём API с меньшим индексом.
+            tied = np.flatnonzero(scores == threshold)[:count - len(lower)]
+            selected = np.concatenate((lower, tied))
+            ids, scores = ids[selected], scores[selected]
+        return ids[np.argsort(scores, kind='stable')]
 
     def sample(self, row: int) -> int | None:
         """Вернуть индекс отрицательного train API или None, если их нет."""
@@ -83,13 +116,18 @@ class NegativeSampler:
         if len(positives) == self.n_items:
             return None
         if self.mode == 'semantic':
+            if row not in self.pools:
+                # Строку без позитивов запрашивают только при прямом вызове sample.
+                values = (self.row_embeddings[row:row + 1] @ self.api_embeddings.T)[0]
+                self.pools[row] = self._semantic_pool(row, values)
             return int(self.rng.choice(self.pools[row]))
         for _ in range(32):
             candidate = int(self.rng.integers(self.n_items))
             if candidate not in positives:
                 return candidate
-        available = np.array([i for i in range(self.n_items) if i not in positives])
-        return int(self.rng.choice(available))
+        if row not in self.pools:
+            self.pools[row] = np.array([i for i in range(self.n_items) if i not in positives])
+        return int(self.rng.choice(self.pools[row]))
 
 
 def fit_gradient(targets, row_embeddings, api_embeddings, *, projected,

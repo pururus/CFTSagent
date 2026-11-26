@@ -172,6 +172,7 @@ class CFBaseRanker(BaseRanker):
             )
         if not np.isfinite(left).all() or not np.isfinite(items).all():
             raise ValueError('Неконечные факторы после обучения')
+        self._neutralize_untrained_bpr_rows(left, targets)
         # Публикуем новое состояние после успешной подготовки и оптимизации.
         self.query_ids_, self.api_ids_ = query_ids, api_ids
         self.query_embeddings_, self.row_embeddings_ = embeddings, row_embeddings
@@ -180,6 +181,13 @@ class CFBaseRanker(BaseRanker):
         self.loss_history_ = history
         self._fitted = True
         self.prepare_candidates(corpus)
+
+    def _neutralize_untrained_bpr_rows(self, factors: NDArray[np.floating],
+                                       targets: sparse.csr_matrix) -> None:
+        if self.config['loss'] == 'bpr' and self.variant != 'projected':
+            # Без позитивно-негативных пар у строки нет обученного направления.
+            positives = np.diff(targets.indptr)
+            factors[(positives == 0) | (positives == targets.shape[1])] = 0
 
     def _require_fit(self) -> None:
         if not self._fitted:
@@ -260,7 +268,7 @@ class CFBaseRanker(BaseRanker):
             metadata = json.loads((path / 'model.json').read_text(encoding='utf-8'))
             if metadata['version'] != 1 or metadata['variant'] != self.variant:
                 raise ValueError('Несовместимая версия или вариант CF')
-            candidate = type(self)(encoder=self._embedder.encoder, **metadata['config'])
+            candidate = type(self)(encoder=self._embedder._injected_encoder, **metadata['config'])
             with np.load(path / 'factors.npz', allow_pickle=False) as data:
                 arrays = {name: data[name].copy() for name in data.files}
             for name in ('query_embeddings', 'row_embeddings', 'left_factors',
@@ -297,6 +305,7 @@ class CFBaseRanker(BaseRanker):
             targets.check_format(full_check=True)
             if (targets.data <= 0).any():
                 raise ValueError('Неверные позитивные взаимодействия')
+            candidate._neutralize_untrained_bpr_rows(left, targets)
             history = metadata['loss_history']
             if not isinstance(history, list) or len(history) != candidate.config['epochs'] or not all(isinstance(v, (float, int)) and math.isfinite(v) for v in history):
                 raise ValueError('Неверная история обучения')

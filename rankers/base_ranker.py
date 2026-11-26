@@ -41,8 +41,12 @@ class BaseRanker(ABC):
                 if type(request_id) is not int or not 0 <= request_id < 2**63 or not isinstance(docs, Mapping):
                     raise ValueError('Недопустимый Request_id или qrels')
                 for api_id, relevance in docs.items():
-                    if type(api_id) is not int or api_id not in corpus or isinstance(relevance, bool) or not isinstance(relevance, (int, float)) or not math.isfinite(relevance):
+                    if (type(api_id) is not int or not 0 <= api_id < 2**63
+                            or isinstance(relevance, bool) or not isinstance(relevance, (int, float))
+                            or not math.isfinite(relevance)):
                         raise ValueError('Недопустимая связь qrels')
+                    if relevance > 0 and api_id not in corpus:
+                        raise ValueError('API_id позитивной связи отсутствует в train-корпусе')
 
     @abstractmethod
     def __init__(self, **kwargs: Any) -> None:
@@ -55,8 +59,8 @@ class BaseRanker(ABC):
 
         Popularity считает связи; BM25 строит индекс; zero-shot BGE
         кодирует документы без обучения весов. BM25 и BGE могут
-        игнорировать train_qrels. Пустой корпус допустим. Неизвестный
-        ID документа в qrels вызывает ValueError. Входы не изменяются.
+        игнорировать train_qrels. Пустой корпус допустим. ID API позитивной
+        связи должен присутствовать в train-корпусе. Входы не изменяются.
         CF использует train_queries с текстами только тренировочных запросов.
         Бейзлайны могут игнорировать train_queries.
         """

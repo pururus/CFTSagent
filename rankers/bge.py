@@ -1,6 +1,7 @@
 """Семантический ранжировщик на замороженном локальном энкодере."""
 import json
 import numpy as np
+from collections.abc import Sequence
 from pathlib import Path
 from numpy.typing import ArrayLike, NDArray
 from .base_ranker import BaseRanker, Corpus, Encoder, ModelPath, Qrels, Queries
@@ -14,6 +15,7 @@ class ZeroShotBGERanker(BaseRanker):
         self.model_path, self.revision = str(model_path) if model_path else None, revision
         self.query_instruction, self.max_length, self.batch_size = query_instruction, max_length, batch_size
         self.device = device
+        self._injected_encoder = encoder
         self.encoder, self.vectors = encoder, None
 
     def _encoder(self) -> Encoder:
@@ -51,36 +53,119 @@ class ZeroShotBGERanker(BaseRanker):
         norm = np.linalg.norm(scaled, axis=0, keepdims=True)
         return np.divide(scaled, norm, out=np.zeros_like(scaled), where=norm != 0)
 
-    def _encode_corpus(self, corpus: Corpus, dimension: int = 0) -> tuple[NDArray[np.int64], NDArray[np.float64]]:
-        ids = np.array(list(corpus), dtype=np.int64)
-        batches = []
-        for offset in range(0, len(ids), self.batch_size):
-            texts = [corpus[int(key)]['description'] for key in ids[offset:offset + self.batch_size]]
-            encoded = self._encoder().encode(texts)
-            if not hasattr(encoded, '__len__'):
-                encoded = list(encoded)
-            matrix = self._normalize_rows(encoded)
-            if len(matrix) != len(texts):
-                raise ValueError('Неверное число векторов')
-            if dimension and matrix.shape[1] != dimension:
+    def _encode(self, texts: list[str]) -> NDArray[np.float64]:
+        encoded = self._encoder().encode(texts)
+        if not hasattr(encoded, '__len__'):
+            encoded = list(encoded)
+        matrix = self._normalize_rows(encoded)
+        if len(matrix) != len(texts):
+            raise ValueError('Неверное число векторов')
+        return matrix
+
+    def _build_vectors(self, rows: Sequence[str | NDArray[np.float64]], dimension: int = 0) -> NDArray[np.float64]:
+        if not rows:
+            return np.empty((0, dimension), dtype=np.float64)
+
+        pending = []
+        vectors = np.empty((len(rows), dimension), dtype=np.float64) if dimension else None
+        for index, row in enumerate(rows):
+            if isinstance(row, str):
+                pending.append((index, row))
+            else:
+                if vectors is None:
+                    vectors = np.empty((len(rows), len(row)), dtype=np.float64)
+                vectors[index] = row
+
+        for offset in range(0, len(pending), self.batch_size):
+            indices, texts = zip(*pending[offset:offset + self.batch_size])
+            batch = self._encode(list(texts))
+            if vectors is None:
+                vectors = np.empty((len(rows), batch.shape[1]), dtype=np.float64)
+            if vectors.shape[1] != batch.shape[1]:
                 raise ValueError('Несогласованные размерности')
-            dimension = matrix.shape[1]
-            batches.append(matrix)
-        matrix = np.concatenate(batches) if batches else np.empty((0, dimension), dtype=np.float64)
-        return ids, matrix
+            vectors[list(indices)] = batch
+        return vectors
+
+    def _set_train_vectors(self, ids: NDArray[np.int64], vectors: NDArray[np.float64],
+                           descriptions: dict[int, str] | None = None) -> None:
+        self.api_ids_, self.vectors = ids, vectors
+        self.candidate_ids_ = ids
+        self._train_rows = {(identifier, text): index
+                            for index, (identifier, text) in enumerate((descriptions or {}).items())}
+        self._candidate_descriptions = descriptions
+        self._candidate_train_rows = None
+        self._extra_rows = {}
+        self._extra_vectors = np.empty((0, vectors.shape[1]), dtype=np.float64)
 
     def fit(self, corpus: Corpus, train_qrels: Qrels, *, train_queries: Queries | None = None) -> None:
         self.validate_input(corpus, train_qrels)
-        ids, vectors = self._encode_corpus(corpus)
-        self.api_ids_, self.vectors = ids, vectors
-        self.candidate_ids_, self.candidates = ids, vectors
+        descriptions = {identifier: data['description'] for identifier, data in corpus.items()}
+        ids = np.array(list(descriptions), dtype=np.int64)
+        self._set_train_vectors(ids, self._build_vectors(list(descriptions.values())), descriptions)
 
     def prepare_candidates(self, corpus: Corpus) -> None:
         if self.vectors is None:
             raise RuntimeError('Модель не подготовлена')
         self.validate_input(corpus)
-        ids, vectors = self._encode_corpus(corpus, self.vectors.shape[1])
-        self.candidate_ids_, self.candidates = ids, vectors
+        descriptions = {identifier: data['description'] for identifier, data in corpus.items()}
+        ids = np.array(list(descriptions), dtype=np.int64)
+        if descriptions == self._candidate_descriptions and np.array_equal(ids, self.candidate_ids_):
+            return
+
+        train_rows = np.full(len(ids), -1, dtype=np.intp)
+        extra_rows = {}
+        extra_data = []
+        for index, key in enumerate(descriptions.items()):
+            train_row = self._train_rows.get(key)
+            if train_row is not None:
+                train_rows[index] = train_row
+                continue
+            previous_row = self._extra_rows.get(key)
+            extra_rows[key] = len(extra_data)
+            extra_data.append(key[1] if previous_row is None else self._extra_vectors[previous_row])
+
+        extra_vectors = self._build_vectors(extra_data, self.vectors.shape[1])
+        self.candidate_ids_ = ids
+        self._candidate_descriptions = descriptions
+        self._candidate_train_rows = train_rows
+        self._extra_rows, self._extra_vectors = extra_rows, extra_vectors
+
+    @property
+    def candidates(self) -> NDArray[np.float64]:
+        """Эмбеддинги в порядке candidate_ids_; сборка нужна только при чтении."""
+        if self._candidate_train_rows is None:
+            return self.vectors
+        known = self._candidate_train_rows >= 0
+        if not known.any():
+            return self._extra_vectors
+        vectors = np.empty((len(known), self.vectors.shape[1]), dtype=np.float64)
+        vectors[known] = self.vectors[self._candidate_train_rows[known]]
+        vectors[~known] = self._extra_vectors
+        return vectors
+
+    def _candidate_scores(self, query: NDArray[np.float64]) -> NDArray[np.float64]:
+        def dot(vectors: NDArray[np.float64]) -> NDArray[np.float64]:
+            # Один порядок суммирования для строк из обеих матриц сохраняет ничьи.
+            return np.einsum('ij,j->i', vectors, query)
+
+        if self._candidate_train_rows is None:
+            return dot(self.vectors)
+        known = self._candidate_train_rows >= 0
+        if not known.any():
+            return dot(self._extra_vectors)
+
+        positions = np.flatnonzero(known)
+        train_rows = self._candidate_train_rows[known]
+        scores = np.empty(len(known), dtype=np.float64)
+        if 2 * len(train_rows) >= len(self.vectors):
+            scores[positions] = dot(self.vectors)[train_rows]
+        else:
+            # Для небольшого подмножества ограничиваем размер временной выборки.
+            for offset in range(0, len(train_rows), 1024):
+                batch = slice(offset, offset + 1024)
+                scores[positions[batch]] = dot(self.vectors[train_rows[batch]])
+        scores[~known] = dot(self._extra_vectors)
+        return scores
 
     def predict(self, query: str, top_k: int) -> list[int]:
         if self.vectors is None:
@@ -89,15 +174,14 @@ class ZeroShotBGERanker(BaseRanker):
             raise ValueError('Недопустимый top_k')
         if not top_k or not len(self.candidate_ids_):
             return []
-        scores = np.zeros(len(self.candidate_ids_), dtype=np.float64)
         if query:
-            encoded = self._encoder().encode([self.query_instruction + query])
-            if not hasattr(encoded, '__len__'):
-                encoded = list(encoded)
-            matrix = self._normalize_rows(encoded)
-            if matrix.shape != (1, self.candidates.shape[1]):
+            matrix = self._encode([self.query_instruction + query])
+            dimension = self.vectors.shape[1] or self._extra_vectors.shape[1]
+            if matrix.shape[1] != dimension:
                 raise ValueError('Несогласованные размерности')
-            scores = self.candidates @ matrix[0]
+            scores = self._candidate_scores(matrix[0])
+        else:
+            scores = np.zeros(len(self.candidate_ids_), dtype=np.float64)
         order = np.lexsort((self.candidate_ids_, -scores))[:top_k]
         return self.candidate_ids_[order].tolist()
 
@@ -114,7 +198,7 @@ class ZeroShotBGERanker(BaseRanker):
             data = json.loads((Path(path) / 'model.json').read_text(encoding='utf-8'))
             if data['version'] != 2 or data['type'] != 'bge' or not isinstance(data['vectors'], list):
                 raise ValueError('Неверное состояние')
-            candidate = ZeroShotBGERanker(data['model_path'], data['revision'], data['query_instruction'], data['max_length'], data['batch_size'], self.encoder, data.get('device', 'cuda'))
+            candidate = ZeroShotBGERanker(data['model_path'], data['revision'], data['query_instruction'], data['max_length'], data['batch_size'], self._injected_encoder, data.get('device', 'cuda'))
             if candidate.encoder is None and (not candidate.model_path or not Path(candidate.model_path).is_dir()):
                 raise FileNotFoundError('Локальные веса не найдены')
             pairs = data['vectors']
@@ -125,8 +209,7 @@ class ZeroShotBGERanker(BaseRanker):
             if len(np.unique(ids)) != len(ids):
                 raise ValueError('Повтор ID')
             vectors = self._normalize_rows([pair[1] for pair in pairs]) if pairs else np.empty((0, 0))
-            candidate.api_ids_, candidate.vectors = ids, vectors
-            candidate.candidate_ids_, candidate.candidates = ids, vectors
+            candidate._set_train_vectors(ids, vectors)
         except (KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError('Неверное состояние') from exc
         self.__dict__.update(candidate.__dict__)
