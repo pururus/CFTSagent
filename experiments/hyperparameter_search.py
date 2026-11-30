@@ -4,7 +4,6 @@ from collections import Counter, defaultdict
 from contextlib import contextmanager, nullcontext
 from copy import copy
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from functools import partial
 import hashlib
 from itertools import product
@@ -15,7 +14,6 @@ import resource
 import sys
 from time import perf_counter
 import unicodedata
-from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -586,7 +584,7 @@ def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=6
                              bootstrap_seed)
 
 
-def _filter_source_duplicates(data, targets, threshold):
+def _filter_source_duplicates(data, targets, threshold, *, dataset_name='ToolBench'):
     if not 0 < threshold <= 1:
         raise ValueError('Порог дубликатов для переноса должен быть в интервале (0, 1]')
     source_texts = [
@@ -613,24 +611,26 @@ def _filter_source_duplicates(data, targets, threshold):
                    if request_id not in excluded[name]}
         qrels = {request_id: target.qrels.get('test', {}).get(request_id, {}) for request_id in queries}
         if not any(rel > 0 for links in qrels.values() for rel in links.values()):
-            raise ValueError(f'ToolBench {name}: в test нет запросов с позитивами после фильтрации дубликатов')
+            raise ValueError(f'После фильтрации дубликатов в {dataset_name} {name} нет запросов с позитивами')
         filtered[name] = Dataset(target.corpus, {'test': queries}, {'test': qrels})
     return filtered, excluded
 
 
 def run_transfer(data, trials, validation, targets, output, *, hybrid_selection, weights, device,
                  seed=67, bootstrap_seed=68, verbose=False, cache_dir=DEFAULT_EMBEDDING_CACHE,
-                 knn_batch_size=128, duplicate_threshold=.9):
-    """Оценить допустимые конфигурации ToolLens на полных каталогах ToolBench test.
+                 knn_batch_size=128, duplicate_threshold=.9, winners_only=False,
+                 dataset_name='ToolBench'):
+    """Оценить конфигурации ToolLens на полных каталогах целевых test-сплитов.
 
-    Каталоги в targets уже сопоставлены с ToolLens через align_target. Результаты
-    validation заранее определяют набор конфигураций, победителей и состав гибридов.
+    Каталоги ToolBench уже сопоставлены с ToolLens через align_target. Для ToolLens
+    test используется исходный каталог. При winners_only оцениваются только
+    победители validation. Состав гибридов также определяется до оценки.
     Целевые запросы из общих с ToolLens train или validation групп дубликатов исключаются.
     """
     valid_ids = set(validation['trials'].loc[lambda table: table['status'].eq('ok'), 'trial_id'])
     trials = [trial for trial in trials if trial.trial_id in valid_ids]
     if not valid_ids or not data.queries.get('train') or not targets:
-        raise ValueError('Для переноса нужны допустимые конфигурации, ToolLens train и группы ToolBench')
+        raise ValueError(f'Для оценки нужны допустимые конфигурации, ToolLens train и цели {dataset_name}')
     if {trial.trial_id for trial in trials} != valid_ids:
         raise ValueError('Сетка переноса должна включать все допустимые конфигурации validation')
 
@@ -638,13 +638,26 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
     frozen_ids = set(frozen.values())
     if frozen_ids - valid_ids:
         raise ValueError('Выбор на validation содержит недопустимые конфигурации')
+    if winners_only:
+        if not frozen_ids:
+            raise ValueError('Для оценки победителей нужны результаты выбора на validation')
+        trials = [trial for trial in trials if trial.trial_id in frozen_ids]
     components = ({hybrid_selection['bge_model']: hybrid_selection['bge'], **hybrid_selection['cf']}
                   if hybrid_selection is not None else {})
     if any(frozen.get(name) != identifier for name, identifier in components.items()):
         raise ValueError('Компоненты гибридов должны совпадать с выбором на validation')
     component_ids = set(components.values())
 
-    targets, excluded_duplicates = _filter_source_duplicates(data, targets, duplicate_threshold)
+    if dataset_name == 'ToolLens':
+        source_ids = set(data.queries.get('train', {})) | set(data.queries.get('val', {}))
+        for name, target in targets.items():
+            if source_ids.intersection(target.queries.get('test', {})):
+                raise ValueError(f'ID запросов ToolLens {name} пересекаются с train или validation')
+            if target.corpus != data.corpus:
+                raise ValueError(f'Для ToolLens {name} нужен полный исходный каталог API')
+
+    targets, excluded_duplicates = _filter_source_duplicates(
+        data, targets, duplicate_threshold, dataset_name=dataset_name)
     groups, max_neighbors, needs_weights, checkpoint_key = _grid_groups(
         trials, weights, cache_dir, knn_batch_size)
     history = {api for links in data.qrels['train'].values() for api, rel in links.items() if rel > 0}
@@ -658,8 +671,9 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
     output.mkdir(parents=True)
     manifest = dict(seed=seed, bootstrap_seed=bootstrap_seed, device=device, weights=str(weights),
                     checkpoint_key=checkpoint_key, groups=list(targets), fit_split='ToolLens train',
-                    selection_split='ToolLens validation', evaluation_split='ToolBench test',
-                    selection=SELECTION, planned_trials=len(trials), planned_fits=len(groups),
+                    selection_split='ToolLens validation', evaluation_split=f'{dataset_name} test',
+                    selection=SELECTION, winners_only=winners_only,
+                    planned_trials=len(trials), planned_fits=len(groups),
                     embedding_cache=str(cache_dir) if cache_dir is not None else None,
                     knn_batch_size=knn_batch_size, memory='process_peak_rss_bytes',
                     duplicate_threshold=duplicate_threshold,
