@@ -20,7 +20,7 @@ class FamilyQueryKNNCFRanker(CFBaseRanker):
         super().__init__(**kwargs)
         if clustering not in {'kmeans', 'minibatch_kmeans', 'dbscan'}:
             raise ValueError('Неизвестный метод кластеризации')
-        if aggregation not in {'binary', 'frequency'} or count_transform not in {'count', 'log1p', 'sqrt'}:
+        if aggregation not in {'binary', 'frequency'} or count_transform not in {'count', 'log1p', 'sqrt', 'square'}:
             raise ValueError('Неизвестная агрегация или функция количества')
         if type(n_families) is not int or n_families < 1 or type(min_samples) is not int or min_samples < 1:
             raise ValueError('Размеры кластеризации должны быть положительными целыми')
@@ -58,6 +58,8 @@ class FamilyQueryKNNCFRanker(CFBaseRanker):
             targets.data = np.log1p(targets.data)
         elif cfg['count_transform'] == 'sqrt':
             targets.data = np.sqrt(targets.data)
+        elif cfg['count_transform'] == 'square':
+            targets.data = targets.data ** 2
         sizes = np.asarray(membership.sum(axis=1)).ravel()
         centroids = self._normalized((membership @ embeddings) / sizes[:, None])
         return targets, centroids, labels.astype(np.int64)

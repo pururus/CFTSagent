@@ -91,23 +91,25 @@ def _best_model(curves, method):
                               ascending=[False, False, False, True]).iloc[0]["model"]
 
 
-def plot_run_results(run, groups=("G1", "G2", "G3")):
+def plot_run_results(run, groups=("G1", "G2", "G3"), *, reference_run=None, label=""):
     """Построить графики Family и четыре сравнения из сохранённых CSV запуска.
 
     Для старых запусков без общей validation-таблицы Query/Projected выбираются
     описательно по ToolLens test. На ToolBench применяется тот же выбор.
-    Источник выбора записывается в model_groups_selected.csv.
+    Источник выбора записывается в model_groups_selected.csv. Для переноса
+    reference_run задаёт предыдущий прогон с валидацией и сводкой ToolLens.
     """
     run = Path(run)
-    validation = run / "ToolLens" / "validation"
+    selection_run = run if reference_run is None else Path(reference_run)
+    validation = selection_run / "ToolLens" / "validation"
     ranking_path = validation / "validation_ranking.csv"
     selected_family = pd.read_csv(ranking_path, nrows=3)["model"].tolist() if ranking_path.is_file() else []
     test_outputs = {
-        "ToolLens test": run / "ToolLens" / "test",
-        **{f"ToolBench {group} test": run / "ToolBench" / group for group in groups},
+        **({"ToolLens test": run / "ToolLens" / "test"} if reference_run is None else {}),
+        **{f"ToolBench {group} test{label}": run / "ToolBench" / group for group in groups},
     }
     family_outputs = {
-        "ToolLens validation": validation,
+        **({"ToolLens validation": validation} if reference_run is None else {}),
         **{context: directory / "family" for context, directory in test_outputs.items()},
     }
     for context, directory in family_outputs.items():
@@ -121,7 +123,7 @@ def plot_run_results(run, groups=("G1", "G2", "G3")):
     selection_path = validation / "comparison" / "curves.csv"
     selection_split = "ToolLens val"
     if not selection_path.is_file():
-        selection_path = run / "ToolLens" / "test" / "comparison" / "curves.csv"
+        selection_path = selection_run / "ToolLens" / "test" / "comparison" / "curves.csv"
         selection_split = "ToolLens test (описательное сравнение)"
     records = []
     if selection_path.is_file():

@@ -150,20 +150,21 @@ def family_neighbors(model, data, split='val', max_neighbors=10):
 
 
 def family_validation_summary(model, data, name, neighbors, cache, split='val',
-                              artifact_dir=None, reference=None):
+                              artifact_dir=None, reference=None, *, candidate_factors=None):
     """Ранжировать кандидатов с готовыми соседями и усреднить метрики."""
     from experiments.evaluation import metric_matrix
 
     started = perf_counter()
     query_ids, rows, similarities = cache
-    rankings = []
-    known = model.candidate_indices_ >= 0
-    known_factors = model.item_factors_[model.candidate_indices_[known]]
-    if not known.any():
-        ranking = model.candidate_ids_[:20].tolist()
-        rankings = [ranking] * len(query_ids)
+    if candidate_factors is not None:
+        rankings = _dense_family_rankings(model, rows, similarities, neighbors, candidate_factors)
     else:
-        rankings = _family_rankings(model, rows, similarities, neighbors, known, known_factors)
+        known = model.candidate_indices_ >= 0
+        if known.any():
+            known_factors = model.item_factors_[model.candidate_indices_[known]]
+            rankings = _family_rankings(model, rows, similarities, neighbors, known, known_factors)
+        else:
+            rankings = [model.candidate_ids_[:20].tolist()] * len(query_ids)
     values = metric_matrix(rankings, [data.qrels[split][key] for key in query_ids], kmax=20)
     if artifact_dir is not None:
         _save_family_artifacts(model, name, neighbors, split, query_ids, rankings,
@@ -246,7 +247,26 @@ def _family_rankings(model, rows, similarities, neighbors, known, known_factors)
     return rankings
 
 
-def evaluate_family_grid(grid, data, split='test', artifact_dir=None, reference=None):
+def _dense_family_rankings(model, rows, similarities, neighbors, candidate_factors):
+    """Пакетная оценка Family, когда факторы есть для всего каталога."""
+    from experiments.api_neighbors import top_scores
+
+    weights = np.maximum(similarities[:, :neighbors], 0)
+    if model.config['neighbor_weighting'] == 'uniform':
+        weights.fill(1)
+    weights[weights.sum(axis=1) == 0] = 1
+    weights /= weights.sum(axis=1, keepdims=True)
+    row_factors = model.left_factors_[model.query_rows_[rows[:, :neighbors]]]
+    query_factors = np.einsum('qn,qnf->qf', weights, row_factors)
+    rankings = []
+    for start in range(0, len(query_factors), 128):
+        scores = query_factors[start:start + 128] @ candidate_factors.T
+        rankings.extend(top_scores(row, model.candidate_ids_, 20) for row in scores)
+    return rankings
+
+
+def evaluate_family_grid(grid, data, split='test', artifact_dir=None, reference=None, *,
+                         candidate_factors=None):
     """Оценить всю замороженную сетку Family CF с общими соседями без fit."""
     if not grid or not data.queries.get(split):
         raise ValueError('Нужны обученная сетка и непустой split')
@@ -257,10 +277,11 @@ def evaluate_family_grid(grid, data, split='test', artifact_dir=None, reference=
     curves = []
     for fit_id, model in grid.items():
         model.prepare_candidates(data.corpus)
+        factors = candidate_factors(model) if candidate_factors is not None else None
         for neighbors in FAMILY_NEIGHBORS:
             curves.append(family_validation_summary(
                 model, data, f'{fit_id} | n={neighbors}', neighbors, cache, split=split,
-                artifact_dir=artifact_dir, reference=reference))
+                artifact_dir=artifact_dir, reference=reference, candidate_factors=factors))
     return pd.concat(curves, ignore_index=True)
 
 

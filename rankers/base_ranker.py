@@ -86,6 +86,10 @@ class BaseRanker(ABC):
         """
         raise NotImplementedError
 
+    def score_candidates(self, query: str) -> dict[int, float]:
+        """Вернуть исходные оценки для каждого API текущего каталога."""
+        raise NotImplementedError(f'{type(self).__name__} не возвращает оценки кандидатов')
+
     @abstractmethod
     def save(self, path: ModelPath) -> None:
         """Сохранить подготовленное состояние в новый каталог path.

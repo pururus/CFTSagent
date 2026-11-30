@@ -36,6 +36,11 @@ class PopularityRanker(BaseRanker):
             raise ValueError('Недопустимый top_k')
         return self.candidates[:top_k]
 
+    def score_candidates(self, query: str) -> dict[int, float]:
+        if self.scores is None:
+            raise RuntimeError('Модель не подготовлена')
+        return {doc: float(self.scores[doc]) for doc in self.candidates}
+
     def save(self, path: ModelPath) -> None:
         if self.scores is None:
             raise RuntimeError('Модель не подготовлена')

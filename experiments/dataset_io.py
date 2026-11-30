@@ -2,10 +2,13 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+import hashlib
+from importlib.metadata import version
 import json
 from io import BytesIO
 from pathlib import Path
 import subprocess
+from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -137,27 +140,149 @@ class CachedEncoder:
     """
 
     def __init__(self, encoder, batch_size=32):
-        self.encoder = encoder
+        self._encoder = encoder
+        self._load_encoder = None
+        self._cache_dir = None
+        self._cache_rows = {}
+        self._cache_mtime = None
+        self._loaded_shards = set()
         self.batch_size = batch_size
         self.cache = {}
         self.dimension = 0
 
+    @property
+    def encoder(self):
+        if self._encoder is None and self._load_encoder is not None:
+            self._encoder = self._load_encoder()
+        return self._encoder
+
+    @encoder.setter
+    def encoder(self, encoder):
+        self._encoder = encoder
+
+    @staticmethod
+    def checkpoint_key(path):
+        """Учесть содержимое файлов весов, токенизатора и настроек модели."""
+        root = Path(path)
+        if not root.is_dir():
+            raise FileNotFoundError(root)
+        digest = hashlib.sha256()
+        for file in sorted(root.rglob('*')):
+            relative = file.relative_to(root)
+            if not file.is_file() or {'.cache', '.git'}.intersection(relative.parts):
+                continue
+            with file.open('rb') as source:
+                digest.update(relative.as_posix().encode('utf-8', 'surrogatepass'))
+                digest.update(b'\0')
+                digest.update(hashlib.file_digest(source, 'sha256').digest())
+        return digest.hexdigest()
+
     @classmethod
-    def from_local(cls, path, device="cpu", batch_size=32, max_length=512):
-        from sentence_transformers import SentenceTransformer
+    def from_local(cls, path, device="cpu", batch_size=32, max_length=512, *,
+                   cache_dir=None, checkpoint_key=None):
+        path = Path(path).resolve()
 
-        encoder = SentenceTransformer(str(path), device=device, local_files_only=True)
-        encoder.max_seq_length = max_length
-        return cls(encoder, batch_size=batch_size)
+        def load_encoder():
+            from sentence_transformers import SentenceTransformer
 
-    def encode(self, texts):
+            encoder = SentenceTransformer(str(path), device=device, local_files_only=True)
+            encoder.max_seq_length = max_length
+            return encoder
+
+        cached = cls(None, batch_size=batch_size)
+        cached._load_encoder = load_encoder
+        if cache_dir is not None:
+            import torch
+
+            if hasattr(torch.backends, 'fp32_precision'):
+                precision = (torch.backends.fp32_precision, torch.backends.cuda.matmul.fp32_precision,
+                             getattr(getattr(torch.backends.mkldnn, 'matmul', None), 'fp32_precision', None))
+            else:
+                precision = torch.get_float32_matmul_precision()
+            identity = (2, checkpoint_key or cls.checkpoint_key(path), max_length, str(device),
+                        str(torch.get_default_dtype()), precision,
+                        *(version(name) for name in ('sentence-transformers', 'transformers', 'torch')))
+            namespace = hashlib.sha256(json.dumps(identity).encode('utf-8')).hexdigest()
+            cached._cache_dir = Path(cache_dir) / namespace
+        return cached
+
+    def _check_vectors(self, texts, vectors):
+        if (vectors.ndim != 2 or len(vectors) != len(texts) or vectors.shape[1] == 0
+                or (self.dimension and vectors.shape[1] != self.dimension)
+                or not np.isfinite(vectors).all()):
+            raise ValueError('Энкодер вернул некорректные векторы')
+
+    def _remember(self, texts, vectors):
+        self.dimension = vectors.shape[1]
+        self.cache.update(zip(texts, vectors.copy()))
+
+    def _encode_batch(self, texts, size):
+        options = {} if self._load_encoder is None else {'batch_size': size, 'show_progress_bar': False}
+        vectors = np.asarray(self.encoder.encode(texts, **options), dtype=np.float32)
+        self._check_vectors(texts, vectors)
+        return vectors
+
+    def _read_shards(self):
+        mtime = self._cache_dir.stat().st_mtime_ns
+        if mtime == self._cache_mtime:
+            return
+        for path in sorted(self._cache_dir.glob('*.npz')):
+            if path.name in self._loaded_shards:
+                continue
+            with np.load(path, allow_pickle=False) as shard:
+                keys, vectors = shard['keys'], shard['vectors']
+            if keys.ndim != 1 or not len(keys) or keys.dtype != np.dtype('V32'):
+                raise ValueError(f'Некорректные ключи кэша эмбеддингов в {path}')
+            if vectors.dtype != np.dtype('float32'):
+                raise ValueError(f'Некорректный тип эмбеддингов в {path}')
+            self._check_vectors(keys, vectors)
+            self.dimension = vectors.shape[1]
+            self._cache_rows.update((key.tobytes(), vector) for key, vector in zip(keys, vectors, strict=True))
+            self._loaded_shards.add(path.name)
+        self._cache_mtime = mtime
+
+    def _fill_disk_cache(self, missing, size):
+        from fcntl import LOCK_EX, flock
+
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
+        keys = {hashlib.sha256(text.encode('utf-8', 'surrogatepass')).digest(): text for text in missing}
+        with (self._cache_dir / '.lock').open('ab') as lock:
+            # Повторное чтение под блокировкой исключает двойное кодирование между ядрами.
+            flock(lock, LOCK_EX)
+            self._read_shards()
+            self.cache.update((text, self._cache_rows[key])
+                              for key, text in keys.items() if key in self._cache_rows)
+            pending = {key: text for key, text in keys.items() if text not in self.cache}
+            if not pending:
+                return
+            texts = list(pending.values())
+            blocks = [self._encode_batch(texts[start:start + size], size)
+                      for start in range(0, len(texts), size)]
+            vectors = np.concatenate(blocks)
+            self._check_vectors(texts, vectors)
+            shard = self._cache_dir / uuid4().hex
+            temporary = shard.with_suffix('.tmp')
+            with temporary.open('xb') as target:
+                np.savez(target, keys=np.asarray(list(pending), dtype='V32'), vectors=vectors)
+            published = temporary.rename(shard.with_suffix('.npz'))
+            self._loaded_shards.add(published.name)
+            self._cache_mtime = self._cache_dir.stat().st_mtime_ns
+            self.dimension = vectors.shape[1]
+            self._cache_rows.update(zip(pending, vectors, strict=True))
+            self.cache.update(zip(texts, vectors, strict=True))
+
+    def encode(self, texts, *, batch_size=None):
+        size = self.batch_size if batch_size is None else batch_size
+        if type(size) is not int or size < 1:
+            raise ValueError('Размер батча должен быть положительным целым')
         texts = list(texts)
         missing = list(dict.fromkeys(text for text in texts if text not in self.cache))
-        for start in range(0, len(missing), self.batch_size):
-            batch = missing[start:start + self.batch_size]
-            vectors = np.asarray(self.encoder.encode(batch), dtype=np.float32)
-            self.dimension = vectors.shape[1]
-            self.cache.update(zip(batch, vectors.copy()))
+        if missing and self._cache_dir is not None:
+            self._fill_disk_cache(missing, size)
+        else:
+            for start in range(0, len(missing), size):
+                batch = missing[start:start + size]
+                self._remember(batch, self._encode_batch(batch, size))
         if not texts:
             return np.empty((0, self.dimension), dtype=np.float32)
         return np.stack([self.cache[text] for text in texts])

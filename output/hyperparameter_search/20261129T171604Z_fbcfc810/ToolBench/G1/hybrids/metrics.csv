@@ -1,0 +1,73 @@
+model,metric,k,value
+Projected BGE,Recall,3,0.19532111899133128
+Projected BGE,Recall,5,0.25019736865996234
+Projected BGE,Recall,10,0.32960511742255016
+Projected BGE,Recall,20,0.4138304227357057
+Projected BGE,NDCG,3,0.2770845333302013
+Projected BGE,NDCG,5,0.2792985930703596
+Projected BGE,NDCG,10,0.29602178688017144
+Projected BGE,NDCG,20,0.3300563366143847
+Projected BGE,FullCoverage,3,0.06863417982155114
+Projected BGE,FullCoverage,5,0.09917638984214139
+Projected BGE,FullCoverage,10,0.15191031800503318
+Projected BGE,FullCoverage,20,0.213452299245024
+Projected BGE + Family CF,Recall,3,0.19532111899133128
+Projected BGE + Family CF,Recall,5,0.25019736865996234
+Projected BGE + Family CF,Recall,10,0.32960511742255016
+Projected BGE + Family CF,Recall,20,0.4138304227357057
+Projected BGE + Family CF,NDCG,3,0.2770845333302013
+Projected BGE + Family CF,NDCG,5,0.2792985930703596
+Projected BGE + Family CF,NDCG,10,0.29602178688017144
+Projected BGE + Family CF,NDCG,20,0.3300563366143847
+Projected BGE + Family CF,FullCoverage,3,0.06863417982155114
+Projected BGE + Family CF,FullCoverage,5,0.09917638984214139
+Projected BGE + Family CF,FullCoverage,10,0.15191031800503318
+Projected BGE + Family CF,FullCoverage,20,0.213452299245024
+Projected BGE + Family CF + API projection,Recall,3,0.006885388182574194
+Projected BGE + Family CF + API projection,Recall,5,0.01127520671961304
+Projected BGE + Family CF + API projection,Recall,10,0.021928756631913786
+Projected BGE + Family CF + API projection,Recall,20,0.04169090651588933
+Projected BGE + Family CF + API projection,NDCG,3,0.011710756604336285
+Projected BGE + Family CF + API projection,NDCG,5,0.012986981915549105
+Projected BGE + Family CF + API projection,NDCG,10,0.016458032631538905
+Projected BGE + Family CF + API projection,NDCG,20,0.02454209437008968
+Projected BGE + Family CF + API projection,FullCoverage,3,0.0005719514985129262
+Projected BGE + Family CF + API projection,FullCoverage,5,0.0014870738961336079
+Projected BGE + Family CF + API projection,FullCoverage,10,0.0033173186913749713
+Projected BGE + Family CF + API projection,FullCoverage,20,0.008808053077099061
+Projected BGE + Projected CF,Recall,3,0.19532111899133128
+Projected BGE + Projected CF,Recall,5,0.25019736865996234
+Projected BGE + Projected CF,Recall,10,0.32960511742255016
+Projected BGE + Projected CF,Recall,20,0.4138304227357057
+Projected BGE + Projected CF,NDCG,3,0.2770845333302013
+Projected BGE + Projected CF,NDCG,5,0.2792985930703596
+Projected BGE + Projected CF,NDCG,10,0.29602178688017144
+Projected BGE + Projected CF,NDCG,20,0.3300563366143847
+Projected BGE + Projected CF,FullCoverage,3,0.06863417982155114
+Projected BGE + Projected CF,FullCoverage,5,0.09917638984214139
+Projected BGE + Projected CF,FullCoverage,10,0.15191031800503318
+Projected BGE + Projected CF,FullCoverage,20,0.213452299245024
+Projected BGE + Query-KNN CF,Recall,3,0.19532111899133128
+Projected BGE + Query-KNN CF,Recall,5,0.25019736865996234
+Projected BGE + Query-KNN CF,Recall,10,0.32960511742255016
+Projected BGE + Query-KNN CF,Recall,20,0.4138304227357057
+Projected BGE + Query-KNN CF,NDCG,3,0.2770845333302013
+Projected BGE + Query-KNN CF,NDCG,5,0.2792985930703596
+Projected BGE + Query-KNN CF,NDCG,10,0.29602178688017144
+Projected BGE + Query-KNN CF,NDCG,20,0.3300563366143847
+Projected BGE + Query-KNN CF,FullCoverage,3,0.06863417982155114
+Projected BGE + Query-KNN CF,FullCoverage,5,0.09917638984214139
+Projected BGE + Query-KNN CF,FullCoverage,10,0.15191031800503318
+Projected BGE + Query-KNN CF,FullCoverage,20,0.213452299245024
+Projected BGE + Query-KNN CF + API projection,Recall,3,0.009599661186826602
+Projected BGE + Query-KNN CF + API projection,Recall,5,0.01506506629190225
+Projected BGE + Query-KNN CF + API projection,Recall,10,0.02935109832844897
+Projected BGE + Query-KNN CF + API projection,Recall,20,0.05454982877769424
+Projected BGE + Query-KNN CF + API projection,NDCG,3,0.014654250840909355
+Projected BGE + Query-KNN CF + API projection,NDCG,5,0.016360720601588215
+Projected BGE + Query-KNN CF + API projection,NDCG,10,0.021281001713022118
+Projected BGE + Query-KNN CF + API projection,NDCG,20,0.031559926855645466
+Projected BGE + Query-KNN CF + API projection,FullCoverage,3,0.0013726835964310226
+Projected BGE + Query-KNN CF + API projection,FullCoverage,5,0.0019446350949439486
+Projected BGE + Query-KNN CF + API projection,FullCoverage,10,0.006977808281857698
+Projected BGE + Query-KNN CF + API projection,FullCoverage,20,0.015442690459849005

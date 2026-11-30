@@ -1,10 +1,13 @@
 """Семантический ранжировщик на замороженном локальном энкодере."""
 import json
 import numpy as np
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from numpy.typing import ArrayLike, NDArray
 from .base_ranker import BaseRanker, Corpus, Encoder, ModelPath, Qrels, Queries
+
+
+BatchProgress = Callable[[int, int], None]
 
 
 class ZeroShotBGERanker(BaseRanker):
@@ -62,8 +65,11 @@ class ZeroShotBGERanker(BaseRanker):
             raise ValueError('Неверное число векторов')
         return matrix
 
-    def _build_vectors(self, rows: Sequence[str | NDArray[np.float64]], dimension: int = 0) -> NDArray[np.float64]:
+    def _build_vectors(self, rows: Sequence[str | NDArray[np.float64]], dimension: int = 0,
+                       *, progress_callback: BatchProgress | None = None) -> NDArray[np.float64]:
         if not rows:
+            if progress_callback is not None:
+                progress_callback(0, 0)
             return np.empty((0, dimension), dtype=np.float64)
 
         pending = []
@@ -76,7 +82,10 @@ class ZeroShotBGERanker(BaseRanker):
                     vectors = np.empty((len(rows), len(row)), dtype=np.float64)
                 vectors[index] = row
 
-        for offset in range(0, len(pending), self.batch_size):
+        total = (len(pending) + self.batch_size - 1) // self.batch_size
+        if progress_callback is not None:
+            progress_callback(0, total)
+        for step, offset in enumerate(range(0, len(pending), self.batch_size), start=1):
             indices, texts = zip(*pending[offset:offset + self.batch_size])
             batch = self._encode(list(texts))
             if vectors is None:
@@ -84,6 +93,8 @@ class ZeroShotBGERanker(BaseRanker):
             if vectors.shape[1] != batch.shape[1]:
                 raise ValueError('Несогласованные размерности')
             vectors[list(indices)] = batch
+            if progress_callback is not None:
+                progress_callback(step, total)
         return vectors
 
     def _set_train_vectors(self, ids: NDArray[np.int64], vectors: NDArray[np.float64],
@@ -97,11 +108,13 @@ class ZeroShotBGERanker(BaseRanker):
         self._extra_rows = {}
         self._extra_vectors = np.empty((0, vectors.shape[1]), dtype=np.float64)
 
-    def fit(self, corpus: Corpus, train_qrels: Qrels, *, train_queries: Queries | None = None) -> None:
+    def fit(self, corpus: Corpus, train_qrels: Qrels, *, train_queries: Queries | None = None,
+            progress_callback: BatchProgress | None = None) -> None:
         self.validate_input(corpus, train_qrels)
         descriptions = {identifier: data['description'] for identifier, data in corpus.items()}
         ids = np.array(list(descriptions), dtype=np.int64)
-        self._set_train_vectors(ids, self._build_vectors(list(descriptions.values())), descriptions)
+        vectors = self._build_vectors(list(descriptions.values()), progress_callback=progress_callback)
+        self._set_train_vectors(ids, vectors, descriptions)
 
     def prepare_candidates(self, corpus: Corpus) -> None:
         if self.vectors is None:
@@ -174,24 +187,48 @@ class ZeroShotBGERanker(BaseRanker):
             raise ValueError('Недопустимый top_k')
         if not top_k or not len(self.candidate_ids_):
             return []
+        scores = self._scores(query)
+        order = np.lexsort((self.candidate_ids_, -scores))[:top_k]
+        return self.candidate_ids_[order].tolist()
+
+    def _scores(self, query: str) -> NDArray[np.float64]:
         if query:
             matrix = self._encode([self.query_instruction + query])
             dimension = self.vectors.shape[1] or self._extra_vectors.shape[1]
             if matrix.shape[1] != dimension:
                 raise ValueError('Несогласованные размерности')
-            scores = self._candidate_scores(matrix[0])
-        else:
-            scores = np.zeros(len(self.candidate_ids_), dtype=np.float64)
-        order = np.lexsort((self.candidate_ids_, -scores))[:top_k]
-        return self.candidate_ids_[order].tolist()
+            return self._candidate_scores(matrix[0])
+        return np.zeros(len(self.candidate_ids_), dtype=np.float64)
 
-    def save(self, path: ModelPath) -> None:
+    def score_candidates(self, query: str) -> dict[int, float]:
         if self.vectors is None:
             raise RuntimeError('Модель не подготовлена')
+        if not len(self.candidate_ids_):
+            return {}
+        return dict(zip(self.candidate_ids_.tolist(), self._scores(query).tolist(), strict=True))
+
+    def save(self, path: ModelPath) -> None:
+        data = self._model_data()
         path = Path(path)
         path.mkdir()
-        data = {'version': 2, 'type': 'bge', 'model_path': self.model_path, 'revision': self.revision, 'query_instruction': self.query_instruction, 'max_length': self.max_length, 'batch_size': self.batch_size, 'device': self.device, 'vectors': [[int(key), row.tolist()] for key, row in zip(self.api_ids_, self.vectors)]}
         (path / 'model.json').write_text(json.dumps(data, allow_nan=False), encoding='utf-8')
+
+    def _model_data(self) -> dict:
+        if self.vectors is None:
+            raise RuntimeError('Модель не подготовлена')
+        return {'version': 2, 'type': 'bge', 'model_path': self.model_path, 'revision': self.revision, 'query_instruction': self.query_instruction, 'max_length': self.max_length, 'batch_size': self.batch_size, 'device': self.device, 'vectors': [[int(key), row.tolist()] for key, row in zip(self.api_ids_, self.vectors)]}
+
+    def _restore_vectors(self, pairs) -> None:
+        if not isinstance(pairs, list) or any(
+            not isinstance(pair, list) or len(pair) != 2
+            or type(pair[0]) is not int or not 0 <= pair[0] < 2**63 for pair in pairs
+        ):
+            raise ValueError('Недопустимые ID')
+        ids = np.array([pair[0] for pair in pairs], dtype=np.int64)
+        if len(np.unique(ids)) != len(ids):
+            raise ValueError('Повтор ID')
+        vectors = self._normalize_rows([pair[1] for pair in pairs]) if pairs else np.empty((0, 0))
+        self._set_train_vectors(ids, vectors)
 
     def load(self, path: ModelPath) -> None:
         try:
@@ -201,15 +238,7 @@ class ZeroShotBGERanker(BaseRanker):
             candidate = ZeroShotBGERanker(data['model_path'], data['revision'], data['query_instruction'], data['max_length'], data['batch_size'], self._injected_encoder, data.get('device', 'cuda'))
             if candidate.encoder is None and (not candidate.model_path or not Path(candidate.model_path).is_dir()):
                 raise FileNotFoundError('Локальные веса не найдены')
-            pairs = data['vectors']
-            if any(not isinstance(pair, list) or len(pair) != 2
-                   or type(pair[0]) is not int or not 0 <= pair[0] < 2**63 for pair in pairs):
-                raise ValueError('Недопустимые ID')
-            ids = np.array([pair[0] for pair in pairs], dtype=np.int64)
-            if len(np.unique(ids)) != len(ids):
-                raise ValueError('Повтор ID')
-            vectors = self._normalize_rows([pair[1] for pair in pairs]) if pairs else np.empty((0, 0))
-            candidate._set_train_vectors(ids, vectors)
+            candidate._restore_vectors(data['vectors'])
         except (KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError('Неверное состояние') from exc
         self.__dict__.update(candidate.__dict__)

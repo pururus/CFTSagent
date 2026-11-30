@@ -74,14 +74,24 @@ class BM25Ranker(BaseRanker):
             raise ValueError('Недопустимый top_k')
         if not top_k or not len(self.candidate_ids_):
             return []
+        scores = self._scores(query)
+        order = np.lexsort((self.candidate_ids_, -scores))[:top_k]
+        return self.candidate_ids_[order].tolist()
+
+    def _scores(self, query: str) -> NDArray[np.float64]:
         scores = np.zeros(len(self.candidate_ids_), dtype=np.float64)
         for term in sorted(set(self._tokens(query))):
             posting = self.postings_.get(term)
             if posting is not None:
                 indices, values = posting
                 scores[indices] += values
-        order = np.lexsort((self.candidate_ids_, -scores))[:top_k]
-        return self.candidate_ids_[order].tolist()
+        return scores
+
+    def score_candidates(self, query: str) -> dict[int, float]:
+        if self.documents is None:
+            raise RuntimeError('Модель не подготовлена')
+        scores = self._scores(query) if len(self.candidate_ids_) else []
+        return dict(zip(self.candidate_ids_.tolist(), map(float, scores), strict=True))
 
     def save(self, path: ModelPath) -> None:
         if self.documents is None:

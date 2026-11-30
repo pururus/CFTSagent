@@ -1,0 +1,7 @@
+model,predictions,prepare_s,predict_s,process_peak_rss_bytes
+Projected BGE,predictions_00.npz,0.04898812505416572,8.398440624936484,3072491520
+Projected BGE + Family CF,predictions_01.npz,0.01578629098366946,70.50457191700116,3072491520
+Projected BGE + Family CF + API projection,predictions_02.npz,0.06690099998377264,82.78683241701219,3072491520
+Projected BGE + Projected CF,predictions_03.npz,0.01726191700436175,54.21693724999204,3072491520
+Projected BGE + Query-KNN CF,predictions_04.npz,0.01600070798303932,84.00142845802475,3072491520
+Projected BGE + Query-KNN CF + API projection,predictions_05.npz,0.058782708016224205,79.54343091696501,3072491520

@@ -133,7 +133,7 @@ class NegativeSampler:
 def fit_gradient(targets, row_embeddings, api_embeddings, *, projected,
                  loss, sampling, factors, epochs, regularization,
                  positive_weight, learning_rate, batch_size, negatives_per_positive,
-                 hard_pool_size, seed, device,
+                 hard_pool_size, seed, device, project_api=False,
                  progress_callback: Callable[[int, float], None] | None = None):
     """Adam для BPR и для проекционного MSE, вычисляемого батчами."""
     import torch
@@ -143,8 +143,10 @@ def fit_gradient(targets, row_embeddings, api_embeddings, *, projected,
     n_rows, n_items = targets.shape
     shape = (row_embeddings.shape[1], factors) if projected else (n_rows, factors)
     left = torch.nn.Parameter(torch.tensor(rng.normal(0, 0.1, shape), dtype=torch.float32, device=device))
-    items = torch.nn.Parameter(torch.tensor(rng.normal(0, 0.1, (n_items, factors)), dtype=torch.float32, device=device))
-    embeddings = torch.tensor(row_embeddings, dtype=torch.float32, device=device)
+    item_shape = (api_embeddings.shape[1] if project_api else n_items, factors)
+    items = torch.nn.Parameter(torch.tensor(rng.normal(0, 0.1, item_shape), dtype=torch.float32, device=device))
+    embeddings = torch.tensor(row_embeddings, dtype=torch.float32, device=device) if projected else None
+    api_features = torch.tensor(api_embeddings, dtype=torch.float32, device=device) if project_api else None
     optimizer = torch.optim.Adam([left, items], lr=learning_rate)
     entries = targets.tocoo()
     sampler = None
@@ -167,10 +169,11 @@ def fit_gradient(targets, row_embeddings, api_embeddings, *, projected,
             batch = order[offset:offset + batch_size]
             if loss == 'mse':
                 row_ids = torch.tensor(batch, dtype=torch.long, device=device)
-                row_vectors = embeddings[row_ids] @ left
+                row_vectors = embeddings[row_ids] @ left if projected else left[row_ids]
+                item_vectors = api_features @ items if project_api else items
                 truth = torch.tensor(targets[batch].toarray(), dtype=torch.float32, device=device)
                 weights = torch.where(truth > 0, positive_weight, 1.0)
-                objective = (weights * (row_vectors @ items.T - truth).square()).mean()
+                objective = (weights * (row_vectors @ item_vectors.T - truth).square()).mean()
                 objective += regularization * (left.square().sum() + items.square().sum()) / (n_rows * n_items)
             else:
                 row_indices = entries.row[batch]
@@ -178,7 +181,11 @@ def fit_gradient(targets, row_embeddings, api_embeddings, *, projected,
                 positive = torch.tensor(entries.col[batch], dtype=torch.long, device=device)
                 negative = torch.tensor([sampler.sample(int(row)) for row in row_indices], dtype=torch.long, device=device)
                 row_vectors = embeddings[row_ids] @ left if projected else left[row_ids]
-                differences = (row_vectors * (items[positive] - items[negative])).sum(dim=1)
+                if project_api:
+                    item_difference = (api_features[positive] - api_features[negative]) @ items
+                else:
+                    item_difference = items[positive] - items[negative]
+                differences = (row_vectors * item_difference).sum(dim=1)
                 weights = torch.tensor(entries.data[batch], dtype=torch.float32, device=device)
                 # Масштабирование глобальным средним сохраняет веса агрегации между батчами.
                 objective = (weights * functional.softplus(-differences)).mean() / positive_mean

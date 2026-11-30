@@ -61,7 +61,8 @@ def paired_intervals(scores, seed=68, repetitions=1000, reference=None):
                         index=index).reset_index()
 
 
-def evaluate_suite(models, data, split, output, train_api_ids, bootstrap_seed=68):
+def evaluate_suite(models, data, split, output, train_api_ids, bootstrap_seed=68, *,
+                   paired_controls=None):
     """Подготовить только кандидатов, оценить на val/test и сохранить результаты."""
     directory = Path(output)
     directory.mkdir(parents=True, exist_ok=True)
@@ -102,4 +103,13 @@ def evaluate_suite(models, data, split, output, train_api_ids, bootstrap_seed=68
                             process_peak_rss_bytes=peak if sys.platform == 'darwin' else peak*1024))
     pd.DataFrame(timings).to_csv(directory / 'runtime.csv', index=False)
     paired_intervals(scores, seed=bootstrap_seed).to_csv(directory / 'paired_intervals.csv', index=False)
+    if paired_controls:
+        differences = {name: scores[name] - scores[control] for name, control in paired_controls.items()}
+        zero = '__exact_control__'
+        differences[zero] = np.zeros_like(next(iter(differences.values())))
+        intervals = paired_intervals(differences, seed=bootstrap_seed, reference=zero)
+        intervals = intervals[intervals.model != zero].copy()
+        intervals['reference'] = intervals.model.map(paired_controls)
+        intervals[['model', 'reference', 'metric', 'k', 'delta', 'delta_low', 'delta_high']].to_csv(
+            directory / 'paired_vs_exact.csv', index=False)
     return pd.concat(curves, ignore_index=True)
