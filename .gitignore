@@ -1,3 +1,5 @@
-
-/data/ToolBench/raw/
+/data/ToolBench/*
+!/data/ToolBench/process_data.ipynb
+/data/ToolLens/*
+!/data/ToolLens/process_data.ipynb
 */__pycache__/
