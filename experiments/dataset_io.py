@@ -21,6 +21,22 @@ class Dataset:
     qrels: dict[str, dict[int, dict[int, float]]]
 
 
+def _api_catalogue(apis):
+    corpus = {
+        int(row.API_id): {"description": row.description}
+        for row in apis.itertuples(index=False)
+    }
+    if len(corpus) != len(apis):
+        raise ValueError('В каталоге повторяются API_id')
+    return corpus
+
+
+def load_api_catalogue(directory):
+    """Прочитать только каталог API одной версии описаний."""
+    return _api_catalogue(pd.read_parquet(Path(directory) / 'apis.parquet',
+                                         columns=['API_id', 'description']))
+
+
 def load_dataset(directory, splits=("train", "val", "test"), *, git_ref=None, repo_root=None):
     """Загрузить готовые таблицы и сохранить назначенные запросам сплиты.
 
@@ -39,7 +55,7 @@ def load_dataset(directory, splits=("train", "val", "test"), *, git_ref=None, re
         content = subprocess.check_output(["git", "show", f"{git_ref}:{relative}"], cwd=root)
         return pd.read_parquet(BytesIO(content), **kwargs)
 
-    apis = read_table("apis")
+    corpus = _api_catalogue(read_table("apis"))
     requests = read_table("requests")
     requests = requests[requests["split"].isin(splits)]
     request_ids = [int(identifier) for identifier in requests.Request_id]
@@ -47,10 +63,6 @@ def load_dataset(directory, splits=("train", "val", "test"), *, git_ref=None, re
         "interactions",
         filters=[("Request_id", "in", request_ids)],
     )
-    corpus = {
-        int(row.API_id): {"description": row.description}
-        for row in apis.itertuples(index=False)
-    }
     queries = {
         split: dict(zip(frame.Request_id.map(int), frame.text))
         for split, frame in requests.groupby("split", sort=False)
@@ -66,16 +78,27 @@ def load_dataset(directory, splits=("train", "val", "test"), *, git_ref=None, re
     return Dataset(corpus, queries, qrels)
 
 
-def _api_identity(document):
-    """Извлечь квалифицированное имя API из JSON-документации."""
+def _api_identity(document, *, include_colt=True):
+    """Извлечь пару tool_name/api_name из JSON или полного описания COLT."""
+    description = document['description']
     try:
-        metadata = json.loads(document["description"])
-    except (ValueError, TypeError):
+        metadata = json.loads(description)
+    except ValueError:
+        if not include_colt:
+            return None
+        # У COLT поля имён расположены до свободного текста описания API.
+        header, description_marker, _ = description.partition(', api_description:')
+        category, tool_marker, names = header.partition(', tool_name:')
+        tool, api_marker, api = names.partition(', api_name:')
+        if not (category.lstrip().startswith('category_name:') and description_marker
+                and tool_marker and api_marker):
+            return None
+    except TypeError:
         return None
-    if not isinstance(metadata, dict):
-        return None
-    tool = metadata.get("tool_name")
-    api = metadata.get("api_name")
+    else:
+        if not isinstance(metadata, dict):
+            return None
+        tool, api = metadata.get('tool_name'), metadata.get('api_name')
     if isinstance(tool, str) and isinstance(api, str) and tool.strip() and api.strip():
         return tool.strip(), api.strip()
     return None
@@ -90,46 +113,58 @@ def _unique_index(corpus, key_function):
     return {key: identifiers[0] for key, identifiers in groups.items() if len(identifiers) == 1}
 
 
-def align_target(source, target):
-    """Перенести целевые API в пространство ID исходного каталога.
+def apply_api_mapping(target, mapping):
+    """Применить готовое взаимно однозначное соответствие к каталогу и связям."""
+    ids = dict(zip(mapping['target_id'], mapping['aligned_id'], strict=True))
+    if (len(ids) != len(mapping) or ids.keys() != target.corpus.keys()
+            or len(set(ids.values())) != len(ids)):
+        raise ValueError('Соответствие должно покрывать все целевые API без коллизий')
+    corpus = {ids[key]: document for key, document in target.corpus.items()}
+    qrels = {
+        split: {
+            identifier: {ids[api]: relevance for api, relevance in links.items()}
+            for identifier, links in partition.items()
+        }
+        for split, partition in target.qrels.items()
+    }
+    return Dataset(corpus, target.queries, qrels)
+
+
+def build_api_mapping(source_corpus, target_corpus, *, include_colt=True):
+    """Сопоставить целевые API с ID исходного каталога.
 
     Совпадение принимается при однозначном квалифицированном имени или
     точном описании. Конфликтующие свидетельства и повторные соответствия
     получают новые ID. Исходные target_id сохраняются для экспорта.
+    include_colt разрешает извлекать имена из полного текста COLT.
     """
-    identities = _unique_index(source.corpus, _api_identity)
-    descriptions = _unique_index(source.corpus, lambda doc: doc["description"])
+    identities = _unique_index(source_corpus, lambda doc: _api_identity(doc, include_colt=include_colt))
+    descriptions = _unique_index(source_corpus, lambda doc: doc["description"])
     proposals = {}
-    for identifier, document in target.corpus.items():
-        by_identity = identities.get(_api_identity(document))
+    for identifier, document in target_corpus.items():
+        by_identity = identities.get(_api_identity(document, include_colt=include_colt))
         by_description = descriptions.get(document["description"])
         candidates = {value for value in (by_identity, by_description) if value is not None}
         if len(candidates) == 1:
             proposals[identifier] = (candidates.pop(), "identity" if by_identity is not None else "description")
     counts = Counter(value[0] for value in proposals.values())
-    next_id = max(source.corpus, default=-1) + 1
-    mapping = {}
+    next_id = max(source_corpus, default=-1) + 1
     rows = []
-    for identifier in sorted(target.corpus):
+    for identifier in sorted(target_corpus):
         proposal = proposals.get(identifier)
         if proposal is not None and counts[proposal[0]] == 1:
             aligned, method = proposal
         else:
             aligned, method = next_id, "unmatched"
             next_id += 1
-        mapping[identifier] = aligned
         rows.append(dict(target_id=identifier, aligned_id=aligned, method=method))
-    corpus = {mapping[key]: document for key, document in target.corpus.items()}
-    qrels = {
-        split: {
-            identifier: {mapping[api]: relevance for api, relevance in links.items()}
-            for identifier, links in partition.items()
-        }
-        for split, partition in target.qrels.items()
-    }
-    return Dataset(corpus, target.queries, qrels), pd.DataFrame(
-        rows, columns=["target_id", "aligned_id", "method"]
-    )
+    return pd.DataFrame(rows, columns=['target_id', 'aligned_id', 'method'])
+
+
+def align_target(source, target):
+    """Перенести целевые API по совпадениям JSON-имён и полного описания."""
+    mapping = build_api_mapping(source.corpus, target.corpus, include_colt=False)
+    return apply_api_mapping(target, mapping), mapping
 
 
 class CachedEncoder:

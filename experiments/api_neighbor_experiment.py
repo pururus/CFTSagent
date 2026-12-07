@@ -1,4 +1,4 @@
-"""Перенос на ToolBench с суммой факторов соседних API."""
+"""Перенос на ToolBench со средним факторов соседних API."""
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -60,7 +60,7 @@ def _save_neighbors(directory, mapping, neighbors, target):
     write_json(directory / "factor_coverage.json", summary)
 
 
-def _evaluate_group(root, reference_run, reference, output, group, history, donor_model):
+def _evaluate_group(root, reference_run, reference, output, group, history, donor_model, weighting):
     directory = output / "ToolBench" / group
     directory.mkdir(parents=True)
     target, provenance = _load_reference_target(root, reference_run, group)
@@ -78,7 +78,7 @@ def _evaluate_group(root, reference_run, reference, output, group, history, dono
     controls = {}
     for name, model in reference.models.items():
         if isinstance(model, CFBaseRanker):
-            models[name] = NeighborSumRanker(model, neighbors)
+            models[name] = NeighborSumRanker(model, neighbors, weighting=weighting)
             controls[name] = f"{name} [exact]"
         else:
             models[name] = model
@@ -90,20 +90,23 @@ def _evaluate_group(root, reference_run, reference, output, group, history, dono
     )
     exact = curves[curves.model.isin(controls.values())]
     exact.to_csv(comparison / "exact_match_curves.csv", index=False)
-    context = f"ToolBench {group} test · сумма факторов {API_NEIGHBORS} API"
+    context = f"ToolBench {group} test · усреднение факторов {API_NEIGHBORS} API ({weighting})"
     table = export_results(curves[curves.model.isin(models)], comparison, context=context)
 
     family_directory = directory / "family"
     family_curves = evaluate_family_grid(
         reference.family_grid, target, split="test", artifact_dir=family_directory / "per_query",
-        candidate_factors=neighbors.factors_for,
+        candidate_factors=lambda model: neighbors.factors_for(model, weighting=weighting),
     )
     export_results(family_curves, family_directory, family_grid=True, context=context)
     return table
 
 
-def run_api_neighbor_transfer(root, reference_run, reference, *, groups=("G1", "G2", "G3")):
-    """Оценить фиксированную сумму пяти факторов на архивных тестовых сплитах."""
+def run_api_neighbor_transfer(root, reference_run, reference, *,
+                              groups=("G1", "G2", "G3"), weighting="uniform"):
+    """Оценить усреднение пяти соседних факторов на архивных тестовых сплитах."""
+    if weighting not in ("uniform", "cosine"):
+        raise ValueError("Вес соседей API должен быть uniform или cosine")
     root, reference_run = Path(root).resolve(), Path(reference_run).resolve()
     groups = tuple(groups)
     output = root / "output" / "toollens_api_neighbors" / (
@@ -120,7 +123,8 @@ def run_api_neighbor_transfer(root, reference_run, reference, *, groups=("G1", "
         "cpu_threads": reference.protocol["cpu_threads"],
         "api_neighbors": API_NEIGHBORS,
         "neighbor_metric": "cosine",
-        "factor_aggregation": "unweighted_sum",
+        "factor_aggregation": "unweighted_mean" if weighting == "uniform" else "cosine_weighted_mean",
+        "api_neighbor_weighting": weighting,
         "registered_exact_matches": "original_train_factor_when_available",
         "source_train": "ToolLens train",
         "target_split": "ToolBench test",
@@ -133,7 +137,7 @@ def run_api_neighbor_transfer(root, reference_run, reference, *, groups=("G1", "
         for group in groups:
             print(f"{group} · {output}", flush=True)
             tables[group] = _evaluate_group(root, reference_run, reference, output, group,
-                                            history, donor_model)
+                                            history, donor_model, weighting)
     plot_run_results(output, groups=groups, reference_run=reference_run,
-                     label=f" · сумма факторов {API_NEIGHBORS} API")
+                     label=f" · усреднение факторов {API_NEIGHBORS} API ({weighting})")
     return output, tables

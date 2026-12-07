@@ -1,4 +1,4 @@
-"""Перенос CF-факторов на новые API через сумму семантических соседей."""
+"""Перенос CF-факторов на новые API усреднением факторов семантических соседей."""
 
 from dataclasses import dataclass
 import json
@@ -60,27 +60,45 @@ class APINeighbors:
     exact: np.ndarray
     descriptions: tuple
 
-    def factors_for(self, model):
-        """Суммировать факторы пяти соседей внутри пространства данной модели."""
+    def factors_for(self, model, *, weighting='uniform'):
+        """Перенести факторы соседей, сохраняя исходные факторы известных API.
+
+        Uniform усредняет факторы. Cosine использует взвешенное среднее по
+        положительным сходствам и переходит к uniform при нулевой сумме.
+        """
+        if weighting not in ('uniform', 'cosine'):
+            raise ValueError('Вес соседей API должен быть uniform или cosine')
         model._require_fit()
         ids = np.asarray(model.api_ids_)
-        if not np.array_equal(np.sort(ids), self.source_ids):
+        order = np.argsort(ids)
+        if not np.array_equal(ids[order], self.source_ids):
             raise ValueError('Модель обучена на другом наборе исходных API')
-        positions = {int(identifier): row for row, identifier in enumerate(ids)}
-        rows = np.array([[positions[int(identifier)] for identifier in neighbors]
-                         for neighbors in self.neighbor_ids], dtype=np.intp).reshape(self.neighbor_ids.shape)
-        factors = model.item_factors_[rows].sum(axis=1)
-        for row in np.flatnonzero(self.exact):
-            factors[row] = model.item_factors_[positions[int(self.candidate_ids[row])]]
+        items = model.item_factors_
+        factors = np.empty((len(self.candidate_ids), items.shape[1]), dtype=items.dtype)
+        factors[self.exact] = items[order[np.searchsorted(self.source_ids, self.candidate_ids[self.exact])]]
+        missing = np.flatnonzero(~self.exact)
+        k = self.neighbor_ids.shape[1]
+        # Ограничиваем размер временного массива факторов соседей.
+        batch_size = max(1, (4 * 1024**2) // (k * items.shape[1] * items.itemsize))
+        for start in range(0, len(missing), batch_size):
+            batch = missing[start:start + batch_size]
+            positions = order[np.searchsorted(self.source_ids, self.neighbor_ids[batch])]
+            vectors = items[positions]
+            if weighting == 'cosine':
+                weights = np.maximum(self.similarities[batch], 0).astype(items.dtype, copy=False)
+                totals = weights.sum(axis=1, keepdims=True)
+                weights = np.divide(weights * k, totals, out=np.ones_like(weights), where=totals > 0)
+                vectors *= weights[..., None]
+            factors[batch] = vectors.mean(axis=1)
         return factors
 
 
-def prepare_api_neighbors(model, source_corpus, target_corpus, *, k=5):
+def prepare_api_neighbors(model, source_corpus, target_corpus, *, k=5, use_raw_api_descriptions=False):
     """Найти ровно k ближайших train API по cosine сходству описаний.
 
     ID target_corpus уже должны быть сопоставлены через align_target.
-    Точные известные API сохраняют исходный фактор. Для остальных применяется
-    невзвешенная сумма без деления на k и нормализации результата.
+    При use_raw_api_descriptions используется полное описание из таблицы.
+    Одна карта пригодна для обоих способов взвешивания факторов.
     """
     model._require_fit()
     if type(k) is not int or k < 1:
@@ -90,7 +108,11 @@ def prepare_api_neighbors(model, source_corpus, target_corpus, *, k=5):
         raise ValueError(f'Для k={k} нужны хотя бы {k} API с train-историей')
     candidate_ids = np.array(sorted(target_corpus), dtype=np.int64)
     descriptions = tuple(target_corpus[int(key)]['description'] for key in candidate_ids)
-    source_vectors = model.encode_apis([api_text(source_corpus[int(key)]) for key in source_ids])
+
+    def description(document):
+        return document['description'] if use_raw_api_descriptions else api_text(document)
+
+    source_vectors = model.encode_apis([description(source_corpus[int(key)]) for key in source_ids])
     exact = np.isin(candidate_ids, source_ids)
     neighbor_ids = np.empty((len(candidate_ids), k), dtype=np.int64)
     similarities = np.full((len(candidate_ids), k), np.nan, dtype=np.float32)
@@ -98,7 +120,7 @@ def prepare_api_neighbors(model, source_corpus, target_corpus, *, k=5):
         neighbor_ids[row] = candidate_ids[row]
     missing = np.flatnonzero(~exact)
     if len(missing):
-        vectors = model.encode_apis([api_text(target_corpus[int(candidate_ids[row])]) for row in missing])
+        vectors = model.encode_apis([description(target_corpus[int(candidate_ids[row])]) for row in missing])
         for row, vector in zip(missing, vectors):
             scores = source_vectors @ vector
             neighbors = top_scores(scores, source_ids, k)
@@ -110,11 +132,11 @@ def prepare_api_neighbors(model, source_corpus, target_corpus, *, k=5):
 class NeighborSumRanker:
     """Адаптер обученного CF для штатного evaluate_suite без повторного fit."""
 
-    def __init__(self, model, neighbors):
+    def __init__(self, model, neighbors, *, weighting='uniform'):
         self.model = model
         self.neighbors = neighbors
         self.candidate_ids_ = neighbors.candidate_ids.copy()
-        self.candidate_factors_ = neighbors.factors_for(model)
+        self.candidate_factors_ = neighbors.factors_for(model, weighting=weighting)
 
     def prepare_candidates(self, corpus):
         ids = np.array(sorted(corpus), dtype=np.int64)

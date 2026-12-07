@@ -1,0 +1,8 @@
+{
+  "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields/G1",
+  "hashes": {
+    "apis.parquet": "3c40c5d77ee4aefc23a27651a0e164a61fbd01d0540f3c624b68dc4662d36ca3",
+    "requests.parquet": "1a75b4682379fba0a433c094fd5409727cfb0ca1278cafcebbbf4dd18f8d9c7d",
+    "interactions.parquet": "880b5a2aac1a22e9179e95cb2c32bc6f6fb89c42cd91a55c8bb37ff7971a1a2e"
+  }
+}

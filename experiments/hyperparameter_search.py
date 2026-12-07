@@ -51,7 +51,7 @@ MODEL_NAMES = tuple(FACTORIES)
 BGE_MODELS = ('BGE', 'Projected BGE')
 CF_MODELS = tuple(name for name, factory in FACTORIES.items() if issubclass(factory, CFBaseRanker))
 DEFAULT_EMBEDDING_CACHE = Path(__file__).resolve().parents[1] / 'output' / 'embedding_cache'
-INFERENCE_ONLY = {'n_neighbors', 'neighbor_weighting', 'api_neighbor_k'}
+INFERENCE_ONLY = {'n_neighbors', 'neighbor_weighting', 'api_neighbor_k', 'api_neighbor_weighting'}
 SELECTION = ('FullCoverage@10', 'Recall@10', 'NDCG@10')
 METRIC_COLUMNS = tuple(f'{metric}@{k}' for metric in METRICS for k in CUTOFFS)
 AP_COLUMNS = tuple(f'AP@{k}' for k in CUTOFFS)
@@ -101,7 +101,7 @@ def _batch_axis(values, name):
     return tuple(dict.fromkeys(values))
 
 
-def _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes):
+def _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes, cf_factors):
     factory = FACTORIES[model]
     family_modes = [({}, {})]
     if issubclass(factory, FamilyQueryKNNCFRanker):
@@ -120,7 +120,7 @@ def _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes):
         OBJECTIVES.values(), (QUERY_INSTRUCTION, ''), weighting, family_modes,
     ):
         categories = {**objective, **family, 'query_instruction': instruction}
-        axes = {'factors': (16, 32), 'epochs': (5, 10), 'regularization': (.1, .03),
+        axes = {'factors': cf_factors, 'epochs': (5, 10), 'regularization': (.1, .03),
                 'max_length': (512, 256), 'encoder_batch_size': cf_encoder_batch_sizes,
                 **family_axes}
         if neighbor_weighting is not None:
@@ -137,7 +137,7 @@ def _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes):
         yield categories, axes
 
 
-def _branches(model, batch_sizes, cf_batch_sizes, cf_encoder_batch_sizes):
+def _branches(model, batch_sizes, cf_batch_sizes, cf_encoder_batch_sizes, cf_factors):
     if model == 'Popularity':
         yield {}, {}
     elif model == 'BM25':
@@ -150,13 +150,14 @@ def _branches(model, batch_sizes, cf_batch_sizes, cf_encoder_batch_sizes):
         for instruction in (QUERY_INSTRUCTION, ''):
             yield {'query_instruction': instruction}, axes
     else:
-        yield from _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes)
+        yield from _cf_branches(model, cf_batch_sizes, cf_encoder_batch_sizes, cf_factors)
 
 
 def build_grid(*, numeric_mode='axis', models=MODEL_NAMES, include_api_neighbors=True,
                bge_batch_sizes=(32, 16),
                projected_bge_batch_sizes=(32, 16),
-               cf_batch_sizes=(128, 64), cf_encoder_batch_sizes=(32, 16)):
+               cf_batch_sizes=(128, 64), cf_encoder_batch_sizes=(32, 16), cf_factors=(16, 32),
+               api_neighbor_weightings=('uniform',)):
     """Перебрать категориальные ветки и активные числовые оси внутри каждой."""
     if numeric_mode not in ('axis', 'cartesian'):
         raise ValueError('numeric_mode должен быть axis или cartesian')
@@ -169,20 +170,36 @@ def build_grid(*, numeric_mode='axis', models=MODEL_NAMES, include_api_neighbors
     }
     cf_batch_sizes = _batch_axis(cf_batch_sizes, 'cf_batch_sizes')
     cf_encoder_batch_sizes = _batch_axis(cf_encoder_batch_sizes, 'cf_encoder_batch_sizes')
+    cf_factors = _batch_axis(cf_factors, 'cf_factors')
+    if isinstance(api_neighbor_weightings, str):
+        api_neighbor_weightings = (api_neighbor_weightings,)
+    try:
+        api_neighbor_weightings = tuple(api_neighbor_weightings)
+    except TypeError as error:
+        raise ValueError('api_neighbor_weightings должен содержать uniform или cosine') from error
+    if not api_neighbor_weightings or any(mode not in ('uniform', 'cosine') for mode in api_neighbor_weightings):
+        raise ValueError('api_neighbor_weightings должен содержать uniform или cosine')
+    api_neighbor_weightings = tuple(dict.fromkeys(api_neighbor_weightings))
     trials = []
     for model in models:
         factory = FACTORIES[model]
         with_neighbors = include_api_neighbors and issubclass(factory, CFBaseRanker) and not factory.project_api
-        for categories, axes in _branches(model, batch_sizes, cf_batch_sizes, cf_encoder_batch_sizes):
-            for use_neighbors in ((False, True) if with_neighbors else (False,)):
-                name = f'{model} + API neighbors' if use_neighbors else model
-                numeric_axes = {**axes, 'api_neighbor_k': (5, 1, 10)} if use_neighbors else axes
+        weightings = (None, *api_neighbor_weightings) if with_neighbors else (None,)
+        for categories, axes in _branches(model, batch_sizes, cf_batch_sizes,
+                                         cf_encoder_batch_sizes, cf_factors):
+            for weighting in weightings:
+                name = f'{model} + API neighbors' if weighting else model
+                numeric_axes = {**axes, 'api_neighbor_k': (5, 1, 10)} if weighting else axes
                 for options in _numeric_grid(numeric_axes, numeric_mode):
                     config = {**categories, **options}
+                    trial_key = config if weighting != 'cosine' else {**config, 'api_neighbor_weighting': weighting}
+                    # Идентификатор uniform сохраняется для уже записанных запусков.
+                    trial_id = _key([name, trial_key])
+                    if weighting:
+                        config['api_neighbor_weighting'] = weighting
                     fit = {key: value for key, value in config.items() if key not in INFERENCE_ONLY}
                     inference = {key: value for key, value in config.items() if key in INFERENCE_ONLY}
-                    trials.append(Trial(name, model, _key([name, config]), _key([model, fit]),
-                                        fit, inference))
+                    trials.append(Trial(name, model, trial_id, _key([model, fit]), fit, inference))
     return trials
 
 
@@ -367,7 +384,7 @@ def _fit(trial, train_corpus, data, weights, device, seed, encoders, progress=No
 
 
 def _rank(model, trial, texts, embeddings, train_corpus, catalogue, neighbor_maps,
-          query_neighbors=None, *, knn_batch_size=128):
+          query_neighbors=None, *, knn_batch_size=128, use_raw_api_descriptions=False):
     config = trial.inference_config
     if not isinstance(model, CFBaseRanker):
         return [model.predict(text, max(CUTOFFS)) for text in texts]
@@ -376,16 +393,18 @@ def _rank(model, trial, texts, embeddings, train_corpus, catalogue, neighbor_map
                             neighbor_weighting=config['neighbor_weighting'])
     if 'api_neighbor_k' in config:
         k = config['api_neighbor_k']
-        key = (model.config['max_length'], model.config['encoder_batch_size'], k)
+        weighting = config.get('api_neighbor_weighting', 'uniform')
+        key = (model.config['max_length'], model.config['encoder_batch_size'], k, use_raw_api_descriptions)
         if key not in neighbor_maps:
-            neighbor_maps[key] = prepare_api_neighbors(model, train_corpus, catalogue, k=k)
+            neighbor_maps[key] = prepare_api_neighbors(
+                model, train_corpus, catalogue, k=k, use_raw_api_descriptions=use_raw_api_descriptions)
         api_neighbors = neighbor_maps[key]
         if query_neighbors is not None:
             return rank_with_neighbors(model, query_neighbors, max(CUTOFFS),
-                                       candidate_factors=api_neighbors.factors_for(model),
+                                       candidate_factors=api_neighbors.factors_for(model, weighting=weighting),
                                        candidate_ids=api_neighbors.candidate_ids,
                                        batch_size=knn_batch_size)
-        model = NeighborSumRanker(model, api_neighbors)
+        model = NeighborSumRanker(model, api_neighbors, weighting=weighting)
     if query_neighbors is not None:
         return rank_with_neighbors(model, query_neighbors, max(CUTOFFS), batch_size=knn_batch_size)
     return [model.predict_from_embedding(vector, max(CUTOFFS)) for vector in embeddings]
@@ -455,12 +474,14 @@ def _fit_grid(data, train_corpus, groups, *, weights, device, seed, verbose, cac
 class _GridEvaluation:
     """Запросы и кэши ранжирования для одного каталога и сплита."""
 
-    def __init__(self, data, split, train_corpus, *, cache_dir, max_neighbors, knn_batch_size):
+    def __init__(self, data, split, train_corpus, *, cache_dir, max_neighbors, knn_batch_size,
+                 use_raw_api_descriptions=False):
         self.catalogue = data.corpus
         self.train_corpus = train_corpus
         self.cache_dir = cache_dir
         self.max_neighbors = max_neighbors
         self.knn_batch_size = knn_batch_size
+        self.use_raw_api_descriptions = use_raw_api_descriptions
         self.query_embeddings = {}
         self.query_neighbor_cache = {}
         self.neighbor_maps = {}
@@ -508,7 +529,8 @@ class _GridEvaluation:
                 continue
             start = perf_counter()
             rankings = _rank(model, trial, self.texts, embeddings, self.train_corpus, self.catalogue,
-                             self.neighbor_maps, query_neighbors, knn_batch_size=self.knn_batch_size)
+                             self.neighbor_maps, query_neighbors, knn_batch_size=self.knn_batch_size,
+                             use_raw_api_descriptions=self.use_raw_api_descriptions)
             record['rank_s'] = perf_counter() - start
             values = metric_matrix(rankings, self.labels, kmax=max(CUTOFFS))[:, :, np.array(CUTOFFS) - 1]
             record.update(dict(zip(METRIC_COLUMNS, values.mean(axis=0).ravel(), strict=True)),
@@ -543,7 +565,7 @@ def _save_grid_inputs(output, data, splits, coverage):
 
 
 def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=68, verbose=False,
-             cache_dir=DEFAULT_EMBEDDING_CACHE, knn_batch_size=128):
+             cache_dir=DEFAULT_EMBEDDING_CACHE, knn_batch_size=128, use_raw_api_descriptions=False):
     """Обучить и оценить сетку, опционально показывая прогресс запусков и fit."""
     trials = list(trials)
     if not trials or not data.queries.get('train') or not data.queries.get('val'):
@@ -555,13 +577,15 @@ def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=6
     history = {api for links in data.qrels['train'].values() for api, rel in links.items() if rel > 0}
     train_corpus = {api: data.corpus[api] for api in sorted(history)}
     evaluation = _GridEvaluation(data, 'val', train_corpus, cache_dir=cache_dir,
-                                 max_neighbors=max_neighbors, knn_batch_size=knn_batch_size)
+                                 max_neighbors=max_neighbors, knn_batch_size=knn_batch_size,
+                                 use_raw_api_descriptions=use_raw_api_descriptions)
     output = Path(output)
     output.mkdir(parents=True)
     manifest = dict(seed=seed, bootstrap_seed=bootstrap_seed, device=device, weights=str(weights),
                     split='val', selection=SELECTION, planned_trials=len(trials), planned_fits=len(groups),
                     embedding_cache=str(cache_dir) if cache_dir is not None else None,
                     checkpoint_key=checkpoint_key, knn_batch_size=knn_batch_size,
+                    use_raw_api_descriptions=use_raw_api_descriptions,
                     memory='process_peak_rss_bytes', intervals='paired_validation_bootstrap')
     (output / 'manifest.json').write_text(_json(manifest) + '\n', encoding='utf-8')
     _save_grid_inputs(output, data, ('train', 'val'), evaluation.coverage)
@@ -619,18 +643,20 @@ def _filter_source_duplicates(data, targets, threshold, *, dataset_name='ToolBen
 def run_transfer(data, trials, validation, targets, output, *, hybrid_selection, weights, device,
                  seed=67, bootstrap_seed=68, verbose=False, cache_dir=DEFAULT_EMBEDDING_CACHE,
                  knn_batch_size=128, duplicate_threshold=.9, winners_only=False,
-                 dataset_name='ToolBench'):
-    """Оценить конфигурации ToolLens на полных каталогах целевых test-сплитов.
+                 dataset_name='ToolBench', source_name='ToolLens', same_source=None,
+                 use_raw_api_descriptions=False, filter_duplicates=True):
+    """Оценить конфигурации источника на полных каталогах целевых test-сплитов.
 
-    Каталоги ToolBench уже сопоставлены с ToolLens через align_target. Для ToolLens
-    test используется исходный каталог. При winners_only оцениваются только
-    победители validation. Состав гибридов также определяется до оценки.
-    Целевые запросы из общих с ToolLens train или validation групп дубликатов исключаются.
+    Для переноса целевые каталоги заранее сопоставляются через align_target.
+    При same_source проверяются исходный каталог и непересечение ID запросов.
+    По умолчанию same_source определяется совпадением имён наборов данных.
+    При winners_only оцениваются победители validation. При filter_duplicates
+    из test исключаются компоненты дубликатов, общие с train или validation.
     """
     valid_ids = set(validation['trials'].loc[lambda table: table['status'].eq('ok'), 'trial_id'])
     trials = [trial for trial in trials if trial.trial_id in valid_ids]
     if not valid_ids or not data.queries.get('train') or not targets:
-        raise ValueError(f'Для оценки нужны допустимые конфигурации, ToolLens train и цели {dataset_name}')
+        raise ValueError(f'Для оценки нужны допустимые конфигурации, {source_name} train и цели {dataset_name}')
     if {trial.trial_id for trial in trials} != valid_ids:
         raise ValueError('Сетка переноса должна включать все допустимые конфигурации validation')
 
@@ -648,35 +674,43 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
         raise ValueError('Компоненты гибридов должны совпадать с выбором на validation')
     component_ids = set(components.values())
 
-    if dataset_name == 'ToolLens':
+    if same_source is None:
+        same_source = dataset_name == source_name
+    if same_source:
         source_ids = set(data.queries.get('train', {})) | set(data.queries.get('val', {}))
         for name, target in targets.items():
             if source_ids.intersection(target.queries.get('test', {})):
-                raise ValueError(f'ID запросов ToolLens {name} пересекаются с train или validation')
+                raise ValueError(f'ID запросов {dataset_name} {name} пересекаются с train или validation')
             if target.corpus != data.corpus:
-                raise ValueError(f'Для ToolLens {name} нужен полный исходный каталог API')
+                raise ValueError(f'Для {dataset_name} {name} нужен полный исходный каталог API')
 
-    targets, excluded_duplicates = _filter_source_duplicates(
-        data, targets, duplicate_threshold, dataset_name=dataset_name)
+    if filter_duplicates:
+        targets, excluded_duplicates = _filter_source_duplicates(
+            data, targets, duplicate_threshold, dataset_name=dataset_name)
+    else:
+        excluded_duplicates = {name: set() for name in targets}
     groups, max_neighbors, needs_weights, checkpoint_key = _grid_groups(
         trials, weights, cache_dir, knn_batch_size)
     history = {api for links in data.qrels['train'].values() for api, rel in links.items() if rel > 0}
     train_corpus = {api: data.corpus[api] for api in sorted(history)}
     evaluations = {
         name: _GridEvaluation(target, 'test', train_corpus, cache_dir=cache_dir,
-                              max_neighbors=max_neighbors, knn_batch_size=knn_batch_size)
+                              max_neighbors=max_neighbors, knn_batch_size=knn_batch_size,
+                              use_raw_api_descriptions=use_raw_api_descriptions)
         for name, target in targets.items()
     }
     output = Path(output)
     output.mkdir(parents=True)
     manifest = dict(seed=seed, bootstrap_seed=bootstrap_seed, device=device, weights=str(weights),
-                    checkpoint_key=checkpoint_key, groups=list(targets), fit_split='ToolLens train',
-                    selection_split='ToolLens validation', evaluation_split=f'{dataset_name} test',
+                    checkpoint_key=checkpoint_key, groups=list(targets), fit_split=f'{source_name} train',
+                    selection_split=f'{source_name} validation', evaluation_split=f'{dataset_name} test',
                     selection=SELECTION, winners_only=winners_only,
                     planned_trials=len(trials), planned_fits=len(groups),
                     embedding_cache=str(cache_dir) if cache_dir is not None else None,
-                    knn_batch_size=knn_batch_size, memory='process_peak_rss_bytes',
-                    duplicate_threshold=duplicate_threshold,
+                    knn_batch_size=knn_batch_size, memory='process_peak_rss_bytes', same_source=same_source,
+                    use_raw_api_descriptions=use_raw_api_descriptions,
+                    filter_duplicates=filter_duplicates,
+                    duplicate_threshold=duplicate_threshold if filter_duplicates else None,
                     excluded_source_duplicates={name: len(ids) for name, ids in excluded_duplicates.items()},
                     intervals='paired_test_bootstrap', best_trials=frozen, hybrid_selection=hybrid_selection)
     (output / 'manifest.json').write_text(_json(manifest) + '\n', encoding='utf-8')
