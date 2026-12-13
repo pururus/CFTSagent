@@ -1,0 +1,544 @@
+{
+  "second-wave/combinations-small": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "f408eea43ac4da9ffb3037c08aa71178209dfa27554fb1755891363f055eed35"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161411,
+      "validation": 20178,
+      "test": 20181
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "144cb5468e64dd2a605d17e07124e0ff1251b3d66badf7469a33087c263b924f"
+  },
+  "second-wave/evaluate-base-toolret-smoothing": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "92aaf54ebd21613330586e3aee96e44a386aca2b78e498ac6df4bd3ac8a63f74",
+      "queries.jsonl": "939cc343b91a14d208671f995365149794db729532b6191b86d57298de5061ee"
+    },
+    "seed": 42,
+    "catalog_size": 44453,
+    "split_sizes": {
+      "train": 187100,
+      "validation": 20789,
+      "test": 7960
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "source_sha256": "ec268109fa04b9478964848bebe7d50c7437d005cc6534faa3c11f1b7d985b8c"
+  },
+  "second-wave/evaluate-toolret-smoothing": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "92aaf54ebd21613330586e3aee96e44a386aca2b78e498ac6df4bd3ac8a63f74",
+      "queries.jsonl": "939cc343b91a14d208671f995365149794db729532b6191b86d57298de5061ee"
+    },
+    "seed": 42,
+    "catalog_size": 44453,
+    "split_sizes": {
+      "train": 187100,
+      "validation": 20789,
+      "test": 7960
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "653e811fd5697486561ed259017add0578eb58d625f61bb9c9c22e80195b9049"
+  },
+  "second-wave/full-transfer-base": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "8a93ee1c3c2eda44f363d49b7462412b458d85b7d63a51e3bd42363e65c9bded",
+      "queries.jsonl": "56ca1917e68f51699b0ad691fe0e19a4acb3f231d363dd9ffdd6c58fad687412"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "source_sha256": "615cdc9f20ef61413c791bc25bbfc140e53b88fc95f94bbd8ae01955219f9d7b"
+  },
+  "second-wave/full-transfer-small": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "8a93ee1c3c2eda44f363d49b7462412b458d85b7d63a51e3bd42363e65c9bded",
+      "queries.jsonl": "56ca1917e68f51699b0ad691fe0e19a4acb3f231d363dd9ffdd6c58fad687412"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "1107dec31386bf6028b07d8cf66f10836b43531593c9fc734a7d54f29a790938"
+  },
+  "second-wave/matched-history-toolbench": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "df3b9a7bd2b599b5f806a76417624998915b7579378788dd4c51f68f1a8c7846"
+  },
+  "second-wave/toolbench-bge-base": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "source_sha256": "2e4f6cc6fd10d36d741ead214a064d6ef05f7a05fe87505aeb9d7482b2bf73f6"
+  },
+  "second-wave/toolbench-calibrated": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "3d81c132337373ced22d132317bdb458ac7e1efb3aab76d8ec788502a425fb45"
+  },
+  "second-wave/toollens-bge-base": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "seed": 42,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 15015,
+      "validation": 1877,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "source_sha256": "8791e095ed7a26c609becd47a4e21055e3a95f71f7c6519d8e219ba92d51c4c1"
+  },
+  "second-wave/toollens-calibrated": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "seed": 42,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 15015,
+      "validation": 1877,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "1b4bf4c55147f06edee08347a824d787f71db1b705d97288b91ceae173751a5c"
+  },
+  "second-wave/tower-toolbench-42-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 42,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 0,
+        "learning_rate": 1e-06,
+        "weight_decay": 0.0,
+        "epoch": 2.8225622230868677,
+        "optimizer_step": 1100,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6505004009231925,
+        "query_identity_frobenius": 0.2794949412345886,
+        "query_identity_relative": 0.014262916494039834,
+        "item_identity_frobenius": 0.30849501490592957,
+        "item_identity_relative": 0.01574282030649621,
+        "FullCoverage@10": 0.325271348565198,
+        "Recall@10": 0.5255932222057059,
+        "selected": true
+      }
+    },
+    "source_sha256": "2c67cc50ef5292c9f91a32b32f3c6e69c4d2666920ae8e58ddc2c6b7abf77498"
+  },
+  "second-wave/tower-toolbench-43-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 43,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 0,
+        "learning_rate": 1e-06,
+        "weight_decay": 0.0,
+        "epoch": 2.5655115283722214,
+        "optimizer_step": 1000,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.650980838320472,
+        "query_identity_frobenius": 0.2549355924129486,
+        "query_identity_relative": 0.013009627472622305,
+        "item_identity_frobenius": 0.28127211332321167,
+        "item_identity_relative": 0.01435360742741989,
+        "FullCoverage@10": 0.325271348565198,
+        "Recall@10": 0.5250604963533091,
+        "selected": true
+      }
+    },
+    "source_sha256": "3dd989c0b777fd266c781297497e78687e9519ce9dcb7a58adbcf938c3f407ab"
+  },
+  "second-wave/tower-toolbench-44-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "seed": 44,
+    "catalog_size": 16351,
+    "split_sizes": {
+      "train": 161416,
+      "validation": 20177,
+      "test": 20177
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 2,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0,
+        "epoch": 0.02570506947146461,
+        "optimizer_step": 10,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6546976864337921,
+        "query_identity_frobenius": 0.2748483419418335,
+        "query_identity_relative": 0.0140257957168226,
+        "item_identity_frobenius": 0.2947845757007599,
+        "item_identity_relative": 0.015043162385618807,
+        "FullCoverage@10": 0.32581652376468256,
+        "Recall@10": 0.5255300904455918,
+        "selected": true
+      }
+    },
+    "source_sha256": "07f500286f703825c69b7c1b7a6f99c9070916154ace14a4cf8ca6094828eef1"
+  },
+  "second-wave/tower-toollens-42-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "seed": 42,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 15015,
+      "validation": 1877,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 2,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0,
+        "epoch": 0.6420062695924765,
+        "optimizer_step": 25,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6634444332122803,
+        "query_identity_frobenius": 0.6896716356277466,
+        "query_identity_relative": 0.03519465827830548,
+        "item_identity_frobenius": 0.7194941639900208,
+        "item_identity_relative": 0.03671653280595654,
+        "FullCoverage@10": 0.2189664358018114,
+        "Recall@10": 0.5511454448588168,
+        "selected": true
+      }
+    },
+    "source_sha256": "f9ff55d6843783b177600255f96958b3a13ff5d85a3f2bb2c08bcd11f96c31ae"
+  },
+  "second-wave/tower-toollens-43-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "seed": 43,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 15015,
+      "validation": 1877,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 2,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0,
+        "epoch": 0.6420062695924765,
+        "optimizer_step": 25,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6632029676437378,
+        "query_identity_frobenius": 0.6923986077308655,
+        "query_identity_relative": 0.03533381849071059,
+        "item_identity_frobenius": 0.72059565782547,
+        "item_identity_relative": 0.036772743177866364,
+        "FullCoverage@10": 0.21949920085242408,
+        "Recall@10": 0.5501687089326934,
+        "selected": true
+      }
+    },
+    "source_sha256": "88befa756e366ce11f0e76d6681470948e84e97a9e4dd1fae9e7c4c4d766000d"
+  },
+  "second-wave/tower-toollens-44-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "seed": 44,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 15015,
+      "validation": 1877,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 2,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0,
+        "epoch": 0.6420062695924765,
+        "optimizer_step": 25,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6634506940841675,
+        "query_identity_frobenius": 0.6915172934532166,
+        "query_identity_relative": 0.03528884410980915,
+        "item_identity_frobenius": 0.7197033166885376,
+        "item_identity_relative": 0.03672720608490847,
+        "FullCoverage@10": 0.22322855620671284,
+        "Recall@10": 0.5545196235126969,
+        "selected": true
+      }
+    },
+    "source_sha256": "c6502ce3b5b19e4b65e3466d3e6bb47eb4dc4ea95cf52dd20a8127c2e90e45e4"
+  },
+  "second-wave/tower-toolret-42-eval": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "92aaf54ebd21613330586e3aee96e44a386aca2b78e498ac6df4bd3ac8a63f74",
+      "queries.jsonl": "939cc343b91a14d208671f995365149794db729532b6191b86d57298de5061ee"
+    },
+    "seed": 42,
+    "catalog_size": 44453,
+    "split_sizes": {
+      "train": 187100,
+      "validation": 20789,
+      "test": 7960
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "twotower",
+      "selected": {
+        "trial": 1,
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "epoch": 0.259094888442445,
+        "optimizer_step": 100,
+        "checkpoint_kind": "learned",
+        "train_bpr_loss": 0.6534221637248993,
+        "query_identity_frobenius": 0.2862702012062073,
+        "query_identity_relative": 0.014608665031647528,
+        "item_identity_frobenius": 0.3085242211818695,
+        "item_identity_relative": 0.015744310733024125,
+        "FullCoverage@10": 0.33618740680167397,
+        "Recall@10": 0.49770872416502354,
+        "selected": true
+      }
+    },
+    "source_sha256": "176b56d73aabd65b8ecce0fab8f82040d7a603e5c41abc9951cb5af11eb7ba9e"
+  },
+  "second-wave/transfer-base": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "f20eb33a7b58b95253ac2897e084dbe98b1695d16c7e49f26cf8908d3c46727f",
+      "queries.jsonl": "1a476e9703a10a035bbf2e9f6d6876ebcae51957d6167aac5f6be8d46fd40bed"
+    },
+    "seed": 42,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 1738,
+      "validation": 198,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+    },
+    "source_sha256": "a85eec91344bef050e78d3a73a56781b66dfcd60e1f464ac8b276e14950455ec"
+  },
+  "second-wave/transfer-small": {
+    "schema_version": 2,
+    "data_sha256": {
+      "corpus.jsonl": "f20eb33a7b58b95253ac2897e084dbe98b1695d16c7e49f26cf8908d3c46727f",
+      "queries.jsonl": "1a476e9703a10a035bbf2e9f6d6876ebcae51957d6167aac5f6be8d46fd40bed"
+    },
+    "seed": 42,
+    "catalog_size": 464,
+    "split_sizes": {
+      "train": 1738,
+      "validation": 198,
+      "test": 1877
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "confidence": 0.95
+    },
+    "encoder": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "source_sha256": "67b0e2b091159ee9dcd844d21928a018c542c43123c1c6689cb83a423ca044a6"
+  }
+}

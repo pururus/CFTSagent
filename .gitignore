@@ -1,3 +1,13 @@
 
 /data/ToolBench/raw/
 */__pycache__/
+/.venv/
+/data/tool_selection/raw/
+/data/tool_selection/prepared/
+/output/tool_selection/reproduction/
+/pdf/*.aux
+/pdf/*.fdb_latexmk
+/pdf/*.fls
+/pdf/*.log
+/pdf/*.out
+/pdf/*.xdv
