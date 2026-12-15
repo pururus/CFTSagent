@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from copy import copy
 import json
+import logging
 import math
 from pathlib import Path
 
@@ -15,31 +16,63 @@ from .bge import BatchProgress, ZeroShotBGERanker
 from .cf_training import NegativeSampler
 
 
+logger = logging.getLogger(__name__)
+
+
+def _resolve_projected_device(choice):
+    from experiments.model_suite import resolve_device
+    import torch
+
+    if choice == 'auto':
+        return resolve_device(choice)
+    device = torch.device(choice)
+    if device.type in ('cpu', 'cuda', 'mps'):
+        resolve_device(device.type)
+    return str(device)
+
+
 class ProjectedBGERanker(ZeroShotBGERanker):
     """Обучить линейную проекцию для косинусного поиска в общем пространстве.
 
-    Каждый позитив сравнивается с одним случайным допустимым train API.
+    Каждый позитив сравнивается с одним допустимым train API.
     Энкодер вычисляет исходные эмбеддинги один раз перед оптимизацией.
     """
 
     def __init__(self, model_path: ModelPath | None = None, *, revision: str | None = None,
                  query_instruction: str = '', max_length: int = 512, batch_size: int = 32,
                  encoder: Encoder | None = None, device: str = 'cpu', projection_dim: int = 64,
-                 epochs: int = 5, learning_rate: float = .01, temperature: float = .05,
-                 seed: int = 42) -> None:
-        super().__init__(model_path, revision, query_instruction, max_length, batch_size, encoder, device)
+                 epochs: int = 5, learning_rate: float = .01, temperature: float | None = .05,
+                 seed: int = 42, loss: str = 'bpr', negative_sampling: str = 'random',
+                 semantic_pool_size: int = 20, encoder_device: str | None = None) -> None:
+        self.encoder_device = device if encoder_device is None else encoder_device
+        self.optimizer_device = device
+        super().__init__(model_path, revision, query_instruction, max_length, batch_size, encoder,
+                         self.encoder_device)
         if any(type(value) is not int or value < 1 for value in (projection_dim, epochs)):
             raise ValueError('Размерность проекции и число эпох должны быть положительными целыми')
         if type(seed) is not int or not 0 <= seed < 2**63:
             raise ValueError('Недопустимый seed')
+        if (loss, negative_sampling) not in (('mse', 'random'), ('bpr', 'random'), ('bpr', 'semantic')):
+            raise ValueError('Допустимые пары loss и negative_sampling: mse/random, bpr/random, bpr/semantic')
+        active_rates = (learning_rate, temperature) if loss == 'bpr' else (learning_rate,)
         if any(isinstance(value, bool) or not isinstance(value, (int, float))
-               or not math.isfinite(value) or value <= 0 for value in (learning_rate, temperature)):
+               or not math.isfinite(value) or value <= 0 for value in active_rates):
             raise ValueError('Шаг обучения и температура должны быть конечными и положительными')
+        if negative_sampling == 'semantic' and (type(semantic_pool_size) is not int or semantic_pool_size < 1):
+            raise ValueError('Размер семантического пула должен быть положительным целым')
         if not isinstance(query_instruction, str):
             raise ValueError('Инструкция должна быть строкой')
         self.projection_dim, self.epochs = projection_dim, epochs
-        self.learning_rate, self.temperature, self.seed = learning_rate, temperature, seed
+        self.learning_rate, self.seed = learning_rate, seed
+        self.temperature = temperature if loss == 'bpr' else None
+        self.loss, self.negative_sampling = loss, negative_sampling
+        self.semantic_pool_size = semantic_pool_size if negative_sampling == 'semantic' else None
         self.projection_ = None
+
+    def _encoder(self) -> Encoder:
+        if self.encoder is None:
+            self.device = _resolve_projected_device(self.encoder_device)
+        return super()._encoder()
 
     def _project(self, embeddings: NDArray[np.float64]) -> NDArray[np.float64]:
         if embeddings.shape[1] != self.projection_.shape[0]:
@@ -68,12 +101,15 @@ class ProjectedBGERanker(ZeroShotBGERanker):
                 rows.extend([len(queries)] * len(positives))
                 columns.extend(positives)
                 queries.append(self.query_instruction + train_queries[query_id])
+        skipped_rows = len(train_queries) - len(queries)
+        logger.info('Projected BGE — пропущено строк без допустимых пар: %d', skipped_rows)
         if not rows:
             raise ValueError('Для дообучения нужен запрос с позитивом и допустимым негативом')
         targets = sparse.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, columns)),
                                     shape=(len(queries), len(api_ids)))
         candidate = copy(self)
         candidate.projection_ = None
+        candidate.skipped_rows_ = skipped_rows
         query_embeddings = candidate._build_vectors(queries)
         api_embeddings = candidate._build_vectors(list(descriptions.values()), query_embeddings.shape[1])
         candidate.projection_, candidate.loss_history_ = candidate._learn_projection(
@@ -87,13 +123,18 @@ class ProjectedBGERanker(ZeroShotBGERanker):
         import torch
         from torch.nn import functional as F
 
+        optimizer_device = _resolve_projected_device(self.optimizer_device)
         rng = np.random.default_rng(self.seed)
-        sampler = NegativeSampler(targets, 'random', rng)
+        if self.negative_sampling == 'semantic':
+            sampler = NegativeSampler(targets, 'semantic', rng, queries, apis,
+                                      hard_pool_size=self.semantic_pool_size)
+        else:
+            sampler = NegativeSampler(targets, 'random', rng)
         pairs = targets.tocoo(copy=False)
-        query_vectors = torch.as_tensor(queries, dtype=torch.float32, device=self.device)
-        api_vectors = torch.as_tensor(apis, dtype=torch.float32, device=self.device)
+        query_vectors = torch.as_tensor(queries, dtype=torch.float32, device=optimizer_device)
+        api_vectors = torch.as_tensor(apis, dtype=torch.float32, device=optimizer_device)
         initial = rng.normal(0, queries.shape[1] ** -.5, (queries.shape[1], self.projection_dim))
-        projection = torch.nn.Parameter(torch.as_tensor(initial, dtype=torch.float32, device=self.device))
+        projection = torch.nn.Parameter(torch.as_tensor(initial, dtype=torch.float32, device=optimizer_device))
         optimizer = torch.optim.Adam([projection], lr=self.learning_rate)
         history = []
         total_steps = self.epochs * ((pairs.nnz + self.batch_size - 1) // self.batch_size)
@@ -110,7 +151,13 @@ class ProjectedBGERanker(ZeroShotBGERanker):
                 query = F.normalize(query_vectors[rows.tolist()] @ projection, dim=1)
                 positive = F.normalize(api_vectors[positives.tolist()] @ projection, dim=1)
                 negative = F.normalize(api_vectors[negatives] @ projection, dim=1)
-                loss = F.softplus((query * (negative - positive)).sum(dim=1) / self.temperature).mean()
+                if self.loss == 'bpr':
+                    # Порядок операций соответствует прежнему температурному BPR.
+                    loss = F.softplus((query * (negative - positive)).sum(dim=1) / self.temperature).mean()
+                else:
+                    positive_scores = (query * positive).sum(dim=1)
+                    negative_scores = (query * negative).sum(dim=1)
+                    loss = .5 * ((positive_scores - 1).square() + negative_scores.square()).mean()
                 loss_value = loss.detach().item()
                 if not math.isfinite(loss_value):
                     raise ValueError('Неконечная функция потерь проектора BGE')
@@ -126,23 +173,34 @@ class ProjectedBGERanker(ZeroShotBGERanker):
 
     def _model_data(self) -> dict:
         data = super()._model_data()
-        data.update(version=1, type='projected_bge', projection=self.projection_.tolist(),
+        data.update(version=2, type='projected_bge', projection=self.projection_.tolist(),
                     projection_dim=self.projection_dim, epochs=self.epochs, seed=self.seed,
-                    learning_rate=self.learning_rate, temperature=self.temperature,
-                    loss_history=self.loss_history_)
+                    learning_rate=self.learning_rate, loss=self.loss, negative_sampling=self.negative_sampling,
+                    loss_history=self.loss_history_, skipped_rows=self.skipped_rows_,
+                    device=self.optimizer_device, encoder_device=self.encoder_device)
+        if self.loss == 'bpr':
+            data['temperature'] = self.temperature
+        if self.negative_sampling == 'semantic':
+            data['semantic_pool_size'] = self.semantic_pool_size
         return data
 
     def load(self, path: ModelPath) -> None:
         try:
             data = json.loads((Path(path) / 'model.json').read_text(encoding='utf-8'))
-            if data['version'] != 1 or data['type'] != 'projected_bge':
+            if data['version'] not in (1, 2) or data['type'] != 'projected_bge':
                 raise ValueError('Несовместимый артефакт Projected BGE')
+            options = {}
+            if data['version'] == 2:
+                options = dict(loss=data['loss'], negative_sampling=data['negative_sampling'],
+                               encoder_device=data['encoder_device'])
+                if data['negative_sampling'] == 'semantic':
+                    options['semantic_pool_size'] = data['semantic_pool_size']
             candidate = type(self)(
                 model_path=data['model_path'], revision=data['revision'], encoder=self._injected_encoder,
                 query_instruction=data['query_instruction'], max_length=data['max_length'],
                 batch_size=data['batch_size'], device=data['device'], projection_dim=data['projection_dim'],
                 epochs=data['epochs'], seed=data['seed'], learning_rate=data['learning_rate'],
-                temperature=data['temperature'],
+                temperature=data.get('temperature'), **options,
             )
             if candidate.encoder is None and (not candidate.model_path or not Path(candidate.model_path).is_dir()):
                 raise FileNotFoundError('Локальные веса не найдены')
@@ -160,6 +218,10 @@ class ProjectedBGERanker(ZeroShotBGERanker):
                            or not math.isfinite(value) or value < 0 for value in history)):
                 raise ValueError('Некорректная история обучения проектора BGE')
             candidate.loss_history_ = history
+            skipped_rows = data['skipped_rows'] if data['version'] == 2 else None
+            if skipped_rows is not None and (type(skipped_rows) is not int or skipped_rows < 0):
+                raise ValueError('Некорректное число строк без допустимых пар')
+            candidate.skipped_rows_ = skipped_rows
         except (KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError('Неверный формат Projected BGE') from exc
         self.__dict__.update(candidate.__dict__)
