@@ -1,0 +1,56 @@
+[
+  {
+    "api_format": "4_fields",
+    "source": "ToolBench G3",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8665,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/4_fields/ToolBench-G3"
+  },
+  {
+    "api_format": "4_fields",
+    "source": "ToolLens",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8745,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/4_fields/ToolLens"
+  },
+  {
+    "api_format": "4_fields_with_schema",
+    "source": "ToolBench G3",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8665,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/4_fields_with_schema/ToolBench-G3"
+  },
+  {
+    "api_format": "4_fields_with_schema",
+    "source": "ToolLens",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8745,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/4_fields_with_schema/ToolLens"
+  },
+  {
+    "api_format": "full",
+    "source": "ToolBench G3",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8665,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/full/ToolBench-G3"
+  },
+  {
+    "api_format": "full",
+    "source": "ToolLens",
+    "cf_factors": "16, 32, 64",
+    "planned_trials": 8745,
+    "successful_trials": 8745,
+    "selected_methods": 45,
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/exp1_res/full/ToolLens"
+  }
+]

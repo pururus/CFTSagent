@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "train": "d9a9ccad0504592843bbc4fb43e90aab0fee22d4ecf21be02c6e3dd6b1eb490a",
+  "fits": {
+    "6719c01098797e5e": "fa160079c85867cccc324ccdcfd71d3beef01318680517a2c461487072e367e0",
+    "bae73567d77ac88a": "d356953c658f91ebf0db19fd46e3ab5ccd0e195de224bb42bfae6f5495348831",
+    "d53e208414635b1c": "e6df2cd2fcb5c8a65d23fae17d05f980210e3f36e8afefdff7a7238665db4e5f",
+    "f53c9ba682b58d4b": "dbd98980e5de2afcf7c15bde5f231e37c361c15c0fc9f3f604f04cc7ab7f76f9"
+  },
+  "summary_keys": [],
+  "rows": {
+    "test": {
+      "6719c01098797e5e": "64b88fe5b36aa6204578985d1081af5705b43f6caae630ac9eaa97a3f1693a38",
+      "bae73567d77ac88a": "2a6aaa81bfa85e81ce6c7065febb4261b9a8be40536f0b608c45c70ea2fb5898",
+      "d53e208414635b1c": "e01944f2c8a3a28af99b0eb86292751670e430e9097ec490b3c0e2389f0ff7df",
+      "f53c9ba682b58d4b": "22818b586b8f2b43603dd0ce203632fa525ba412d0debfc565bef4b8fa65bf9e"
+    }
+  }
+}

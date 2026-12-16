@@ -1,0 +1,79 @@
+{
+  "bootstrap_seed": 68,
+  "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+  "device": "cuda",
+  "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+  "evaluation_digests": {
+    "": "02ec1b904b4c7aec4dff5c7b63f9e4159681e876d462a1082f4415c9f3cca981"
+  },
+  "intervals": "paired_validation_bootstrap",
+  "knn_batch_size": 128,
+  "memory": "process_peak_rss_bytes",
+  "planned_fits": 124,
+  "planned_trials": 124,
+  "seed": 67,
+  "selection": [
+    "FullCoverage@10",
+    "Recall@10",
+    "NDCG@10"
+  ],
+  "split": "val",
+  "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+  "use_raw_api_descriptions": true,
+  "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+  "archive_device": "mps",
+  "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/full/ToolLens",
+  "source_manifests": {
+    "LightFM": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+      "device": "cuda",
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "": "02ec1b904b4c7aec4dff5c7b63f9e4159681e876d462a1082f4415c9f3cca981"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 24,
+      "planned_trials": 24,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5"
+    },
+    "other": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+      "device": "cuda",
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "": "02ec1b904b4c7aec4dff5c7b63f9e4159681e876d462a1082f4415c9f3cca981"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 1852,
+      "planned_trials": 8492,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+      "archive_device": "mps",
+      "archive": "c:\\Users\\alex\\CFTSagent\\output\\cf_experiments\\20261202T214754Z_25d58862\\full\\ToolLens"
+    }
+  },
+  "reconstructed_from_exports": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/20261216T101850Z_a8cfa087/full/ToolLens/validation"
+}

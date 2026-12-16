@@ -1,0 +1,70 @@
+{
+  "LightFM": {
+    "base_model": "LightFM",
+    "fit_config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 32,
+      "learning_rate": 0.003,
+      "loss": "bpr",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "inference_config": {},
+    "trial_id": "706f4ad767bb2d45"
+  },
+  "CMF": {
+    "trial_id": "f53c9ba682b58d4b",
+    "base_model": "CMF",
+    "fit_config": {
+      "aux_weight": 0.3,
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "bpr",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.001
+    },
+    "inference_config": {}
+  },
+  "FM": {
+    "trial_id": "bae73567d77ac88a",
+    "base_model": "FM",
+    "fit_config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "inference_config": {}
+  },
+  "HybridSVD + refinement": {
+    "trial_id": "273cadc0b5e74be7",
+    "base_model": "HybridSVD + refinement",
+    "fit_config": {
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.1,
+      "similarity_weight": 0.1
+    },
+    "inference_config": {}
+  }
+}

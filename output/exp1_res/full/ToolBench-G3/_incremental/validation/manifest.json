@@ -1,0 +1,76 @@
+{
+  "bootstrap_seed": 68,
+  "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+  "device": "cuda",
+  "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+  "evaluation_digests": {
+    "": "bdcd270004a6d147886db6697661018e031d66891d52a366d8858eb5dcba9f07"
+  },
+  "intervals": "paired_validation_bootstrap",
+  "knn_batch_size": 128,
+  "memory": "process_peak_rss_bytes",
+  "planned_fits": 124,
+  "planned_trials": 124,
+  "seed": 67,
+  "selection": [
+    "FullCoverage@10",
+    "Recall@10",
+    "NDCG@10"
+  ],
+  "split": "val",
+  "train_digest": "919385e6670053b411ee3033f2b9492f04aad4746cc13703d77fb0d7dc50c805",
+  "use_raw_api_descriptions": true,
+  "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+  "archive_device": "mps",
+  "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/full/ToolBench-G3",
+  "source_manifests": {
+    "LightFM": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+      "device": "cuda",
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "": "bdcd270004a6d147886db6697661018e031d66891d52a366d8858eb5dcba9f07"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 24,
+      "planned_trials": 24,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "919385e6670053b411ee3033f2b9492f04aad4746cc13703d77fb0d7dc50c805",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5"
+    },
+    "other": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+      "device": "cuda",
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "": "bdcd270004a6d147886db6697661018e031d66891d52a366d8858eb5dcba9f07"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 100,
+      "planned_trials": 100,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "919385e6670053b411ee3033f2b9492f04aad4746cc13703d77fb0d7dc50c805",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5"
+    }
+  }
+}

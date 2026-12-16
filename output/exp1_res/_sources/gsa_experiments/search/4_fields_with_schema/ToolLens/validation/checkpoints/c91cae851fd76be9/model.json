@@ -1,0 +1,1 @@
+{"version": 1, "type": "qsa", "config": {"model_path": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5", "revision": null, "device": "cuda", "query_instruction": "", "max_length": 512, "batch_size": 32, "score_block_size": 1024, "alpha": 0.5, "k_max": 8, "gamma": 0.95, "kappa": 12.5, "max_iter": 30}}

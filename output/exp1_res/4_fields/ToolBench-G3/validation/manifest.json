@@ -1,0 +1,238 @@
+{
+  "bootstrap_seed": 68,
+  "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+  "device": "mixed",
+  "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+  "evaluation_digests": {
+    "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+  },
+  "intervals": "paired_validation_bootstrap",
+  "knn_batch_size": 128,
+  "memory": "process_peak_rss_bytes",
+  "planned_fits": 1901,
+  "planned_trials": 8745,
+  "seed": 67,
+  "selection": [
+    "FullCoverage@10",
+    "Recall@10",
+    "NDCG@10"
+  ],
+  "split": "val",
+  "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+  "use_raw_api_descriptions": true,
+  "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+  "archive_device": "mps",
+  "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/4_fields/ToolBench-G3",
+  "source_manifests": {
+    "CF": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+      "device": "mixed",
+      "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+      "evaluation_digests": {
+        "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 1876,
+      "planned_trials": 8516,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+      "use_raw_api_descriptions": true,
+      "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+      "archive_device": "mps",
+      "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/4_fields/ToolBench-G3",
+      "source_manifests": {
+        "LightFM": {
+          "bootstrap_seed": 68,
+          "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+          "device": "cuda",
+          "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+          "evaluation_digests": {
+            "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+          },
+          "intervals": "paired_validation_bootstrap",
+          "knn_batch_size": 128,
+          "memory": "process_peak_rss_bytes",
+          "planned_fits": 1776,
+          "planned_trials": 8416,
+          "seed": 67,
+          "selection": [
+            "FullCoverage@10",
+            "Recall@10",
+            "NDCG@10"
+          ],
+          "split": "val",
+          "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+          "use_raw_api_descriptions": true,
+          "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+          "archive_device": "mps",
+          "archive": "c:\\Users\\alex\\CFTSagent\\output\\cf_experiments\\20261202T214754Z_25d58862\\4_fields\\ToolBench-G3"
+        },
+        "other": {
+          "bootstrap_seed": 68,
+          "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+          "device": "mps",
+          "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+          "evaluation_digests": {
+            "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+          },
+          "intervals": "paired_validation_bootstrap",
+          "knn_batch_size": 128,
+          "memory": "process_peak_rss_bytes",
+          "planned_fits": 1852,
+          "planned_trials": 8492,
+          "seed": 67,
+          "selection": [
+            "FullCoverage@10",
+            "Recall@10",
+            "NDCG@10"
+          ],
+          "split": "val",
+          "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+          "use_raw_api_descriptions": true,
+          "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+          "archive_device": "mps",
+          "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/4_fields/ToolBench-G3"
+        }
+      }
+    },
+    "default": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+      "device": "mps",
+      "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+      "encoder_checkpoints": {
+        "bge-small-en-v1.5": {
+          "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+          "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5"
+        }
+      },
+      "evaluation_digests": {
+        "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 2,
+      "planned_trials": 2,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+      "trial_encoders": {
+        "e4f68fd57dd08c63": "bge-small-en-v1.5"
+      },
+      "use_raw_api_descriptions": false,
+      "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5"
+    },
+    "search": {
+      "bootstrap_seed": 68,
+      "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+      "device": "mps",
+      "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+      "encoder_checkpoints": {
+        "bge-small-en-v1.5": {
+          "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+          "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5"
+        }
+      },
+      "evaluation_digests": {
+        "": "d331c5aaab7def1ead84ff80d571cb202a17825c51071c6818489dcb38903235"
+      },
+      "intervals": "paired_validation_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 8,
+      "planned_trials": 8,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "split": "val",
+      "train_digest": "5caa6318e66ed8fd8ab0863dd4eeefa29f6694cb859c8460882a56cbbf815679",
+      "trial_encoders": {
+        "3cb82aabea1448c3": "bge-small-en-v1.5",
+        "50b4ca78179261f6": "bge-small-en-v1.5",
+        "88b7a88abd7c2db6": "bge-small-en-v1.5",
+        "9dc013b7721fc49a": "bge-small-en-v1.5",
+        "c9f7968c00faa176": "bge-small-en-v1.5",
+        "e4f68fd57dd08c63": "bge-small-en-v1.5",
+        "fedf411495c95e11": "bge-small-en-v1.5"
+      },
+      "use_raw_api_descriptions": false,
+      "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5"
+    },
+    "bge-small": {
+      "api_format": "4_fields",
+      "bootstrap_seed": 68,
+      "encoder_name": "bge-small",
+      "frozen_bge_hybrid": {
+        "alpha": 0.1,
+        "m": 10
+      },
+      "frozen_cf_m": 20,
+      "frozen_cooc_betas": {
+        "BGE + Cooc": 0.5,
+        "BGE + Direct Query-kNN CF + Cooc": 0.1,
+        "Direct Query-kNN CF + Cooc": 0.0,
+        "Two-Tower + Cooc": 0.5,
+        "Two-Tower + Direct Query-kNN CF + Cooc": 0.05
+      },
+      "frozen_tt_hybrid": {
+        "alpha": 0.1,
+        "m": 10
+      },
+      "intervals": "paired_validation_bootstrap",
+      "memory": "process_peak_rss_bytes",
+      "planned_trials": 110,
+      "seed": 67,
+      "source": "ToolBench G3",
+      "split": "val",
+      "winning_two_tower_mode": "BPR/semantic"
+    },
+    "bge-base": {
+      "api_format": "4_fields",
+      "bootstrap_seed": 68,
+      "encoder_name": "bge-base",
+      "frozen_bge_hybrid": {
+        "alpha": 0.1,
+        "m": 10
+      },
+      "frozen_cf_m": 20,
+      "frozen_cooc_betas": {
+        "BGE + Cooc": 0.5,
+        "BGE + Direct Query-kNN CF + Cooc": 0.0,
+        "Direct Query-kNN CF + Cooc": 0.0,
+        "Two-Tower + Cooc": 0.5,
+        "Two-Tower + Direct Query-kNN CF + Cooc": 0.1
+      },
+      "frozen_tt_hybrid": {
+        "alpha": 0.1,
+        "m": 10
+      },
+      "intervals": "paired_validation_bootstrap",
+      "memory": "process_peak_rss_bytes",
+      "planned_trials": 110,
+      "seed": 67,
+      "source": "ToolBench G3",
+      "split": "val",
+      "winning_two_tower_mode": "MSE"
+    }
+  },
+  "branch_commit": "b0201095c348f23d9c78a90c7afc20cfe81cea03",
+  "split_details": "split_audit.csv"
+}

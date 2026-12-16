@@ -1,0 +1,7 @@
+api_format,source,cf_factors,planned_trials,successful_trials,selected_methods,directory
+4_fields,ToolBench G3,"16, 32, 64",8516,8436,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/4_fields/ToolBench-G3
+4_fields,ToolLens,"16, 32, 64",8516,8516,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/4_fields/ToolLens
+4_fields_with_schema,ToolBench G3,"16, 32, 64",8516,8436,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/4_fields_with_schema/ToolBench-G3
+4_fields_with_schema,ToolLens,"16, 32, 64",8516,8516,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/4_fields_with_schema/ToolLens
+full,ToolBench G3,"16, 32, 64",8516,8436,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/full/ToolBench-G3
+full,ToolLens,"16, 32, 64",8516,8516,16,/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/all_ext/full/ToolLens

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "train": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+  "fits": {
+    "706f4ad767bb2d45": "2eccaf9a1bb075a129984320df714338577a0c0c0fb93c0c6d1abe8fb7bd9d80"
+  },
+  "summary_keys": [],
+  "rows": {
+    "test": {
+      "706f4ad767bb2d45": "488fc7011661eba90287a9fcb0f5cc4b7d7be931c664210b3c29d983f887e1b0"
+    }
+  },
+  "unavailable_trial_ids": [
+    "f53c9ba682b58d4b",
+    "bae73567d77ac88a",
+    "273cadc0b5e74be7"
+  ]
+}

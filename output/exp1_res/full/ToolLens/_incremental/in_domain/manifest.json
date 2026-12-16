@@ -1,0 +1,144 @@
+{
+  "best_trials": {
+    "CMF": "f53c9ba682b58d4b",
+    "FM": "bae73567d77ac88a",
+    "HybridSVD + refinement": "273cadc0b5e74be7",
+    "LightFM": "706f4ad767bb2d45"
+  },
+  "bootstrap_seed": 68,
+  "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+  "device": "cuda",
+  "duplicate_threshold": null,
+  "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+  "evaluation_digests": {
+    "test": "81f530a9cf607c160792f504a72b6b5320abd009d3ec6f1df37929868c8e4eba"
+  },
+  "evaluation_split": "ToolLens test",
+  "excluded_source_duplicates": {
+    "test": 0
+  },
+  "filter_duplicates": false,
+  "fit_split": "ToolLens train",
+  "groups": [
+    "test"
+  ],
+  "hybrid_selection": null,
+  "intervals": "paired_test_bootstrap",
+  "knn_batch_size": 128,
+  "memory": "process_peak_rss_bytes",
+  "planned_fits": 4,
+  "planned_trials": 4,
+  "same_source": true,
+  "seed": 67,
+  "selection": [
+    "FullCoverage@10",
+    "Recall@10",
+    "NDCG@10"
+  ],
+  "selection_split": "ToolLens validation",
+  "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+  "use_raw_api_descriptions": true,
+  "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+  "winners_only": true,
+  "archive_device": "mps",
+  "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/full/ToolLens",
+  "source_manifests": {
+    "LightFM": {
+      "best_trials": {
+        "LightFM": "706f4ad767bb2d45"
+      },
+      "bootstrap_seed": 68,
+      "checkpoint_key": null,
+      "device": "cuda",
+      "duplicate_threshold": null,
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "test": "81f530a9cf607c160792f504a72b6b5320abd009d3ec6f1df37929868c8e4eba"
+      },
+      "evaluation_split": "ToolLens test",
+      "excluded_source_duplicates": {
+        "test": 0
+      },
+      "filter_duplicates": false,
+      "fit_split": "ToolLens train",
+      "groups": [
+        "test"
+      ],
+      "hybrid_selection": null,
+      "intervals": "paired_test_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 1,
+      "planned_trials": 1,
+      "same_source": true,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "selection_split": "ToolLens validation",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+      "winners_only": true
+    },
+    "other": {
+      "best_trials": {
+        "BGE": "25f1511e44ff85a2",
+        "BM25": "04ee68d2788b4b7c",
+        "CMF": "f53c9ba682b58d4b",
+        "FM": "bae73567d77ac88a",
+        "Family CF": "3d5bb4b805412c31",
+        "Family CF + API neighbors": "032ba6f43f25de70",
+        "Family CF + API projection": "cca4518a252fd32b",
+        "HybridSVD + refinement": "273cadc0b5e74be7",
+        "Popularity": "01cefa196357f7df",
+        "Projected BGE": "a2df8958a6a68c0e",
+        "Projected CF": "f8202e3df8206809",
+        "Projected CF + API neighbors": "64a95b36b1e6751d",
+        "Query-KNN CF": "3ed190b05522124e",
+        "Query-KNN CF + API neighbors": "bf9d1e8c98e840a9",
+        "Query-KNN CF + API projection": "591a1eae2bfab7db"
+      },
+      "bootstrap_seed": 68,
+      "checkpoint_key": "9179012b4a48a0cae1341878be725e335ee362ad49c77bfbdda6937c581003ff",
+      "device": "cuda",
+      "duplicate_threshold": null,
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "test": "81f530a9cf607c160792f504a72b6b5320abd009d3ec6f1df37929868c8e4eba"
+      },
+      "evaluation_split": "ToolLens test",
+      "excluded_source_duplicates": {
+        "test": 0
+      },
+      "filter_duplicates": false,
+      "fit_split": "ToolLens train",
+      "groups": [
+        "test"
+      ],
+      "hybrid_selection": null,
+      "intervals": "paired_test_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 12,
+      "planned_trials": 15,
+      "same_source": true,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "selection_split": "ToolLens validation",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+      "winners_only": true,
+      "archive_device": "mps",
+      "archive": "c:\\Users\\alex\\CFTSagent\\output\\cf_experiments\\20261202T214754Z_25d58862\\full\\ToolLens"
+    }
+  },
+  "reconstructed_from_exports": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/extensions/20261216T101850Z_a8cfa087/full/ToolLens/in_domain/test"
+}

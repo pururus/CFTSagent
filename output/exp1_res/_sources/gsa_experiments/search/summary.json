@@ -1,0 +1,18 @@
+{
+  "series": "search",
+  "validation": 6,
+  "test": 24,
+  "qsa_fit": 36,
+  "qsa_load": 21,
+  "encoder_checkpoints": {
+    "bge-small-en-v1.5": {
+      "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+      "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6"
+    }
+  },
+  "device": "mps",
+  "seed": 67,
+  "bootstrap_seed": 68,
+  "filter_duplicates": false,
+  "duplicate_threshold": null
+}

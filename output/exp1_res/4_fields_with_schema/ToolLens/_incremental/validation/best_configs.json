@@ -1,0 +1,85 @@
+{
+  "LightFM": {
+    "base_model": "LightFM",
+    "fit_config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "inference_config": {},
+    "trial_id": "6719c01098797e5e"
+  },
+  "CMF": {
+    "base_model": "CMF",
+    "fit_config": {
+      "aux_weight": 0.3,
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "bpr",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.001
+    },
+    "inference_config": {},
+    "trial_id": "f53c9ba682b58d4b"
+  },
+  "FM": {
+    "base_model": "FM",
+    "fit_config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "inference_config": {},
+    "trial_id": "bae73567d77ac88a"
+  },
+  "HybridSVD + refinement": {
+    "base_model": "HybridSVD + refinement",
+    "fit_config": {
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.1,
+      "similarity_weight": 0.1
+    },
+    "inference_config": {},
+    "trial_id": "273cadc0b5e74be7"
+  },
+  "Projected BGE": {
+    "base_model": "Projected BGE",
+    "fit_config": {
+      "batch_size": 32,
+      "epochs": 10,
+      "learning_rate": 0.01,
+      "loss": "mse",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "projection_dim": 128,
+      "query_instruction": ""
+    },
+    "inference_config": {},
+    "trial_id": "6e604049d5860b85"
+  }
+}

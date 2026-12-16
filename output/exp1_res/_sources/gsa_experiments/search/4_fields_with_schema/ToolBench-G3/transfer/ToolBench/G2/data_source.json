@@ -1,0 +1,19 @@
+{
+  "source": {
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G3",
+    "hashes": {
+      "apis.parquet": "60906b95c7d68106739d095306480e1914a171d53127322f84378e5de3dac0f4",
+      "requests.parquet": "7baf6d402c39a6a7f67aac222cfb1f28e1cd81f83290c2dbc9a606609369a5bc",
+      "interactions.parquet": "6b4e9b3c10397ad0d7ee44366446131b67e39f1cafdcaa8ed76181eb833b799f"
+    }
+  },
+  "target": {
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G2",
+    "hashes": {
+      "apis.parquet": "427afaf9b42e4232fb72e9f4966830058b45aa12a123d46e00926dd96c970b56",
+      "requests.parquet": "38b951307fdf9d0a776dc777fa0f141e9fce2e2583f97a7fc6e2dc9c9d7ee3eb",
+      "interactions.parquet": "46580289341f5c21c8305aeb1469254e29c151d022b1e46f1a2015a9fbb4b500"
+    }
+  },
+  "best_plot": "plots/ToolBench/G2/best.png"
+}

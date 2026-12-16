@@ -1,0 +1,74 @@
+{
+  "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G1",
+  "hashes": {
+    "apis.parquet": "6fc753ef21cae5bf226728161867edcf92f872c25e679f905fd84f51647fa875",
+    "requests.parquet": "1a75b4682379fba0a433c094fd5409727cfb0ca1278cafcebbbf4dd18f8d9c7d",
+    "interactions.parquet": "880b5a2aac1a22e9179e95cb2c32bc6f6fb89c42cd91a55c8bb37ff7971a1a2e"
+  },
+  "best_plot": "plots/ToolBench/G1/best.png",
+  "sources": {
+    "CF": {
+      "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G1",
+      "hashes": {
+        "apis.parquet": "6fc753ef21cae5bf226728161867edcf92f872c25e679f905fd84f51647fa875",
+        "requests.parquet": "1a75b4682379fba0a433c094fd5409727cfb0ca1278cafcebbbf4dd18f8d9c7d",
+        "interactions.parquet": "880b5a2aac1a22e9179e95cb2c32bc6f6fb89c42cd91a55c8bb37ff7971a1a2e"
+      },
+      "best_plot": "plots/ToolBench/G1/best.png"
+    },
+    "default": {
+      "source": {
+        "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolLens/processed/4_fields_with_schema",
+        "hashes": {
+          "apis.parquet": "1583c8f815aea6ee62185c9fb29ddf1a684cd3846d19aaefa8635649850a682c",
+          "requests.parquet": "8a01a4299cd8c8a1edc558ea940e652431939eff332559ce215cf75658510245",
+          "interactions.parquet": "4edbde5ab1e522fc3819991479fc4d15d2db0084d69acbcf73edf7c9e6fe9aa3"
+        }
+      },
+      "target": {
+        "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G1",
+        "hashes": {
+          "apis.parquet": "6fc753ef21cae5bf226728161867edcf92f872c25e679f905fd84f51647fa875",
+          "requests.parquet": "1a75b4682379fba0a433c094fd5409727cfb0ca1278cafcebbbf4dd18f8d9c7d",
+          "interactions.parquet": "880b5a2aac1a22e9179e95cb2c32bc6f6fb89c42cd91a55c8bb37ff7971a1a2e"
+        }
+      },
+      "best_plot": "plots/ToolBench/G1/best.png"
+    },
+    "search": {
+      "source": {
+        "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolLens/processed/4_fields_with_schema",
+        "hashes": {
+          "apis.parquet": "1583c8f815aea6ee62185c9fb29ddf1a684cd3846d19aaefa8635649850a682c",
+          "requests.parquet": "8a01a4299cd8c8a1edc558ea940e652431939eff332559ce215cf75658510245",
+          "interactions.parquet": "4edbde5ab1e522fc3819991479fc4d15d2db0084d69acbcf73edf7c9e6fe9aa3"
+        }
+      },
+      "target": {
+        "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolBench/processed/4_fields_with_schema/G1",
+        "hashes": {
+          "apis.parquet": "6fc753ef21cae5bf226728161867edcf92f872c25e679f905fd84f51647fa875",
+          "requests.parquet": "1a75b4682379fba0a433c094fd5409727cfb0ca1278cafcebbbf4dd18f8d9c7d",
+          "interactions.parquet": "880b5a2aac1a22e9179e95cb2c32bc6f6fb89c42cd91a55c8bb37ff7971a1a2e"
+        }
+      },
+      "best_plot": "plots/ToolBench/G1/best.png"
+    },
+    "bge-small": {
+      "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/repo/data/ToolBench/processed/4_fields_with_schema/G1",
+      "hashes": {
+        "apis.parquet": "e3f35b360c4fefa56d5e42c33e7b938acd9ef862b567e8439231296eec0ae6f0",
+        "interactions.parquet": "0c1c25c0162d722c223bed064c37c4d3fb83602e0004ff619807d483d5d94ab9",
+        "requests.parquet": "3c91b3ad43adb10575e9fac0ae69a5f3d8170b33578177d7b311b26caec9199c"
+      }
+    },
+    "bge-base": {
+      "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/repo/data/ToolBench/processed/4_fields_with_schema/G1",
+      "hashes": {
+        "apis.parquet": "e3f35b360c4fefa56d5e42c33e7b938acd9ef862b567e8439231296eec0ae6f0",
+        "interactions.parquet": "0c1c25c0162d722c223bed064c37c4d3fb83602e0004ff619807d483d5d94ab9",
+        "requests.parquet": "3c91b3ad43adb10575e9fac0ae69a5f3d8170b33578177d7b311b26caec9199c"
+      }
+    }
+  }
+}

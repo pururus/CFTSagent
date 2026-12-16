@@ -1,0 +1,8 @@
+{
+  "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/repo/data/ToolBench/processed/4_fields/G1",
+  "hashes": {
+    "apis.parquet": "b944031e4f274ffbb80f36c5239f16cc36436fec186416cab24cd8c3ba729262",
+    "interactions.parquet": "0c1c25c0162d722c223bed064c37c4d3fb83602e0004ff619807d483d5d94ab9",
+    "requests.parquet": "3c91b3ad43adb10575e9fac0ae69a5f3d8170b33578177d7b311b26caec9199c"
+  }
+}

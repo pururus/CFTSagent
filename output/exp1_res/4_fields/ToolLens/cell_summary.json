@@ -1,0 +1,94 @@
+{
+  "bge-small": {
+    "api_format": "4_fields",
+    "elapsed_s": 199.1465242751874,
+    "encoder_name": "bge-small",
+    "evaluations": [
+      {
+        "bge_cf_fc10": 0.9344698987746404,
+        "bge_fc10": 0.14224826851358552,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-small/4_fields/ToolLens/in_domain/test",
+        "same_source": true,
+        "target": "ToolLens",
+        "tt_cf_fc10": 0.9392647842301545,
+        "tt_fc10": 0.3633457645178476
+      },
+      {
+        "bge_cf_fc10": 0.004804392587508579,
+        "bge_fc10": 0.304735758407687,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-small/4_fields/ToolLens/transfer/ToolBench/G1",
+        "same_source": false,
+        "target": "ToolBench G1",
+        "tt_cf_fc10": 0.004346831388698238,
+        "tt_fc10": 0.0889956531686113
+      },
+      {
+        "bge_cf_fc10": 0.0013331717367591808,
+        "bge_fc10": 0.09901830081202279,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-small/4_fields/ToolLens/transfer/ToolBench/G2",
+        "same_source": false,
+        "target": "ToolBench G2",
+        "tt_cf_fc10": 0.0012119743061447098,
+        "tt_fc10": 0.011150163616531329
+      },
+      {
+        "bge_cf_fc10": 0.0,
+        "bge_fc10": 0.184,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-small/4_fields/ToolLens/transfer/ToolBench/G3",
+        "same_source": false,
+        "target": "ToolBench G3",
+        "tt_cf_fc10": 0.0,
+        "tt_fc10": 0.06442105263157895
+      }
+    ],
+    "source": "ToolLens",
+    "status": "completed",
+    "winning_two_tower_mode": "MSE"
+  },
+  "bge-base": {
+    "api_format": "4_fields",
+    "elapsed_s": 205.28483543312177,
+    "encoder_name": "bge-base",
+    "evaluations": [
+      {
+        "bge_cf_fc10": 0.9376664890783165,
+        "bge_fc10": 0.14064997336174748,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-base/4_fields/ToolLens/in_domain/test",
+        "same_source": true,
+        "target": "ToolLens",
+        "tt_cf_fc10": 0.9493873201917954,
+        "tt_fc10": 0.6009589770911028
+      },
+      {
+        "bge_cf_fc10": 0.004575611988103409,
+        "bge_fc10": 0.35792724776938917,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-base/4_fields/ToolLens/transfer/ToolBench/G1",
+        "same_source": false,
+        "target": "ToolBench G1",
+        "tt_cf_fc10": 0.004346831388698238,
+        "tt_fc10": 0.253717684740334
+      },
+      {
+        "bge_cf_fc10": 0.0009695794449157678,
+        "bge_fc10": 0.1574354623681978,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-base/4_fields/ToolLens/transfer/ToolBench/G2",
+        "same_source": false,
+        "target": "ToolBench G2",
+        "tt_cf_fc10": 0.0008483820143012969,
+        "tt_fc10": 0.08047509392800872
+      },
+      {
+        "bge_cf_fc10": 0.0,
+        "bge_fc10": 0.2383157894736842,
+        "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/results/bge-base/4_fields/ToolLens/transfer/ToolBench/G3",
+        "same_source": false,
+        "target": "ToolBench G3",
+        "tt_cf_fc10": 0.0,
+        "tt_fc10": 0.176
+      }
+    ],
+    "source": "ToolLens",
+    "status": "completed",
+    "winning_two_tower_mode": "MSE"
+  }
+}

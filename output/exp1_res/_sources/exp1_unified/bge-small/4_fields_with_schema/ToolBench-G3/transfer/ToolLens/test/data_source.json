@@ -1,0 +1,8 @@
+{
+  "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/repo/data/ToolLens/processed/4_fields_with_schema",
+  "hashes": {
+    "apis.parquet": "603d72b4d5e82ff9b491a270906ca14cc6d9ec422ce26cb53a31f10ccb8d7892",
+    "interactions.parquet": "82ab57b8f760e86f7d3f61ceaa1a55d97a88ea18c515a5575244d30804650d36",
+    "requests.parquet": "40e5d94950682167537e01e2f11b087aebf4a810d782f6ae02d7ab0fe96e366f"
+  }
+}

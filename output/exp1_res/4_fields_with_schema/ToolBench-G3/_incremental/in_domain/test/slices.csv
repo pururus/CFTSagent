@@ -1,0 +1,2 @@
+queries,evaluated_queries,excluded_no_positive,catalogue_size,known_candidates,in_catalogue_macro,in_catalogue_micro,in_train_history_macro,in_train_history_micro,cold_queries
+2375,2375,0,1419,1395,1.0,1.0,0.9971578947368421,0.9971940763834762,15

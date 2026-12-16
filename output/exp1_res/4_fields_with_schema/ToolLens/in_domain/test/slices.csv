@@ -1,0 +1,6 @@
+queries,evaluated_queries,excluded_no_positive,catalogue_size,known_candidates,in_catalogue_macro,in_catalogue_micro,in_train_history_macro,in_train_history_micro,cold_queries,source_run,split_digest,split
+1877,1877,0,464,464,1.0,1.0,1.0,1.0,0.0,CF,,
+1877,1877,0,464,464,1.0,1.0,1.0,1.0,,default,ec753fe4e92593926b713318630bad0f02562a6e3f1a2c4bec4b896b44c157b6,
+1877,1877,0,464,464,1.0,1.0,1.0,1.0,,search,ec753fe4e92593926b713318630bad0f02562a6e3f1a2c4bec4b896b44c157b6,
+1877,1877,0,464,464,1.0,1.0,1.0,1.0,,bge-small,ec753fe4e92593926b713318630bad0f02562a6e3f1a2c4bec4b896b44c157b6,test
+1877,1877,0,464,464,1.0,1.0,1.0,1.0,,bge-base,ec753fe4e92593926b713318630bad0f02562a6e3f1a2c4bec4b896b44c157b6,test

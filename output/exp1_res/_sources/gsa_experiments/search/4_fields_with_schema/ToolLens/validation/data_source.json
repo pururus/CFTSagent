@@ -1,0 +1,16 @@
+{
+  "format": "4_fields_with_schema",
+  "source": "ToolLens",
+  "selected_on": "ToolLens validation",
+  "source_tables": {
+    "directory": "/Users/svatoslavpolonskiy/Codex/CFTSagent/data/ToolLens/processed/4_fields_with_schema",
+    "hashes": {
+      "apis.parquet": "1583c8f815aea6ee62185c9fb29ddf1a684cd3846d19aaefa8635649850a682c",
+      "requests.parquet": "8a01a4299cd8c8a1edc558ea940e652431939eff332559ce215cf75658510245",
+      "interactions.parquet": "4edbde5ab1e522fc3819991479fc4d15d2db0084d69acbcf73edf7c9e6fe9aa3"
+    }
+  },
+  "filter_duplicates": false,
+  "duplicate_threshold": null,
+  "removed_from_validation": 0
+}

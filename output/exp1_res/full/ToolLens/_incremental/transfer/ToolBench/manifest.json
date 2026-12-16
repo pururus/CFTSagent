@@ -1,0 +1,147 @@
+{
+  "best_trials": {
+    "CMF": "f53c9ba682b58d4b",
+    "FM": "bae73567d77ac88a",
+    "HybridSVD + refinement": "273cadc0b5e74be7",
+    "LightFM": "706f4ad767bb2d45"
+  },
+  "bootstrap_seed": 68,
+  "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+  "device": "mixed",
+  "duplicate_threshold": null,
+  "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+  "evaluation_digests": {
+    "G1": "30cfa9e41948934da5e33955d0cfe2fc694f0ac12041d09e0e8eb3d939b467ba",
+    "G2": "bed05ccc8dd789060e68904d0ad08b29349ea8f420ba663f9b4d9b1856c85173",
+    "G3": "9b46bebe9ca858127a3eb0087d803a24b3300c815444c9e115219d9f001b58a2"
+  },
+  "evaluation_split": "ToolBench test",
+  "excluded_source_duplicates": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+  },
+  "filter_duplicates": false,
+  "fit_split": "ToolLens train",
+  "groups": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "hybrid_selection": null,
+  "intervals": "paired_test_bootstrap",
+  "knn_batch_size": 128,
+  "memory": "process_peak_rss_bytes",
+  "planned_fits": 4,
+  "planned_trials": 4,
+  "same_source": false,
+  "seed": 67,
+  "selection": [
+    "FullCoverage@10",
+    "Recall@10",
+    "NDCG@10"
+  ],
+  "selection_split": "ToolLens validation",
+  "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+  "use_raw_api_descriptions": true,
+  "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+  "winners_only": true,
+  "archive_device": "mps",
+  "archive": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/full/ToolLens",
+  "source_manifests": {
+    "LightFM": {
+      "best_trials": {
+        "LightFM": "706f4ad767bb2d45"
+      },
+      "bootstrap_seed": 68,
+      "checkpoint_key": null,
+      "device": "cuda",
+      "duplicate_threshold": null,
+      "embedding_cache": "c:\\Users\\alex\\CFTSagent\\output\\embedding_cache",
+      "evaluation_digests": {
+        "G1": "30cfa9e41948934da5e33955d0cfe2fc694f0ac12041d09e0e8eb3d939b467ba",
+        "G2": "bed05ccc8dd789060e68904d0ad08b29349ea8f420ba663f9b4d9b1856c85173",
+        "G3": "9b46bebe9ca858127a3eb0087d803a24b3300c815444c9e115219d9f001b58a2"
+      },
+      "evaluation_split": "ToolBench test",
+      "excluded_source_duplicates": {
+        "G1": 0,
+        "G2": 0,
+        "G3": 0
+      },
+      "filter_duplicates": false,
+      "fit_split": "ToolLens train",
+      "groups": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "hybrid_selection": null,
+      "intervals": "paired_test_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 1,
+      "planned_trials": 1,
+      "same_source": false,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "selection_split": "ToolLens validation",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "c:\\Users\\alex\\CFTSagent\\models\\bge-small-en-v1.5",
+      "winners_only": true
+    },
+    "other": {
+      "best_trials": {
+        "CMF": "f53c9ba682b58d4b",
+        "FM": "bae73567d77ac88a",
+        "HybridSVD + refinement": "273cadc0b5e74be7"
+      },
+      "bootstrap_seed": 68,
+      "checkpoint_key": "e8e143a991f441395466dbabd6be866aa5018f75196aec05df6c1d64476e60d6",
+      "device": "mps",
+      "duplicate_threshold": null,
+      "embedding_cache": "/Users/svatoslavpolonskiy/Codex/CFTSagent/output/embedding_cache",
+      "evaluation_digests": {
+        "G1": "30cfa9e41948934da5e33955d0cfe2fc694f0ac12041d09e0e8eb3d939b467ba",
+        "G2": "bed05ccc8dd789060e68904d0ad08b29349ea8f420ba663f9b4d9b1856c85173",
+        "G3": "9b46bebe9ca858127a3eb0087d803a24b3300c815444c9e115219d9f001b58a2"
+      },
+      "evaluation_split": "ToolBench test",
+      "excluded_source_duplicates": {
+        "G1": 0,
+        "G2": 0,
+        "G3": 0
+      },
+      "filter_duplicates": false,
+      "fit_split": "ToolLens train",
+      "groups": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "hybrid_selection": null,
+      "intervals": "paired_test_bootstrap",
+      "knn_batch_size": 128,
+      "memory": "process_peak_rss_bytes",
+      "planned_fits": 3,
+      "planned_trials": 3,
+      "same_source": false,
+      "seed": 67,
+      "selection": [
+        "FullCoverage@10",
+        "Recall@10",
+        "NDCG@10"
+      ],
+      "selection_split": "ToolLens validation",
+      "train_digest": "30fd5499b9ff318aae58dc0ec4c5e92c8f818850587258a49e88fbff06c7a20a",
+      "use_raw_api_descriptions": true,
+      "weights": "/Users/svatoslavpolonskiy/Codex/CFTSagent/models/bge-small-en-v1.5",
+      "winners_only": true
+    }
+  }
+}
