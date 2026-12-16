@@ -1,0 +1,197 @@
+{
+  "BGE": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-small",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {},
+    "trial_id": "23541aacfdf88d51"
+  },
+  "BGE + Cooc": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-small",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {
+      "beta": 0.5,
+      "candidate_count": 100
+    },
+    "trial_id": "49448c0dd89569e7"
+  },
+  "BGE + Direct Query-kNN CF": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 50
+    },
+    "trial_id": "9c82d5ccfb3dd38b"
+  },
+  "BGE + Direct Query-kNN CF + Cooc": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 50
+    },
+    "trial_id": "ba09d3805b07bf6a"
+  },
+  "Direct Query-kNN CF": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "m": 50
+    },
+    "trial_id": "cdbbd48fca970852"
+  },
+  "Direct Query-kNN CF + Cooc": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 50
+    },
+    "trial_id": "495622f0a599043e"
+  },
+  "Two-Tower": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "negatives_per_positive": null,
+      "optimizer_step": 295,
+      "positive_weight": 5.0,
+      "selected_mode": "MSE"
+    },
+    "inference_config": {},
+    "trial_id": "6d49aea89565ffa1"
+  },
+  "Two-Tower (BPR/random)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 2.5651,
+      "learning_rate": 0.0001,
+      "mode": "BPR/random",
+      "negatives_per_positive": 3,
+      "optimizer_step": 300,
+      "positive_weight": null
+    },
+    "inference_config": {},
+    "trial_id": "af271abfb4c3ee72"
+  },
+  "Two-Tower (BPR/semantic)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 1e-05,
+      "mode": "BPR/semantic",
+      "negatives_per_positive": 1,
+      "optimizer_step": 195,
+      "positive_weight": null
+    },
+    "inference_config": {},
+    "trial_id": "ffac990d877b6f21"
+  },
+  "Two-Tower (MSE)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "negatives_per_positive": null,
+      "optimizer_step": 295,
+      "positive_weight": 5.0
+    },
+    "inference_config": {},
+    "trial_id": "b493895b1c2a174e"
+  },
+  "Two-Tower + Cooc": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "negatives_per_positive": null,
+      "optimizer_step": 295,
+      "positive_weight": 5.0,
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "beta": 0.5,
+      "candidate_count": 100
+    },
+    "trial_id": "7eb5ab994109b6d9"
+  },
+  "Two-Tower + Direct Query-kNN CF": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "negatives_per_positive": null,
+      "neighbor_weighting": "cosine",
+      "optimizer_step": 295,
+      "positive_weight": 5.0,
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 50
+    },
+    "trial_id": "9a12c4938446760d"
+  },
+  "Two-Tower + Direct Query-kNN CF + Cooc": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "checkpoint_kind": "learned",
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "negatives_per_positive": null,
+      "neighbor_weighting": "cosine",
+      "optimizer_step": 295,
+      "positive_weight": 5.0,
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 50
+    },
+    "trial_id": "0b45b0493e6a1480"
+  }
+}

@@ -1,0 +1,2056 @@
+{
+  "protocol": {
+    "protocol": "exp2_agent_pilot_unified_cf_experiments",
+    "source_dataset": "ToolBench G3 (CF-experiments full / bge-base)",
+    "requested_count": 100,
+    "actual_count": 100,
+    "sampling": {
+      "seed": 42,
+      "split": "ToolBench G3 test (0 overlap with train/val)"
+    },
+    "selected_strata": {
+      "G3:known_solvable=False": 92,
+      "G3:known_solvable=True": 8
+    },
+    "methods": [
+      "oracle",
+      "bge_base",
+      "two_tower_base",
+      "tt_direct_cf_base"
+    ],
+    "method_to_exp1": {
+      "bge_base": "BGE",
+      "two_tower_base": "Two-Tower",
+      "tt_direct_cf_base": "Two-Tower + Direct Query-kNN CF"
+    },
+    "k": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "limits": {
+      "seed": 42,
+      "temperature": 0,
+      "max_calls": 6,
+      "agent_output_tokens_per_turn": 512,
+      "agent_output_tokens_total": 4096,
+      "context_tokens": 8192,
+      "observation_truncation": "none",
+      "simulator_output_tokens": 2048,
+      "judge_output_tokens": 512
+    },
+    "oracle": "full-gold",
+    "source_tables": {
+      "directory": "/scratch/ws/aaturevich-cfts/exp1_unified/repo/data/ToolBench/processed/full/G3",
+      "hashes": {
+        "apis.parquet": "0a192af5e09875ade50f11b5a70c732bedd09e1f4950bd3d93870d8877ac63b9",
+        "requests.parquet": "5d533cfcb600a340ba53d271646ceea535b24e8612bfe44a22be1249e2c42381",
+        "interactions.parquet": "83acf75c7c7cfaa4eba40c89ef06f97ff5e36f39affc2f8283c099c79464721d"
+      }
+    },
+    "exp1_predictions_sha256": "51826eadb161a880b3980107400122ce36cb4ccb72ea3ebe83df5d6fb577c35b",
+    "source_revision": "aa4ed9f4737ad98bd706663f01d63623c3427812",
+    "models": {
+      "agent": {
+        "repository": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "simulator": {
+        "repository": "stabletoolbench/MirrorAPI-Cache",
+        "revision": "df8f586d0f8d17bcbbaee11f1e8f9dd178a28c68"
+      },
+      "judge": {
+        "repository": "stabletoolbench/Evaluator",
+        "revision": "228c3bf20640ce6712c978bd9e574ae183fedef7"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "G3:8907",
+      "g3_request_id": 8907,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a company event and want to create a slideshow with humorous memes. Can you help me find the top memes from the subreddit 'company' on Reddit and also check if the .org domain 'companyfun' is available for our event website?",
+      "relevant": [
+        "g0137_3d2ae2ebc26886b6149596e418ba7613c70bff37a2679a8ef9090f80d84c1a38",
+        "g0147_73d01a615b99975840805e5a6f4c0fd1b04f9e51739a70ab930152ae667d817b"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9824",
+      "g3_request_id": 9824,
+      "group": "G3",
+      "split": "test",
+      "text": "I am planning a beach vacation with my friends and I need some recommendations for beach destinations. Can you provide me with a list of beautiful beaches, along with their descriptions and nearby accommodations? Additionally, I would like to include some vaccination guidelines for travelers in the email to ensure everyone's safety.",
+      "relevant": [
+        "g0392_9a341ccfcaa56c5ab57315ba82f5cbc8e98bf8411721c952825dbdcc4dd58866",
+        "g0393_fc6c9081ef56d996f1da490b322c5b343d9b2773f382cad43e2396f2e1fc806f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16673",
+      "g3_request_id": 16673,
+      "group": "G3",
+      "split": "test",
+      "text": "Can you help me find some interesting facts and jokes to entertain my colleagues at work? Fetch a random math fact using the Numbers API and provide a chuck joke in JSON format. Also, search for a joke related to 'work' using the Chuck Norris API.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0046_cf72d2c3e5e43cb8dee638a2a5a1355b99432e1e3bc9eb0a01efcf9fccdb0574",
+        "g0257_61a2032b5ce29e70e40ddad2d2c124cd6129b8190082b0ab4d69a295b81fe014"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:22394",
+      "g3_request_id": 22394,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a road trip with my friends and we want to explore some new music along the way. Can you suggest some albums, artists, and radio stations that would be perfect for our journey? Also, provide us with some interesting facts about the date we're starting our trip, June 21st.",
+      "relevant": [
+        "g0085_63591cec59907a07fd540c7c8e7989560485433ba9aea4f1e4279910aafcf57c",
+        "g0092_54515932980d6defb28353b5b4d6d94a472ebf6777022583df6c6892b3992f80",
+        "g0099_3c64b4ac98f13bb12daf2e970da862f49b047c8ed5c99e06553cdbb88d2e3915",
+        "g0402_9822e68fd4a71a9b930e81003c637d6ef23deaa1f348addf0f76b2ae6de92077"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3137",
+      "g3_request_id": 3137,
+      "group": "G3",
+      "split": "test",
+      "text": "I recently started a new job and my company is focused on promoting a healthy lifestyle. I'm tasked with organizing a wellness event for our employees. Can you suggest some nutritious food options and their corresponding nutritional analysis? Additionally, I would like to calculate the carbon footprint of our office's traditional hydro usage. Please estimate the carbon equivalent of our average monthly consumption of 500 kWh in the United States.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0391_1638f7513c545fe2ec22f91e9e111d3a3f6a17d16b1857abf5897cbdf8d6b6e7"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:17402",
+      "g3_request_id": 17402,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to invest in cryptocurrencies and I need some guidance. Can you suggest some coins listed on a specific exchange? Also, provide me with the historical rates of currency conversions within a given timeframe.",
+      "relevant": [
+        "g0273_500974eca44927cbb1f42648c0106616089dac3c7e293b89c7d8da0c3efda925",
+        "g0289_c201f6a2dd28ca5997c90a7ce52c44749057fb554a9c51a99c7ac63992cb6e3e"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:12432",
+      "g3_request_id": 12432,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a team building activity for my company. Can you help me create a short URL for the event details? Also, suggest some domain options for the team building link. Furthermore, provide me with a list of available domains for branding the short link.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4",
+        "g0581_d6dcfb5ca3ed696a3f6f33abcb048d4a91d9533909e64498c441d3c936fab107"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:21009",
+      "g3_request_id": 21009,
+      "group": "G3",
+      "split": "test",
+      "text": "My company is organizing a team-building event and we want to add a fun element to it. Could you provide us with a collection of programming memes and comments on Reddit about team-building activities? Additionally, find rising popular posts and posts from the 'funny' subreddit.",
+      "relevant": [
+        "g0133_d231c881741a9a397beaebacdc025e9033a8e9e112cad54f80e50cdae6eacb2f",
+        "g0138_302df9139b1340ad0aeb4aae698c1c2e75ef13226e21fc58e24db920fa267b3c",
+        "g0146_61fe23b557e688a2f111e578f7b9097175ac0096c9b3bc456a32ab90e3df44f3",
+        "g0822_42923c8faeb44b1055739bced75dacd978d3a13cd296a3701da43573fd86b09c"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11918",
+      "g3_request_id": 11918,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a themed party centered around country music. Can you suggest some popular country artists from the Greatest of All Time chart? Additionally, fetch me the latest release of one of these artists. Lastly, could you recommend a song from Soundcloud that matches the theme of the party?",
+      "relevant": [
+        "g0095_d388d2771058abe73a3472a1a95efbe69437d4e750804a426ca4dbb54871d2cc",
+        "g0097_cc8224a7ab42ff67fef5b3c05685bbd1f0bc2d18cd4dc17988c9325ba92be82a",
+        "g0520_e46aba6b26389976eb30b243ae25ace5d94b0e44b37af7b2dea339cbc1587efd"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:20510",
+      "g3_request_id": 20510,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a cryptocurrency enthusiast and I want to gather information about the market. Can you provide me with the details of the Coinranking market 'MP77r-vKf4' and the exchange '-zdvbieRdZ'? Additionally, I'm interested in finding the available symbols and CSV datasets info for the 'Exchanges' tool.",
+      "relevant": [
+        "g0353_ddd86044557bcc54fe5d6d83bdc358d615baffeb8fccd72990292e47f211657e",
+        "g0492_cdedba991a418068bb66c8b3975b677c8c2790e1ba45e98fb6a7cfa208a88334",
+        "g0935_2337038cbb22c89f75d7910d510a020494c7bdcbc940dcb7e6e9993b31cd328a"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18881",
+      "g3_request_id": 18881,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my colleague's promotion. Can you suggest some funny memes and jokes to include in the party decorations? Additionally, find me a hilarious Chuck Norris joke to share with the guests. Moreover, generate a Drake Likes and Hates meme with the texts 'Congratulations' and 'Well Deserved' to post on social media. Lastly, please create a Pet Pet meme GIF using my colleague's photo.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0252_f5f38f340cfc3461bdd7ec41b044ef9b43c44f764fd48ea392a542a037338306",
+        "g0255_e428bad896b7c8eed8b0263bee85d5910cb82974666c79244d607b1c1f9fb6de",
+        "g0662_5f4f6e0423b08c969595f723ec83503d69ba51e50eb77414c1cc0cc35116919a"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:14208",
+      "g3_request_id": 14208,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a finance enthusiast looking to analyze the performance of various stocks. Fetch me the ownership data, company profiles, and annual distributions for a range of stocks. Please include the performance IDs 0P0000OQN8 and F00000O2CG. Additionally, provide me with the 24-hour trading data for a variety of tickers.",
+      "relevant": [
+        "g0027_995e32f62d887d0e3e9c038d6a69d5efc089057a2b10de38bb73aca63257b4af",
+        "g0783_ddabc21ae166ba0d83d2e74607002fb73d277d89ef89af493e5ea949ff5b8005",
+        "g0784_dea1b50f6ebe0cc44bdda119fe96bde18c60d68f26de0d3f16ff7af300dfca21",
+        "g0785_57413bfccfd1678f1eeb273979c0421b9331f5e6a7f03dd753310686343a37c9"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:10646",
+      "g3_request_id": 10646,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise birthday party for my sister next month. Can you help me find some funny jokes about birthdays? Also, recommend some popular party games to keep everyone entertained. Oh, and don't forget to suggest a good recipe for a birthday cake.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0248_9949ed3dfbe68165249d469f093dfafee030425a2c38d01454c327c4de8aa164"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:15067",
+      "g3_request_id": 15067,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a charity run in my community and I want to promote a healthy lifestyle while also being environmentally conscious. Can you help me calculate the CO2 emissions for each participant based on their distance covered? Additionally, I would like to know the nutritional information for energy bars and protein shakes.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0395_9c8a01449d6e95b04f25cd9d1d034d2950dc3253168fa651f0bc453c79251eb6",
+        "g0397_d34def3bc82ca95745ace1539e8512c24154f274a9aea144543d2d60ac40a0c5"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1000",
+      "g3_request_id": 1000,
+      "group": "G3",
+      "split": "test",
+      "text": "I am organizing a charity event in a city and I need to find a suitable venue. Can you provide me with a list of places within a certain radius that can accommodate a large number of attendees? Additionally, suggest some nearby breweries where we can host an after-event gathering.",
+      "relevant": [
+        "g0220_72be994f523b0e566d5596f03c89b4c613c4ae768a8b6def166ae68bd8699165",
+        "g1063_b36afcd7fa6d7cf3d7e782fbac69723da701a47497ce38b4406d2699e1c6726e"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7281",
+      "g3_request_id": 7281,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to surprise my friends with a playlist of popular songs. Can you assist me in searching for the greatest adult pop songs of all time using the 'Billboard-API' tool? Once you have the list, provide me with the details of each song using the 'songs/v2/get-details' API. Also, generate a download link for one of the songs using the 'Soundcloud' tool.",
+      "relevant": [
+        "g0088_e3e6f947e630e2a70cb387f395e172b19283ccb1a522377fcae6ffb9c96cb92d",
+        "g0091_27ae982a5146e7e1ee4b5c82dd6723d01489a4359a98bae755087e3e60a43036",
+        "g0108_ae822d8b6e7db935e62d6211dd7713b5a9c3653ed95151d90329ca6d0146772b"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1142",
+      "g3_request_id": 1142,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a weekend getaway with my friends to watch an NBA game. Can you recommend a team that has exciting home games? Additionally, provide me with the current weather information for the game location, including the temperature and precipitation. Lastly, suggest a cocktail recipe that captures the spirit of the game.",
+      "relevant": [
+        "g0000_7a6cbe66bba74363f00dcddea7c2a5095350f08437a89a12afdf2c0e29732322",
+        "g0306_e4f78e93f81db57adcc5c690599550f4195ad8ba583c64915d10fe8e1271275a",
+        "g0902_8bfb3ed08ba3dd38cd94b36a4e6df93f3791a3f123495594f74ab05e8f439c57"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3858",
+      "g3_request_id": 3858,
+      "group": "G3",
+      "split": "test",
+      "text": "Can you find the best travel destinations in Europe and display their names, descriptions, and images? Also, show me the webcams available in these destinations along with their images and locations.",
+      "relevant": [
+        "g0676_9d8a555fab1a467a9261753fe650e2ae145ca366248df6687626c0cfdc92f0f7",
+        "g0881_4ae773f4af676e44aa2a1a76cc31b8d6a18720f013718a1db4b783b24e3aadaa"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:10434",
+      "g3_request_id": 10434,
+      "group": "G3",
+      "split": "test",
+      "text": "My family and I are huge football fans. We want to explore the history of football in the United States. Can you provide us with the list of available federations? Additionally, fetch the last 10 away matches played by the team with ID 81930. Lastly, recommend some cities where we can visit football museums.",
+      "relevant": [
+        "g0681_c4c4013f539d61be6bcde82620fc518c2cb11dff551d167667613f932c033580",
+        "g1050_fc46c4fd1dc6a62cbf33c66ad1d36c37778f675f7e6b18057145b58a54bcb2a4",
+        "g1051_0f709635eae2a246e921279755ee2c89c07b6436d7b30bd540b5203864cc82f8"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:22348",
+      "g3_request_id": 22348,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a hiking trip to the mountains and want to calculate the carbon footprint of my travel. Can you provide me with the carbon footprint of driving a small car for a distance of 200 kilometers? Additionally, suggest some email marketing services that can help me promote eco-friendly travel tips and sustainable tourism.",
+      "relevant": [
+        "g0392_9a341ccfcaa56c5ab57315ba82f5cbc8e98bf8411721c952825dbdcc4dd58866",
+        "g0397_d34def3bc82ca95745ace1539e8512c24154f274a9aea144543d2d60ac40a0c5"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:22452",
+      "g3_request_id": 22452,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my best friend's engagement and I need some ideas for decorations. Can you suggest trending images for engagement party decorations? Also, recommend some romantic venues and catering services for the event.",
+      "relevant": [
+        "g0121_1d7c866081cd746174026c4b6cf5cf8812536391d658e91ad964844714315df6",
+        "g0529_e0d4838e200eb1c38ab8dded3be7ed38e68c69d62e1353bfc0ff9ca81e493c49"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:8040",
+      "g3_request_id": 8040,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a surprise birthday party for my best friend and I need some ideas for party games and decorations. Can you provide me with some unique suggestions? Also, I would love to see some trending images for birthday party themes for inspiration.",
+      "relevant": [
+        "g0120_8391d999696c62bf5064b464de7a0cb5b95f2268e4b2040506401ef4ed3a2484",
+        "g0121_1d7c866081cd746174026c4b6cf5cf8812536391d658e91ad964844714315df6",
+        "g0530_ef608888761fdc751311a143c50138ab37ade12458d11db02b66db1cc5a4e532"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:20459",
+      "g3_request_id": 20459,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm starting a new diet and I need guidance on what to eat. Can you give me a list of all available guidelines for a healthy diet? Also, provide me with the nutritional analysis of a specific ingredient I want to include in my diet.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0393_fc6c9081ef56d996f1da490b322c5b343d9b2773f382cad43e2396f2e1fc806f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:14000",
+      "g3_request_id": 14000,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my boss and I want to send out SMS invitations to all our colleagues. Can you help me with that? It would be great if we could use personalized sender names for each message. Additionally, can you suggest some professional messages to include in the invitations?",
+      "relevant": [
+        "g0415_6e3ce6d4bac3204be670f4799a43086aa2d33bfbde7a8d8777ea79f62c537fb6",
+        "g0420_dcdea27724ee88964fc63445d6f626cda942dff23f2e449dcc582e865c56dd42",
+        "g0429_01007ecab21744f68486180ca677af0100c4c7aa2fb919e514323c3077baebb7"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3491",
+      "g3_request_id": 3491,
+      "group": "G3",
+      "split": "test",
+      "text": "I need some inspiration for my dance performance. Find me the top 10 songs in Germany and Brazil and provide me with the details of the artists. Additionally, recommend some similar songs to create an energetic playlist.",
+      "relevant": [
+        "g0085_63591cec59907a07fd540c7c8e7989560485433ba9aea4f1e4279910aafcf57c",
+        "g0116_2bd16546d165e3486ba27d9e403352ac502f075147e799d8ad85bebdd8bb1edd",
+        "g0341_bd9673c1620341ef96a372204732a67694913b62b5a2ccd9d055e3d2cc5f49aa",
+        "g0501_ed7a5b8893851d8883864e4a1ba229b87fddf590942ee72456fcd812f79566cb"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9060",
+      "g3_request_id": 9060,
+      "group": "G3",
+      "split": "test",
+      "text": "I work for a marketing agency and we're looking for viral content to feature in our campaigns. Can you help me find the top posts from a specific subreddit? Additionally, fetch the trending memes from various subreddits and display them with their titles and URLs. Oh, and check if a particular username is available on all platforms.",
+      "relevant": [
+        "g0132_5f1f62970786187e7e32aa1607ede9a035e5505b620ca8ba91ace5a11b256b66",
+        "g0135_293c66ee35b47234ffa3c04d204d9b37a850f85e15be20ae34cf3708fe86818b",
+        "g0136_f8524a9824d68d1914c4e8e45a1773a4a4c65a2cf3ee26cad5e2ab2b265f3928"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:21992",
+      "g3_request_id": 21992,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm hosting a party for my colleagues and I want to add some humor. Can you provide me with a random manatee joke and a chuck joke? Additionally, I'd like to find some funny quotes from the Quotes API to include in the party decorations.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0248_9949ed3dfbe68165249d469f093dfafee030425a2c38d01454c327c4de8aa164",
+        "g0334_9aba1d0cf12c9051f0f5356c7772d163ce9372fa66fc65772b762e6c4958d2fa"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16390",
+      "g3_request_id": 16390,
+      "group": "G3",
+      "split": "test",
+      "text": "I am organizing a farewell party for my colleague and I want to include funny messages in the event. Can you provide me with random funny messages? Additionally, check if my colleague has a rich menu set on LINE and, if so, retrieve the details of that rich menu.",
+      "relevant": [
+        "g0415_6e3ce6d4bac3204be670f4799a43086aa2d33bfbde7a8d8777ea79f62c537fb6",
+        "g0428_eeb2943bee1d09569bf5c83c7e968f729506f069fd42383d19bcb92fccfc5407",
+        "g0955_6f19d4f26bcaa6fd0a84c6469e64b7494aae2af1ea2874d398389f78f5dc9033"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11826",
+      "g3_request_id": 11826,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a company lunch and I want to offer healthy options. Can you give me the nutritional analysis for a dish made with grilled fish, brown rice, and steamed vegetables? Additionally, I'm looking for healthcare mailing services to receive information about corporate wellness programs. Thank you!",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0394_e9b03ec010808212e9d3d7653dc5b06e7c71eb0f47d0a118cae6d20d7b50572f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:62",
+      "g3_request_id": 62,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a music lover and I'm interested in the greatest alternative songs and adult pop songs. Can you provide me with the chart information for these genres? Also, suggest a popular song from each genre and provide me with the lyrics.",
+      "relevant": [
+        "g0108_ae822d8b6e7db935e62d6211dd7713b5a9c3653ed95151d90329ca6d0146772b",
+        "g0337_1dc9eaf4e4c2c5015b4a0ec77df2351b5f4c7f43b157f4f08d269d28fd2bf912",
+        "g0496_1f267bb1cd324c73522bc7fe71c41af53a6ec462e2313233f911bae2cb3a6f14"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:4525",
+      "g3_request_id": 4525,
+      "group": "G3",
+      "split": "test",
+      "text": "I am planning a trip to Europe and I want to exchange 1000 USD to Euros. Can you provide me with the exchange rate, including the buy and sell fees? Also, let me know the withdrawal fee in percentage. Furthermore, I would like to know the current price of Bitcoin and its market details.",
+      "relevant": [
+        "g0287_c18e34d33a8723e96dfce483d9b699f708969fb9a137c5e155018b00960a65e4",
+        "g0350_79043059bfa9a04049f79cf25f36131366424702ba3c289f7fca83cd33a8b608",
+        "g0375_e324e0a90aaa3c4fc0ac0084a992274de65ecc347507e4f63f1754e44c34e9ac",
+        "g0381_926d203e1cb848ff08ed8b437c9e77763928c46fd323757b7af4cea3eaa98ea1"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:13848",
+      "g3_request_id": 13848,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a trip to London and I need to find a hotel near Buckingham Palace. Can you provide me with a list of hotels in the area and their details? Additionally, I would like to know the distance between Buckingham Palace and the Tower of London.",
+      "relevant": [
+        "g0647_037e0818e6c8691916f8da6bfc8be47f734a5d2dd55a446fcc08aab79be6d3d9",
+        "g0829_24cc5f105508523e9d7819fb5640b057cce7a7648524a8c4034216ea47dc4a67",
+        "g0906_c9f06d9c2483adac9bafe948f1ca8bfc3a461cbc93023885e9cbba18add60337"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:607",
+      "g3_request_id": 607,
+      "group": "G3",
+      "split": "test",
+      "text": "Can you assist me in finding the air quality health index for Beijing today? Also, provide the nutritional analysis for a meal with tofu, mushrooms, and brown rice.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0398_a31ed2766e6bd7d9c8402bb34e298719a71880e618903b13e8a4dd4bf18d76a5"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:2323",
+      "g3_request_id": 2323,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a language learning event for my company and I need some translations. Can you provide me with translations for basic phrases like 'hello', 'goodbye', and 'thank you' in multiple languages? Also, I'm interested in learning expressions related to food in different languages. Can you give me common food expressions in various languages?",
+      "relevant": [
+        "g0049_ceaedb0a1c4cd65240fa6364dedd42ed2b8258aa8f18c99f68e60dfbb600fa44",
+        "g0454_f2d210586a790eefc22b129ef0d9bdc0a76720f16927fea9516e3e35454f3f7d",
+        "g0455_83302efd1582386cd047e6e6da6584b78e81ba28683af87a9cebb6f99875543d",
+        "g0458_3b2c9eebae67e45d8fd47e156aeb56c35a6200d553d91f8c1f8fb246e091237d"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:247",
+      "g3_request_id": 247,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a photographer and I'm looking for unique locations to capture. Can you suggest some webcams with high-resolution live streams along with their locations? Additionally, tell me the current time in each location to plan my photography sessions.",
+      "relevant": [
+        "g0238_806d874ac77c185df492e61e61ffc2f176c0ef2df851c6ebba73cf79e523e700",
+        "g0324_1e9466b0ea847fa34af82a2bf8eeb6e48e295a16996c6dee410cec134eda4e87"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:23376",
+      "g3_request_id": 23376,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a charity event to raise funds for a cause. Can you fetch some Chuck Norris jokes to lighten the mood and entertain the attendees? Additionally, calculate the love compatibility percentage between two random attendees using the Love Calculator API.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0401_dc659d41b970d09366b0c28458650558986f0f2aa1a118057bcaad794e3d7fc0"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:12577",
+      "g3_request_id": 12577,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my parents' anniversary. Can you assist me in validating the email addresses of the guests using the Quick Email Verification API? Additionally, I need to check if the email addresses are deliverable using the mailboxlayer API. Your cooperation is highly valued.",
+      "relevant": [
+        "g0370_456c416affe7b725f24dea44aa8dba9214bfe79d503895a1cf57c2fe82cd7206",
+        "g0371_343d7de69b8eb6c4801f58933647bd43029c415cbf2ab8f60b27ec5d771904c9"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:10030",
+      "g3_request_id": 10030,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a music teacher and I want to introduce my students to different genres of music. Can you suggest a playlist from a specific genre? Also, provide me with the top tracks of various artists to showcase the diversity of music. Additionally, give me the greatest Billboard 200 albums by women to highlight female artists.",
+      "relevant": [
+        "g0073_fd7dfb3f33742fb9cb355a40bc7b4ea56c089e094b0fe13d83e45abb3cf13ac2",
+        "g0498_97801fb0bbfa8bc867636b741fc6d1004b38342740666394a740acbf9cbae957",
+        "g0506_13106a621bf83d74a114b6fe2c3023c9f66895fe5a7fbdf452b65227b7b96d34",
+        "g0521_3ce70adf7d3deec2228820b240ec84dd394af7885d3768f67887bfcf0a6509e7"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:5944",
+      "g3_request_id": 5944,
+      "group": "G3",
+      "split": "test",
+      "text": "My family and I are planning a hiking trip. Find me the latest trending images and relevant images for 'hiking trails' in the Bing Image Search API. Additionally, fetch the supported countries in the Bing Web Search API.",
+      "relevant": [
+        "g0118_3d5dad7b5c481a23b5d68acfb83505aa0a4bffd250a14920d2f43a90a9d6c4bd",
+        "g0120_8391d999696c62bf5064b464de7a0cb5b95f2268e4b2040506401ef4ed3a2484",
+        "g0121_1d7c866081cd746174026c4b6cf5cf8812536391d658e91ad964844714315df6"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7627",
+      "g3_request_id": 7627,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a photography workshop and need to find picturesque locations for the participants. Can you suggest five cities with stunning landscapes and provide their latitude and longitude coordinates? Additionally, recommend local photographers who can guide the participants.",
+      "relevant": [
+        "g0206_0a9eb50192f4fa454d99685c645e84bdcdacf8736db83bb10373562a58d44069",
+        "g0207_865d728c67d45387e9db7542500777e8555fe235c0813876beb960b28b0d1032"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9058",
+      "g3_request_id": 9058,
+      "group": "G3",
+      "split": "test",
+      "text": "I am organizing a team-building event for my company and I need to find a suitable location. Can you recommend some conference centers in London? I also need their geocoordinates and address information.",
+      "relevant": [
+        "g0206_0a9eb50192f4fa454d99685c645e84bdcdacf8736db83bb10373562a58d44069",
+        "g0209_86e08aa272c52f192750d7bb62f60acf1e154e0dc6cbfa655a2fd70446efa1a1",
+        "g0210_cc4ce07755bcd5a807fdd75ef87ebc83b0546ce3bbab5f2aab7ca03211f21047",
+        "g0211_2f3de8c8a4153cc0cd65edf9cb5f9449466961fede82545bff060bad2b13b957"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18047",
+      "g3_request_id": 18047,
+      "group": "G3",
+      "split": "test",
+      "text": "I've been feeling stressed lately and need some relaxation. Can you suggest a calming radio station to help me unwind? Also, fetch the details of a playlist on Soundcloud with the URL 'https://soundcloud.com/relaxationmixes' to add to my collection.",
+      "relevant": [
+        "g0096_7a1b3091461825cb2ff53c0e9be07df464b36e0a224f4918a4179827f7b7ed3e",
+        "g0099_3c64b4ac98f13bb12daf2e970da862f49b047c8ed5c99e06553cdbb88d2e3915"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6358",
+      "g3_request_id": 6358,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a sports event and I need to get the details of all the teams participating. Can you provide me with the information of all the NBA teams for the current season? Additionally, we would like to know the exchange rate between Australian Dollars and US Dollars. Finally, can you provide us with the details of a specific game?",
+      "relevant": [
+        "g0400_b8519730dd136354db47107d7df8c5b29fb66ff27d5cd95858f6b8ff81e0f9e0",
+        "g0404_e48b963d33464753dda6bb3afcc80abf13e18ca272daeb58a3fd8f939728011b",
+        "g0405_8f495756a448ed416b95a4e931ad4764227963ab1d21ce0f634bcfb0ca6e20cc"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7334",
+      "g3_request_id": 7334,
+      "group": "G3",
+      "split": "test",
+      "text": "My family and I are planning to attend an NBA game, and we want to learn more about the players. Can you provide me with the details of all the players, including their names, positions, teams, and heights? I would also like to obtain random trivia facts using the Numbers API.",
+      "relevant": [
+        "g0403_f0b7fd2fc05aadeae32664abd1fe8544cba1945fc806bd09095e832e192464a5",
+        "g0406_5b7cb280cca57ee9d3310b4cea7657c5855c7bcb90006e43f6c891a3b92c7f96"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11627",
+      "g3_request_id": 11627,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a music festival and I need to create a diverse lineup. Can you recommend popular artists from different genres on Shazam? Also, provide me with detailed information about the artists. Additionally, check if any of the artists are available for bookings on Deezer.",
+      "relevant": [
+        "g0085_63591cec59907a07fd540c7c8e7989560485433ba9aea4f1e4279910aafcf57c",
+        "g0107_c5460ccc162246f85b8006c0de0e03c059e52506c69f4a305e06474fd373bb8d"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9474",
+      "g3_request_id": 9474,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel blogger and I want to write an article about webcams around the world. Can you provide me with a list of webcams near a specific location? Also, help me find the distance between two places using their placeIds.",
+      "relevant": [
+        "g0155_40bd1a033cddc9b1201b8904f4f2136f8b3b4658327651af4a3e1ffc00e31a8c",
+        "g0230_966b369533bef8a16e4278257d8f806d9e6fd3481c02196167c592838a5107e5",
+        "g0881_4ae773f4af676e44aa2a1a76cc31b8d6a18720f013718a1db4b783b24e3aadaa",
+        "g1049_422aab1b80474b17049315ced3a849c6dd51be4714562277741fc1fbc99eea42"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16120",
+      "g3_request_id": 16120,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a social media influencer and I need to check the availability of my username on Instagram, Tumblr, and Dev.to. Can you help me with that? Also, fetch the trending memes from the subreddit 'memes' to keep my content up-to-date.",
+      "relevant": [
+        "g0135_293c66ee35b47234ffa3c04d204d9b37a850f85e15be20ae34cf3708fe86818b",
+        "g0596_5bfcc0a17e8a6d2394a2e0444d7fb516a45a4993bf0aeb5dd7f834bc1c29f876",
+        "g0818_3baea182cb8d4a0900a7b5eed648118ae2df20310a2e15b8e38c35bd1d542887",
+        "g0819_0edc23dd37929f5c8ad8e49eefb3da36894c0b96629f8bfebfd73e64de1ef5ed"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:8248",
+      "g3_request_id": 8248,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm hosting a corporate retreat in a remote location and I want to minimize the environmental impact of transportation. Can you calculate the CO2 equivalent in kg for the fuel consumption and public transportation options? Additionally, provide me with some nutritional information for the vegetarian and vegan menu options.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0396_c65425c8e3d89c8885244cd0a89c162ab3ef0c0756e8970bba974045eba24951",
+        "g0708_0c60198a4c8948bf7533638a0e0a48e10288e4785cbaaa44e2013df77bde8783"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9085",
+      "g3_request_id": 9085,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a road trip with my family and I want to share our itinerary with friends. Can you generate short URLs for each destination using the bitly tool? Additionally, I need a list of available domains from the URL Link Shortener tool to choose the perfect domain for the trip.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:8068",
+      "g3_request_id": 8068,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to surprise my colleagues with some Chuck Norris jokes during our team meeting. Can you help me find jokes related to teamwork? Also, provide me with a random trivia fact about a number of my choice. It would be great if you could find a fun fact about a specific date as well.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0048_cc6edfbae05b3033d80652fae6fe4c89a252df18ca40625ddffda6daec3c2a44",
+        "g0257_61a2032b5ce29e70e40ddad2d2c124cd6129b8190082b0ab4d69a295b81fe014",
+        "g0402_9822e68fd4a71a9b930e81003c637d6ef23deaa1f348addf0f76b2ae6de92077"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11062",
+      "g3_request_id": 11062,
+      "group": "G3",
+      "split": "test",
+      "text": "My family and I are planning a road trip, and we want to stay updated on the latest memes. Can you fetch the trending memes from the 'funny' subreddit? Also, provide us with the rising popular posts from the 'travel' subreddit to gather some travel tips.",
+      "relevant": [
+        "g0135_293c66ee35b47234ffa3c04d204d9b37a850f85e15be20ae34cf3708fe86818b",
+        "g0146_61fe23b557e688a2f111e578f7b9097175ac0096c9b3bc456a32ab90e3df44f3"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7629",
+      "g3_request_id": 7629,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a debate club at my college and I need some interesting topics to discuss. Can you find popular posts on Reddit related to debate topics? Also, fetch the top quality memes from the Reddit meme subreddit to lighten the mood during the debates.",
+      "relevant": [
+        "g0137_3d2ae2ebc26886b6149596e418ba7613c70bff37a2679a8ef9090f80d84c1a38",
+        "g0150_7b91a61fd8adc15feb65e836da9f3be9aa0cc140f8e6c310608107acbf868f75"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:12633",
+      "g3_request_id": 12633,
+      "group": "G3",
+      "split": "test",
+      "text": "My company is launching a new product and we need to create custom short links for our marketing materials. Can you assist us in generating short links for our product pages and provide us with a list of available domains for branding? Additionally, we would like to gather some data on the click-through rates of different URL shorteners.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4",
+        "g0581_d6dcfb5ca3ed696a3f6f33abcb048d4a91d9533909e64498c441d3c936fab107"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11548",
+      "g3_request_id": 11548,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a vacation and I need to be aware of any medical guidelines or precautions for the destination. Can you provide me with comprehensive guidelines for travelers? Additionally, I would like to know the nutritional information of local dishes to make healthy choices during my trip.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0393_fc6c9081ef56d996f1da490b322c5b343d9b2773f382cad43e2396f2e1fc806f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:12924",
+      "g3_request_id": 12924,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm interested in knowing the weather conditions in San Francisco today. Can you provide me with the current weather information for the city? Additionally, give me the hourly weather forecast for the next 6 hours.",
+      "relevant": [
+        "g0178_b3179eb9fe3bb50c95923e312efdbb21751a8341ab28e6c8cf79e69cb403a4dd",
+        "g1340_c0a59271b1100b2507f0c4bfee096ef55baf406fc6d0cce759336cb885852be4"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:14363",
+      "g3_request_id": 14363,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a student working on a research project and I need to gather WHOIS records for a list of domain names. Can you fetch the WHOIS data for the domains 'example.com', 'google.com', and 'yahoo.com'? Additionally, provide me with the IP addresses associated with these domains.",
+      "relevant": [
+        "g0197_4a944af423abeed5b7ec3e91045a6191e7085b63fd0e4d462fcb3d273483231b",
+        "g1027_c68c87bf0d1e3be6099533bdecada7f47f3a79a879247885ef09d6cb94fdf14f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:15518",
+      "g3_request_id": 15518,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm currently learning Spanish and I want to explore a Spanish-speaking city. Could you show me a map tile of a Spanish-speaking city with Spanish labels? Furthermore, I'm interested in finding the coordinates of the Plaza Mayor and nearby restaurants.",
+      "relevant": [
+        "g0209_86e08aa272c52f192750d7bb62f60acf1e154e0dc6cbfa655a2fd70446efa1a1",
+        "g0211_2f3de8c8a4153cc0cd65edf9cb5f9449466961fede82545bff060bad2b13b957",
+        "g0239_db28b7598d71926c6af45bc928d13fe3c919f1f031de0794c06adee6a507e507"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:5610",
+      "g3_request_id": 5610,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a book club meeting at my house. Can you suggest some thought-provoking books for discussion? Additionally, provide me with relevant web pages that offer book recommendations and reviews. Also, recommend some cozy reading nook ideas for creating a comfortable atmosphere.",
+      "relevant": [
+        "g0307_d395ac6398c2fa2ca9ededbef5176746605a13c751d2cc3065554081b2d4dd1f",
+        "g0529_e0d4838e200eb1c38ab8dded3be7ed38e68c69d62e1353bfc0ff9ca81e493c49",
+        "g0530_ef608888761fdc751311a143c50138ab37ade12458d11db02b66db1cc5a4e532"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:4099",
+      "g3_request_id": 4099,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a family vacation and want to make some investments. Get me the current stock price of Apple Inc. (AAPL) and generate a straddle format for Intel Stock. Also, provide me with the options data for Apple Inc. (AAPL) and the 24 hours trading data from QuantaEx Market Data.",
+      "relevant": [
+        "g0027_995e32f62d887d0e3e9c038d6a69d5efc089057a2b10de38bb73aca63257b4af",
+        "g0028_89449b95fe03d5d6e128b366821ecad34a461656985fd99d78e2ff066408a7df",
+        "g0029_ede3da989f9ea611cef19e89a978ebdb709487cfa3443008bf593f29d495aa6d"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7250",
+      "g3_request_id": 7250,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a basketball-themed charity event and need some interesting facts to share with the attendees. Fetch me a random fact about a year using the Numbers API. Also, provide me with the details of all NBA teams to showcase the diversity in the league.",
+      "relevant": [
+        "g0047_089d76bf32ca49b826f50b120d8e9bc298ff13dd13a05919d6ed30e093d7c5b3",
+        "g0405_8f495756a448ed416b95a4e931ad4764227963ab1d21ce0f634bcfb0ca6e20cc"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:19714",
+      "g3_request_id": 19714,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a family gathering and I need to order logistics services to transport the gathering supplies. Can you suggest some logistics companies that offer transportation services for family events? Also, I would like to explore different categories of products available on Gearbest to find some party essentials.",
+      "relevant": [
+        "g0123_beb0609e9842c3630cafc8dbc6aa470204b4d35d5844169f5dc83490bde10738",
+        "g0129_979187a7acf62414c6f99968a7d38f7ff522f9479a7a689624575b43976afcad"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3245",
+      "g3_request_id": 3245,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise baby shower for my best friend. Can you generate a short URL for the baby shower invitation? Also, suggest some adorable and creative slashtags for the event. Furthermore, provide me with a list of available domains to choose from for the short URL.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4",
+        "g0581_d6dcfb5ca3ed696a3f6f33abcb048d4a91d9533909e64498c441d3c936fab107"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7077",
+      "g3_request_id": 7077,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a film festival and I'm looking for award-winning films. Can you search for videos related to 'award-winning' on Vimeo? Additionally, fetch the related people in the 'film festival' category to invite them as judges. Finally, provide me with a streaming link for a YouTube video with the ID 'UxxajLWwzqY'.",
+      "relevant": [
+        "g0203_63be4056cb01682e543a3455fb03faacf75e2c9e6dc5f42da51dcba201d4a0a6",
+        "g0204_5dfc43d2fe49cae4c48d2f30751878822ebdc337c3a6f09f56f3f725e8475589",
+        "g0205_8c13a18f1d14a096087c3e953fc3bff33cb583205ae1f296078abb4075d163a7"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:2390",
+      "g3_request_id": 2390,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a music blogger and I'm looking for new content. Can you provide me with a playlist related to the song 'Almost Lover' on Soundcloud? Additionally, find an editorial object from Deezer and the basic information of a song titled 'The Phoenix' from Soundcloud.",
+      "relevant": [
+        "g0075_ac599782d1f4be6731e6b9f950c898b045d38a721e1aa7537b7bef1309eb063e",
+        "g0077_7c0fb06892fd17e96c6d194e0a825be45b9a5ad011b3155b7a1b51a8fde8169e",
+        "g0095_d388d2771058abe73a3472a1a95efbe69437d4e750804a426ca4dbb54871d2cc"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1981",
+      "g3_request_id": 1981,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to organize a surprise baby shower for my best friend. Can you help me fetch her WhatsApp contacts to invite all her friends? Additionally, can you check if her phone number is registered on WhatsApp? Lastly, I need to redeploy the WhatsApp instance on her phone to ensure smooth communication during the event.",
+      "relevant": [
+        "g0414_4b472806b00f1c9f8ee8bc20ca8d1f55a5df7968f3836e7997e7077e92515b34",
+        "g0842_efd2a9b1d95c72dac23bb57793cdf00af1acef326e6f04ef658f26d5142dc6b2",
+        "g0844_005b4e09778af5b20f50a7ad2570aa559448ef31361ab9e8e50acfe23d2c647f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:12438",
+      "g3_request_id": 12438,
+      "group": "G3",
+      "split": "test",
+      "text": "I need some jokes to share with my family during dinner. Fetch me a random dad joke and a chuck norris joke to make everyone laugh.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0249_ff61d4a457322464125ed040b4a679c278e1a764065fb235b2f31d8e6ec60387"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:10551",
+      "g3_request_id": 10551,
+      "group": "G3",
+      "split": "test",
+      "text": "My company is organizing an outdoor event. Can you provide the current weather conditions at the event location and the 1-hour minutely forecast for precipitation? Additionally, find the air quality forecast for the next three days.",
+      "relevant": [
+        "g0175_9decf6133459fe83f219547ad72346cdba51f476860dc171e7fbfe97d607a6ac",
+        "g0176_c76917714ae684250cd31215d4154a84ac98ea5e5531c1893784f8b8b9a0110e",
+        "g0178_b3179eb9fe3bb50c95923e312efdbb21751a8341ab28e6c8cf79e69cb403a4dd",
+        "g0223_f3b5b5eb38f723996031ad33cc2824d9a5a1c1a1b4f2f2471460fbebcbe9a508"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:15464",
+      "g3_request_id": 15464,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a road trip with my family and we want to listen to some music. Can you recommend a playlist on Soundcloud that includes tracks suitable for all ages? Also, fetch the details of an artist using the Shazam API.",
+      "relevant": [
+        "g0075_ac599782d1f4be6731e6b9f950c898b045d38a721e1aa7537b7bef1309eb063e",
+        "g0107_c5460ccc162246f85b8006c0de0e03c059e52506c69f4a305e06474fd373bb8d"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:23728",
+      "g3_request_id": 23728,
+      "group": "G3",
+      "split": "test",
+      "text": "I need some inspirational messages for my daily motivation. Can you provide me with a category of 'quotes' and also give me the QR code for my phone? Additionally, check the status of my phone number.",
+      "relevant": [
+        "g0415_6e3ce6d4bac3204be670f4799a43086aa2d33bfbde7a8d8777ea79f62c537fb6",
+        "g0419_a74dcb8b9a5354c1a3e8131242702fa8761a1474418f9d05fb9b2ba53cebc911",
+        "g0440_42d86ffacfaf2b5b32d2f7f2d4f6b9969cdfa9822d78c0bf03f8eb72fcb8d1fb"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11116",
+      "g3_request_id": 11116,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel enthusiast and I want to explore the live air traffic in my area. Can you fetch the details of all aircraft within a 25nm radius of latitude 40.7128 and longitude -74.0060? Additionally, provide me with the flight details for the flights departing from Newark Liberty International Airport on June 30th.",
+      "relevant": [
+        "g0411_65f5e4f74125e6d31cbe06d8eb48a8b24dc5697197d952e49ce4cb78b5cb611a",
+        "g0447_eb6f96300910f3ef230c5e1e71a187d6af1d9ed1ed48f831212a7e69c098cad3",
+        "g1347_567ef19c096dbdf014819f9140b334035d5779a6098b51e49bed75dedb9a4fd5"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11730",
+      "g3_request_id": 11730,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to share a news article with my colleagues. Can you help me create a short URL for the article? Also, suggest some catchy slashtags for the news. Furthermore, provide me with a list of available domains to choose from for the short URL.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4",
+        "g0581_d6dcfb5ca3ed696a3f6f33abcb048d4a91d9533909e64498c441d3c936fab107"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6220",
+      "g3_request_id": 6220,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a songwriter and I'm looking for inspiration. Can you suggest some songs similar to a specific track from Shazam and Soundcloud? I want to explore different artists and genres.",
+      "relevant": [
+        "g0075_ac599782d1f4be6731e6b9f950c898b045d38a721e1aa7537b7bef1309eb063e",
+        "g0498_97801fb0bbfa8bc867636b741fc6d1004b38342740666394a740acbf9cbae957"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:2510",
+      "g3_request_id": 2510,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel blogger and I'm planning a trip to a tropical destination. Can you provide me with the hourly weather forecast for the next 48 hours at the specified latitude and longitude? Additionally, suggest some popular tourist attractions in the area.",
+      "relevant": [
+        "g0227_afd867090b260e1ff24b5b1c44c28a6971c4248cd645593d63949058aded8630",
+        "g0351_8cf87e5e6ed3927dfcfc2001edf33c27dc65d9b7b654455621c1c5160dcef156"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:17175",
+      "g3_request_id": 17175,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning to modify my car and need information about different car trims. Can you provide me with the specifications of the Subaru WRX STI? Also, give me a list of supported car types and their descriptions.",
+      "relevant": [
+        "g0385_b59aaadb956bd9c83ffa9030e105416560d0e9e60995f30926d6623808a67cc7",
+        "g0702_09f904762a35f7ba268c174e016b45f18c83c21d359b0adc386aade6011c12db"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18206",
+      "g3_request_id": 18206,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a dinner party for my friends and I want to make sure the food is healthy. Can you provide me with the nutritional analysis for the recipes I have in mind? Additionally, I need some guidelines on vaccinations for my guests to ensure everyone's safety.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0388_1929ad0940d581f11c86ab0c3d922c097aeaa8d04aed03ac4c8bc7ef2b4884f6"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:310",
+      "g3_request_id": 310,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my best friend's birthday. Can you help me find the historical events that happened on their birthdate? I also need the current weather forecast for their city, as well as some fun facts about their favorite NBA team.",
+      "relevant": [
+        "g0226_770e76516ff9f22ab98a7dda148b3e044a4c44846ef185b37a4f7b6336708f3a",
+        "g0228_e9fc1ddd7c34dc97cbd0335c1b2de1c99aa2527bf431e52d5048af9adc85e49b",
+        "g0405_8f495756a448ed416b95a4e931ad4764227963ab1d21ce0f634bcfb0ca6e20cc",
+        "g0406_5b7cb280cca57ee9d3310b4cea7657c5855c7bcb90006e43f6c891a3b92c7f96"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:2183",
+      "g3_request_id": 2183,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm researching the health benefits of exercise and I need some information. Can you provide me with a manatee joke related to fitness? Additionally, I'd like to find some quotes about the importance of physical activity from the Quotes API.",
+      "relevant": [
+        "g0248_9949ed3dfbe68165249d469f093dfafee030425a2c38d01454c327c4de8aa164",
+        "g0334_9aba1d0cf12c9051f0f5356c7772d163ce9372fa66fc65772b762e6c4958d2fa"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9200",
+      "g3_request_id": 9200,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a game developer working on a new project and I need some inspiration. Can you fetch the latest news about Diablo 4 and provide me with the communities where gamers discuss the game? Additionally, I'd like to explore different Minecraft versions and download the .json files for reference.",
+      "relevant": [
+        "g0013_6e5cbfe3c5fd6d981f22743af3bc65f2a96b0ea1d4aaf478401e609c4565c87c",
+        "g0014_cd2df09f21ea2622be2817f02a2b101d3734252c304c88bd850cb17428c5ee88",
+        "g0547_2850ddb42e3ecade0147049474e764c32ff4e48f056637e5351a6fc1d8cb2ba8",
+        "g0773_eea3d75b096e17c74e64f877115c66e6260ce1af28a19ea6076eda8ff0efd166"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:13418",
+      "g3_request_id": 13418,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a beach party for my friends and I need some cocktail ideas. Can you recommend some popular cocktails and provide a 5-day weather forecast for the beach? Also, suggest some beach games for entertainment.",
+      "relevant": [
+        "g0000_7a6cbe66bba74363f00dcddea7c2a5095350f08437a89a12afdf2c0e29732322",
+        "g0174_5df33be264f9a25dee61ac79dde07a1bfbdf1cc1cced58ac6579d248375df7a1"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1407",
+      "g3_request_id": 1407,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a nutritionist and I'm conducting a research study on the effectiveness of different diets. Can you provide me with the nutritional analysis of a vegan meal plan for a week? Additionally, I'm interested in obtaining healthcare mailing lists to reach out to potential participants for the study.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0394_e9b03ec010808212e9d3d7653dc5b06e7c71eb0f47d0a118cae6d20d7b50572f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6526",
+      "g3_request_id": 6526,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a trip to a foreign country and I want to learn some basic phrases in the local language. Can you provide me with a list of languages currently supported by the Translator Text API? Additionally, fetch me some translations of the phrase 'thank you' in different languages and some expressions related to the word 'travel'.",
+      "relevant": [
+        "g0049_ceaedb0a1c4cd65240fa6364dedd42ed2b8258aa8f18c99f68e60dfbb600fa44",
+        "g0451_c628c9f798e85c97fc113662241c7773ee5bcb11854f3519e5acd83525ba3bc2",
+        "g0455_83302efd1582386cd047e6e6da6584b78e81ba28683af87a9cebb6f99875543d"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9428",
+      "g3_request_id": 9428,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my family and I need your assistance. Can you suggest some fun party games and decorations? Additionally, I would like to gather news articles about the latest party trends to ensure a modern celebration. Finally, please recommend some local hotels in my area for accommodation options. Your help is greatly appreciated.",
+      "relevant": [
+        "g0430_18ea9c87fc3f2533152040f2e31a356825b4afcd45909c9e64e7b682a0e0e349",
+        "g0431_9fd38217324d98d9f07ecc4f99166fd72e59bbf8d6cb373a673ab028d537923a",
+        "g0719_f04f8e9194f3a4cf66e74824efe8c93dae5aebcf9c179e6fc28b4e1a804571e0",
+        "g0952_7fce7cd0f5ecba8194f157560ad5e1987e6bab813c79a86807fc17cfb31afacb"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11398",
+      "g3_request_id": 11398,
+      "group": "G3",
+      "split": "test",
+      "text": "I am planning a trip to London next month and I want to know the weather forecast for the entire duration of my stay. Can you provide me with the 14-day forecast for London? Also, give me some information about the historical radiation levels in the city during this time of the year.",
+      "relevant": [
+        "g0361_bd57d970b1cdf00a1046513ee9aa73d4cfde5263c4496880a2eebcb7f4a06b71",
+        "g0697_c558c76bd59d614f87b57f020724eb168e7cb340460cf3c848ee5533e8ab4ab7"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6248",
+      "g3_request_id": 6248,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a surprise party for my best friend's birthday. Can you help me with some entertainment ideas? Get a random Chuck Norris joke for me, and also calculate the love percentage between my friend and his crush, Alice.",
+      "relevant": [
+        "g0043_a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "g0401_dc659d41b970d09366b0c28458650558986f0f2aa1a118057bcaad794e3d7fc0"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1724",
+      "g3_request_id": 1724,
+      "group": "G3",
+      "split": "test",
+      "text": "My company is organizing a charity run. Can you calculate the carbon footprint of using wind energy for a consumption of 1000 KWH? I would also like to know the nutritional analysis of various energy bars. Additionally, recommend some email marketing services to promote the charity run.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0389_077ab59c1660c528f613da96ffc7ecd849660a47e30be88f3b9c43cc4db75ef5",
+        "g0392_9a341ccfcaa56c5ab57315ba82f5cbc8e98bf8411721c952825dbdcc4dd58866"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18858",
+      "g3_request_id": 18858,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to share a news article with my colleagues. Can you generate a shortened URL for the article using the bitly API? Additionally, find a domain that suits our company's industry.",
+      "relevant": [
+        "g0579_1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "g0580_2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9519",
+      "g3_request_id": 9519,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a charity event for my company and I need to send out invitations to our clients. Can you help me generate short URLs for the event details using the SMSAPI.com API? Furthermore, I would like to know the number of sent reply messages for the invitations using the LINE Messaging API.",
+      "relevant": [
+        "g0425_6acfc41b4d64fcf769b49d9a90b7628d8296e2ba622f7fbc1258e0745d509907",
+        "g0437_90ca6935e73aa06396cfc4d87e8e226cea6bb79c571ff02eb70c84672882c584"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1208",
+      "g3_request_id": 1208,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a charity event and I need to find a brewery in Seattle that supports a good cause. Can you provide me with a list of breweries that contribute to charitable organizations? Additionally, suggest recipes for vegan appetizers.",
+      "relevant": [
+        "g0219_41d2a77802bd8623a92b99831ce1501518c238094b31e149ceb1daafb4c4c56f",
+        "g0220_72be994f523b0e566d5596f03c89b4c613c4ae768a8b6def166ae68bd8699165",
+        "g0939_386bc6c2ae13590a5602a96af049c7b4437d6e66473b69cdd4e4b6a21e479d2e"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:15081",
+      "g3_request_id": 15081,
+      "group": "G3",
+      "split": "test",
+      "text": "I need images of famous landmarks in Europe for a travel brochure. Fetch me some relevant images and also provide me with the description and URLs of the landmarks.",
+      "relevant": [
+        "g0120_8391d999696c62bf5064b464de7a0cb5b95f2268e4b2040506401ef4ed3a2484",
+        "g0529_e0d4838e200eb1c38ab8dded3be7ed38e68c69d62e1353bfc0ff9ca81e493c49"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16975",
+      "g3_request_id": 16975,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a road trip from New York to Los Angeles. Can you provide me with the hourly weather forecast for the entire route? Also, recommend some gas stations along the way.",
+      "relevant": [
+        "g0179_9034c7e4bac03f7626fa3d3afd75359577e2fc7cf7c20c49f702eefff4012520",
+        "g1412_b313d77b69aa40dff90e7a91a003182bd81af52e2c999d75792c1c3551ed3505"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:7798",
+      "g3_request_id": 7798,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm starting a new business and I need to check the availability of a phone number for my company. Can you verify if a specific phone number is available and also provide me with the current status of my WhatsApp session?",
+      "relevant": [
+        "g0193_a51165ce48d0062302b6296e51a6b682bdb74b9ff180a1c68bce7646c101d9ce",
+        "g0440_42d86ffacfaf2b5b32d2f7f2d4f6b9969cdfa9822d78c0bf03f8eb72fcb8d1fb",
+        "g0717_f193e689b564c34aefbb052513c65a429291eb85ba03d4e841697f86f6a5e8df"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3055",
+      "g3_request_id": 3055,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to plan a surprise birthday party for my best friend who is a huge fan of rock music. Can you recommend the greatest of all time mainstream rock songs and provide me with a playlist containing the top tracks? Also, find me a radio station that plays rock music 24/7.",
+      "relevant": [
+        "g0099_3c64b4ac98f13bb12daf2e970da862f49b047c8ed5c99e06553cdbb88d2e3915",
+        "g0117_ba1f3f378ae519c162c1eddb8c97cf13662a4a290baeff2ca48963093069d851",
+        "g0506_13106a621bf83d74a114b6fe2c3023c9f66895fe5a7fbdf452b65227b7b96d34"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:17727",
+      "g3_request_id": 17727,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm organizing a team-building retreat for my company and I need assistance in planning the itinerary. Can you suggest some outdoor activities that promote teamwork and collaboration? Additionally, I would like to provide healthy meals for the participants. Can you recommend a nutritionist who can help create a balanced and delicious menu? Finally, it would be helpful if you could provide some guidelines on how to conduct effective team-building exercises.",
+      "relevant": [
+        "g0130_2d4efb03a2f606da1f000d7dfde20cfd82c2d5ef77fa838a8454699c31bc765e",
+        "g0393_fc6c9081ef56d996f1da490b322c5b343d9b2773f382cad43e2396f2e1fc806f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:1553",
+      "g3_request_id": 1553,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a romantic date night and I want to watch a romantic movie. Can you suggest some popular romantic movies that are available for streaming in the US? Also, provide me with the streaming sources where I can watch these movies.",
+      "relevant": [
+        "g0986_2810faf511e56f797162fc8f518f62d10efca197c3c9563e97b61e1bd4158488",
+        "g1092_a72cec13e2e57076b30fb17ed412bf05b77df4b762a3c4a49f0a703fe3bd8088",
+        "g1093_405e2df8fe2cf4c9680121f36805021bec63941b4fd2542324e7bae522393859"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:20836",
+      "g3_request_id": 20836,
+      "group": "G3",
+      "split": "test",
+      "text": "I want to start a new diet and I need information about the recommended vaccinations for adults. Can you provide me with a list of vaccinations that I should consider? Additionally, I would like to receive a personalized diet plan based on my health condition and dietary preferences.",
+      "relevant": [
+        "g0388_1929ad0940d581f11c86ab0c3d922c097aeaa8d04aed03ac4c8bc7ef2b4884f6",
+        "g0394_e9b03ec010808212e9d3d7653dc5b06e7c71eb0f47d0a118cae6d20d7b50572f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:22689",
+      "g3_request_id": 22689,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel blogger and I'm looking for real-time flight information. Can you provide me with the live traffic of aircraft within a 25nm radius of my current location? Also, give me the flight details for the flights arriving at London Heathrow between 6:00 AM and 11:00 AM.",
+      "relevant": [
+        "g0411_65f5e4f74125e6d31cbe06d8eb48a8b24dc5697197d952e49ce4cb78b5cb611a",
+        "g0445_192a1886ba95318ff84d59c79f1c346af98fdbde0eb4394f209f089c78354782"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:3325",
+      "g3_request_id": 3325,
+      "group": "G3",
+      "split": "test",
+      "text": "My company is hosting a corporate event and we want to create a unique atmosphere with music. Can you suggest the latest release of a talented artist to perform at the event? Also, fetch the top songs of the artist for the playlist. Additionally, find web pages with tips for organizing successful corporate events.",
+      "relevant": [
+        "g0097_cc8224a7ab42ff67fef5b3c05685bbd1f0bc2d18cd4dc17988c9325ba92be82a",
+        "g0106_0aba6fb5f278967ca0f6b821a96f932fd795751db6cba1b2c292b7a586e04e09",
+        "g0307_d395ac6398c2fa2ca9ededbef5176746605a13c751d2cc3065554081b2d4dd1f"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16228",
+      "g3_request_id": 16228,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm planning a weekend getaway with my family and we want to watch some movies during our trip. Can you recommend some popular movies that are available for streaming in Australia? Also, provide us with the streaming sources where we can watch these movies.",
+      "relevant": [
+        "g0986_2810faf511e56f797162fc8f518f62d10efca197c3c9563e97b61e1bd4158488",
+        "g1092_a72cec13e2e57076b30fb17ed412bf05b77df4b762a3c4a49f0a703fe3bd8088",
+        "g1093_405e2df8fe2cf4c9680121f36805021bec63941b4fd2542324e7bae522393859"
+      ],
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6034",
+      "g3_request_id": 6034,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel blogger and I'm currently working on a project about French culture. I need to gather information about different cities in France. Can you fetch the map tile with French labels for each city? Furthermore, provide me with interesting historical facts about each city to include in my blog post.",
+      "relevant": [
+        "g0211_2f3de8c8a4153cc0cd65edf9cb5f9449466961fede82545bff060bad2b13b957",
+        "g0237_b54027c8d666da704af35c70f83722973d4a4a9677a086dbadcdf9abbb4f1190"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:13107",
+      "g3_request_id": 13107,
+      "group": "G3",
+      "split": "test",
+      "text": "I'm a travel blogger and I want to create an interactive map for my website. Can you provide me with map tiles with English labels for various locations around the world? It would also be great if you could fetch the geolocation coordinates for these locations. Additionally, I'm looking for interesting facts about each location to include in my blog posts.",
+      "relevant": [
+        "g0038_975a22f5914fadb6bddad09f9e83eb2e8e1c5aa6ab147e1b540712712e78afb4",
+        "g0413_beece00452c0ef4d00197ee96ae07d00d856a450e92f6c57805fd62d34e4bc4c"
+      ],
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    }
+  ]
+}

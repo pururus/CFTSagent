@@ -1,0 +1,180 @@
+{
+  "BGE": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-small",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {},
+    "trial_id": "23541aacfdf88d51"
+  },
+  "BGE + Cooc": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-small",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {
+      "beta": 0.5,
+      "candidate_count": 100
+    },
+    "trial_id": "49448c0dd89569e7"
+  },
+  "BGE + Direct Query-kNN CF": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "history_fraction": 0.2,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 20
+    },
+    "trial_id": "5fe1021c736dafb7"
+  },
+  "BGE + Direct Query-kNN CF + Cooc": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "history_fraction": 0.2,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "cbf6e55acd113842"
+  },
+  "Direct Query-kNN CF": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "history_fraction": 0.2,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "m": 20
+    },
+    "trial_id": "ccb809f1122dc3c4"
+  },
+  "Direct Query-kNN CF + Cooc": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "history_fraction": 0.2,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "a5aad07c411fa33b"
+  },
+  "Two-Tower": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 2.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.0001,
+      "mode": "BPR/semantic",
+      "selected_mode": "BPR/semantic"
+    },
+    "inference_config": {},
+    "trial_id": "287e5933116bbc0f"
+  },
+  "Two-Tower (BPR/random)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 3.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.001,
+      "mode": "BPR/random"
+    },
+    "inference_config": {},
+    "trial_id": "b7faf653ed44fed3"
+  },
+  "Two-Tower (BPR/semantic)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 2.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.0001,
+      "mode": "BPR/semantic"
+    },
+    "inference_config": {},
+    "trial_id": "5d88f8a82916a111"
+  },
+  "Two-Tower (MSE)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 5.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.001,
+      "mode": "MSE"
+    },
+    "inference_config": {},
+    "trial_id": "90a1efdef00d0c16"
+  },
+  "Two-Tower + Cooc": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 2.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.0001,
+      "mode": "BPR/semantic",
+      "selected_mode": "BPR/semantic"
+    },
+    "inference_config": {
+      "beta": 0.5,
+      "candidate_count": 100
+    },
+    "trial_id": "291ccb31e2f45450"
+  },
+  "Two-Tower + Direct Query-kNN CF": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 2.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.0001,
+      "mode": "BPR/semantic",
+      "neighbor_weighting": "cosine",
+      "selected_mode": "BPR/semantic"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 20
+    },
+    "trial_id": "2bbb5b1c50fc737c"
+  },
+  "Two-Tower + Direct Query-kNN CF + Cooc": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-small",
+      "epoch": 2.0,
+      "history_fraction": 0.2,
+      "learning_rate": 0.0001,
+      "mode": "BPR/semantic",
+      "neighbor_weighting": "cosine",
+      "selected_mode": "BPR/semantic"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "577143bb949d6e8f"
+  }
+}

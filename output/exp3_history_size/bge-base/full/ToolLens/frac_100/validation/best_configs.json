@@ -1,0 +1,180 @@
+{
+  "BGE": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-base",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {},
+    "trial_id": "9f020ffbeb245c3e"
+  },
+  "BGE + Cooc": {
+    "base_model": "BGE",
+    "fit_config": {
+      "encoder": "bge-base",
+      "max_length": 512,
+      "pooling": "CLS"
+    },
+    "inference_config": {
+      "beta": 0.5,
+      "candidate_count": 100
+    },
+    "trial_id": "35d0e116bd545a09"
+  },
+  "BGE + Direct Query-kNN CF": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "history_fraction": 1.0,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 20
+    },
+    "trial_id": "42779ed5bc4f0249"
+  },
+  "BGE + Direct Query-kNN CF + Cooc": {
+    "base_model": "BGE + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "history_fraction": 1.0,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "91ecaefded109796"
+  },
+  "Direct Query-kNN CF": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "history_fraction": 1.0,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "m": 20
+    },
+    "trial_id": "a0bed51573e7b9cb"
+  },
+  "Direct Query-kNN CF + Cooc": {
+    "base_model": "Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "history_fraction": 1.0,
+      "neighbor_weighting": "cosine"
+    },
+    "inference_config": {
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "71fde8007853eed0"
+  },
+  "Two-Tower": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 5.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "selected_mode": "MSE"
+    },
+    "inference_config": {},
+    "trial_id": "7acfc343f1e32da1"
+  },
+  "Two-Tower (BPR/random)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 2.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.0001,
+      "mode": "BPR/random"
+    },
+    "inference_config": {},
+    "trial_id": "2ecf3105265cf511"
+  },
+  "Two-Tower (BPR/semantic)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 2.0,
+      "history_fraction": 1.0,
+      "learning_rate": 1e-05,
+      "mode": "BPR/semantic"
+    },
+    "inference_config": {},
+    "trial_id": "1a1391c0b9c73f7d"
+  },
+  "Two-Tower (MSE)": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 5.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.001,
+      "mode": "MSE"
+    },
+    "inference_config": {},
+    "trial_id": "f4aa6bfbb00a28c1"
+  },
+  "Two-Tower + Cooc": {
+    "base_model": "Two-Tower",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 5.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "beta": 0.3,
+      "candidate_count": 100
+    },
+    "trial_id": "7f969bd3c99dc925"
+  },
+  "Two-Tower + Direct Query-kNN CF": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 5.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "neighbor_weighting": "cosine",
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "m": 20
+    },
+    "trial_id": "fb8e1035e5035974"
+  },
+  "Two-Tower + Direct Query-kNN CF + Cooc": {
+    "base_model": "Two-Tower + Direct Query-kNN CF",
+    "fit_config": {
+      "encoder": "bge-base",
+      "epoch": 5.0,
+      "history_fraction": 1.0,
+      "learning_rate": 0.001,
+      "mode": "MSE",
+      "neighbor_weighting": "cosine",
+      "selected_mode": "MSE"
+    },
+    "inference_config": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "candidate_count": 100,
+      "m": 20
+    },
+    "trial_id": "a9d6df1ca5633053"
+  }
+}

@@ -1,0 +1,4 @@
+encoder,api_format,source,history_fraction,n_train_queries,mode,FullCoverage@10,Recall@10,NDCG@10,learning_rate,epoch,fit_s,is_winner
+bge-base,full,ToolBench G3,0.01,190,MSE,0.268857985672145,0.5660556257901391,0.49326486805728303,,0.0,5.097090469207615,False
+bge-base,full,ToolBench G3,0.01,190,BPR/random,0.3219553308048883,0.6124455681977798,0.5381301489086563,0.001,2.6356,4.067375293932855,False
+bge-base,full,ToolBench G3,0.01,190,BPR/semantic,0.3392330383480826,0.6192232055063921,0.5424901733674513,0.0001,3.0,3.7499012602493167,True

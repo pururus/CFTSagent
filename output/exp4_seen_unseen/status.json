@@ -1,0 +1,18 @@
+{
+  "dataset": "ToolBench G3",
+  "selected_caliper_linf_log1p": 0.35,
+  "validation_counts": {
+    "seen_eligible": 1852,
+    "unseen_eligible": 511,
+    "has_cold_api": 10
+  },
+  "test_counts": {
+    "unseen_eligible": 478,
+    "seen_eligible": 1882,
+    "has_cold_api": 15
+  },
+  "test_matched_pairs": 411,
+  "test_unmatched_seen": 1471,
+  "test_unmatched_unseen": 67,
+  "output_dir": "output/exp4_seen_unseen"
+}
