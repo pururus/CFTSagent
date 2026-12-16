@@ -1,0 +1,216 @@
+{
+  "LightFM": {
+    "trial": "706f4ad767bb2d45",
+    "config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 32,
+      "learning_rate": 0.003,
+      "loss": "bpr",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "artifact": "full/ToolLens/_incremental/in_domain/test/rankings/706f4ad767bb2d45.npz",
+    "method": "rankings",
+    "validation": {
+      "FullCoverage@10": 0.9350026638252532,
+      "Recall@10": 0.9653702717101766,
+      "NDCG@10": 0.9022031382170608
+    },
+    "reference": {
+      "Recall@3": 0.7828094477002344,
+      "Recall@5": 0.8982418753329807,
+      "Recall@10": 0.961640916355888,
+      "Recall@20": 0.981264429053454,
+      "NDCG@3": 0.8009709651084496,
+      "NDCG@5": 0.8666703793868626,
+      "NDCG@10": 0.8949487179519361,
+      "NDCG@20": 0.9015426912703066,
+      "FullCoverage@3": 0.5189131592967501,
+      "FullCoverage@5": 0.783697389451252,
+      "FullCoverage@10": 0.92647842301545,
+      "FullCoverage@20": 0.9690996270644646
+    }
+  },
+  "FM": {
+    "trial": "bae73567d77ac88a",
+    "config": {
+      "batch_size": 1024,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "negative_sampling": "random",
+      "regularization": 0.0001,
+      "use_api_id": true
+    },
+    "artifact": "full/ToolLens/_incremental/transfer/ToolBench/checkpoints/906ba3e0bc91f89b8d8946748712ef91e7e63e113d10314c818c3d3c4ca8161a",
+    "method": "factors",
+    "validation": {
+      "FullCoverage@10": 0.92647842301545,
+      "Recall@10": 0.9555141182738413,
+      "NDCG@10": 0.8928562018024336
+    },
+    "reference": {
+      "Recall@3": 0.8062511099271918,
+      "Recall@5": 0.907032498668089,
+      "Recall@10": 0.954981353223229,
+      "Recall@20": 0.973184159119162,
+      "NDCG@3": 0.8051274590585996,
+      "NDCG@5": 0.8623846221788688,
+      "NDCG@10": 0.8832575367118501,
+      "NDCG@20": 0.8890651396545417,
+      "FullCoverage@3": 0.6057538625466169,
+      "FullCoverage@5": 0.8295151838039425,
+      "FullCoverage@10": 0.9227490676611614,
+      "FullCoverage@20": 0.9541822056473096
+    }
+  },
+  "CMF": {
+    "trial": "f53c9ba682b58d4b",
+    "config": {
+      "aux_weight": 0.3,
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "bpr",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.001
+    },
+    "artifact": "full/ToolLens/_incremental/transfer/ToolBench/checkpoints/bbed1c6415080882daf039056c8e93460ae3561c649507d18953d67324d1a02e",
+    "method": "factors",
+    "validation": {
+      "FullCoverage@10": 0.4714970697922216,
+      "Recall@10": 0.720387142603446,
+      "NDCG@10": 0.6696882453694547
+    },
+    "reference": {
+      "Recall@3": 0.5340081690641071,
+      "Recall@5": 0.6211152548392825,
+      "Recall@10": 0.7139939619960942,
+      "Recall@20": 0.7902681584088092,
+      "NDCG@3": 0.5763647317225778,
+      "NDCG@5": 0.6251749827542071,
+      "NDCG@10": 0.6659312817576748,
+      "NDCG@20": 0.6915786051615211,
+      "FullCoverage@3": 0.1832711774107618,
+      "FullCoverage@5": 0.3175279701651571,
+      "FullCoverage@10": 0.4640383590836441,
+      "FullCoverage@20": 0.6004262120404902
+    }
+  },
+  "HybridSVD + refinement": {
+    "trial": "273cadc0b5e74be7",
+    "config": {
+      "batch_size": 1024,
+      "encoder_batch_size": 32,
+      "epochs": 20,
+      "factors": 64,
+      "learning_rate": 0.001,
+      "loss": "mse",
+      "max_length": 512,
+      "negative_sampling": "random",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "regularization": 0.0001,
+      "ridge": 0.1,
+      "similarity_weight": 0.1
+    },
+    "artifact": "full/ToolLens/_incremental/transfer/ToolBench/checkpoints/dfd1c32d95a87f444512fd4bb0b8dbc8a11211eff0208cbc8b71d8f5275b715a",
+    "method": "factors",
+    "validation": {
+      "FullCoverage@10": 0.2812999467234949,
+      "Recall@10": 0.6794530278813724,
+      "NDCG@10": 0.6172175285428523
+    },
+    "reference": {
+      "Recall@3": 0.4987568815485684,
+      "Recall@5": 0.5960752974604845,
+      "Recall@10": 0.6774107618540246,
+      "Recall@20": 0.7773930030190066,
+      "NDCG@3": 0.5297446393799673,
+      "NDCG@5": 0.5849307090226025,
+      "NDCG@10": 0.6212844618169123,
+      "NDCG@20": 0.6543735889071861,
+      "FullCoverage@3": 0.0825785828449653,
+      "FullCoverage@5": 0.1656899307405434,
+      "FullCoverage@10": 0.2791688865210442,
+      "FullCoverage@20": 0.4869472562599893
+    }
+  },
+  "QSA default": {
+    "trial": "e4f68fd57dd08c63",
+    "config": {
+      "alpha": 0.25,
+      "batch_size": 32,
+      "gamma": 0.95,
+      "k_max": 8,
+      "kappa": 12.5,
+      "max_iter": 30,
+      "max_length": 512,
+      "query_instruction": "",
+      "score_block_size": 1024
+    },
+    "artifact": "_sources/gsa_experiments/default/full/ToolLens/validation/checkpoints/e4f68fd57dd08c63",
+    "method": "prototypes",
+    "validation": {
+      "FullCoverage@10": 0.7266915290356952,
+      "Recall@10": 0.8895400461729754,
+      "NDCG@10": 0.8243341563579164
+    },
+    "reference": {
+      "Recall@3": 0.685846208488724,
+      "Recall@5": 0.7913336885100356,
+      "Recall@10": 0.8883857218966467,
+      "Recall@20": 0.9639495649085432,
+      "NDCG@3": 0.7178459011138387,
+      "NDCG@5": 0.777913265782487,
+      "NDCG@10": 0.8213826348890505,
+      "NDCG@20": 0.8480033014295593,
+      "FullCoverage@3": 0.3564198188598828,
+      "FullCoverage@5": 0.5455514118273841,
+      "FullCoverage@10": 0.7256259989344699,
+      "FullCoverage@20": 0.906766116142781
+    }
+  },
+  "QSA search": {
+    "trial": "c9f7968c00faa176",
+    "config": {
+      "alpha": 0.0,
+      "batch_size": 32,
+      "gamma": 0.95,
+      "k_max": 8,
+      "kappa": 12.5,
+      "max_iter": 30,
+      "max_length": 512,
+      "query_instruction": "",
+      "score_block_size": 1024
+    },
+    "artifact": "_sources/gsa_experiments/search/full/ToolLens/validation/checkpoints/c9f7968c00faa176",
+    "method": "prototypes",
+    "validation": {
+      "FullCoverage@10": 0.8343100692594566,
+      "Recall@10": 0.9330491919730092,
+      "NDCG@10": 0.8563214266840029
+    },
+    "reference": {
+      "Recall@3": 0.7250044397087573,
+      "Recall@5": 0.8348428343100723,
+      "Recall@10": 0.9338483395489277,
+      "Recall@20": 0.9822411649795784,
+      "NDCG@3": 0.7476164026407196,
+      "NDCG@5": 0.8104573946370878,
+      "NDCG@10": 0.85464073693557,
+      "NDCG@20": 0.87176174485325,
+      "FullCoverage@3": 0.4246137453383058,
+      "FullCoverage@5": 0.6270644645711241,
+      "FullCoverage@10": 0.8359083644112946,
+      "FullCoverage@20": 0.9536494405966968
+    }
+  }
+}

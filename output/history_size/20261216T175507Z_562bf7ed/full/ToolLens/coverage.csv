@@ -1,0 +1,5 @@
+fraction,train_queries,queries,evaluated_queries,excluded_no_positive,catalogue_size,known_candidates,in_catalogue_macro,in_catalogue_micro,in_train_history_macro,in_train_history_micro,groups_also_in_test,groups_also_in_val
+0.01,151,1877,1877,0,464,193,1.0,1.0,0.6862901793642336,0.7109375,0,0
+0.05,751,1877,1877,0,464,405,1.0,1.0,0.9472562599893448,0.9487179487179488,0,1
+0.2,3004,1877,1877,0,464,463,1.0,1.0,0.9991120582489788,0.9989983974358976,3,7
+1.0,15016,1877,1877,0,464,464,1.0,1.0,1.0,1.0,15,25

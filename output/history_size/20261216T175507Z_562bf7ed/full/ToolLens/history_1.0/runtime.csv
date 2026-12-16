@@ -1,0 +1,7 @@
+model,predictions,method,setup_s,predict_s,peak_bytes
+LightFM,706f4ad767bb2d45.npz,rankings,0.0,0.01831462502013892,1146765312
+FM,bae73567d77ac88a.npz,factors,0.0,1.2344390419893898,1146765312
+CMF,f53c9ba682b58d4b.npz,factors,0.0,0.18499624996911734,1148469248
+HybridSVD + refinement,273cadc0b5e74be7.npz,factors,0.0,0.1460793750011362,1148469248
+QSA default,e4f68fd57dd08c63.npz,prototypes,0.0,0.24591704201884568,1148469248
+QSA search,c9f7968c00faa176.npz,prototypes,0.0,0.176664124999661,1148469248
