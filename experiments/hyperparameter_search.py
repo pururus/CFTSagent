@@ -23,7 +23,9 @@ from experiments.api_neighbors import NeighborSumRanker, prepare_api_neighbors
 from experiments.batched_knn import find_query_neighbors, rank_with_neighbors
 from experiments.dataset_io import CachedEncoder, Dataset
 from experiments.evaluation import CUTOFFS, METRICS, evaluate_suite, metric_matrix, paired_intervals
-from experiments.model_suite import OBJECTIVES, QUERY_INSTRUCTION
+from experiments.model_suite import OBJECTIVES, QUERY_INSTRUCTION, resolve_device
+from experiments.trial_archive import TrialArchive, fingerprints
+from rankers.cold_start import LightFMRanker, FMRanker, HybridSVDRanker, CMFRanker
 from rankers.bge import ZeroShotBGERanker
 from rankers.bm25 import BM25Ranker
 from rankers.cf_base import CFBaseRanker
@@ -48,6 +50,9 @@ FACTORIES = {
     'Family CF + API projection': ProjectedAPIFamilyCFRanker,
 }
 MODEL_NAMES = tuple(FACTORIES)
+COLD_MODELS = {'LightFM': LightFMRanker, 'FM': FMRanker, 'CMF': CMFRanker,
+               'HybridSVD + refinement': HybridSVDRanker}
+FACTORIES.update(COLD_MODELS)
 BGE_MODELS = ('BGE', 'Projected BGE')
 CF_MODELS = tuple(name for name, factory in FACTORIES.items() if issubclass(factory, CFBaseRanker))
 DEFAULT_EMBEDDING_CACHE = Path(__file__).resolve().parents[1] / 'output' / 'embedding_cache'
@@ -56,6 +61,7 @@ SELECTION = ('FullCoverage@10', 'Recall@10', 'NDCG@10')
 METRIC_COLUMNS = tuple(f'{metric}@{k}' for metric in METRICS for k in CUTOFFS)
 AP_COLUMNS = tuple(f'AP@{k}' for k in CUTOFFS)
 INFEASIBLE = {
+    'Нужна хотя бы одна train-строка с допустимой парой',
     'BPR требует хотя бы одну строку с позитивом и негативом',
     'Для дообучения нужен запрос с позитивом и допустимым негативом',
 }
@@ -77,6 +83,55 @@ def _json(value):
 
 def _key(value):
     return hashlib.sha256(_json(value).encode('utf-8')).hexdigest()[:16]
+
+
+def training_trial(model, *, mode=None, **params):
+    """Создать один запуск с активными параметрами и совместимыми идентификаторами."""
+    modes = {'mse': ('mse', 'random'), 'bpr_random': ('bpr', 'random'),
+             'bpr_semantic': ('bpr', 'semantic')}
+    if mode is None:
+        pair = params.get('loss', 'bpr'), params.get('negative_sampling', 'random')
+        mode = next((name for name, objective in modes.items() if objective == pair), None)
+    if mode not in modes or model not in (*COLD_MODELS, 'Projected BGE'):
+        raise ValueError('Неизвестная модель или режим обучения')
+    loss, sampling = modes[mode]
+    if model == 'Projected BGE':
+        config = dict(projection_dim=64, batch_size=32, temperature=.05, epochs=5,
+                      learning_rate=.01, query_instruction=QUERY_INSTRUCTION, max_length=512)
+    else:
+        config = dict(factors=32, batch_size=128, epochs=5, learning_rate=.01, regularization=.1,
+                      query_instruction=QUERY_INSTRUCTION, max_length=512, encoder_batch_size=32)
+        if model in ('LightFM', 'FM'):
+            config.update(use_api_id=True)
+        elif model == 'CMF':
+            config.update(aux_weight=1., ridge=.1)
+        else:
+            config.update(similarity_weight=1., ridge=.1)
+    config.update(params)
+    for field, value in [('loss', loss), ('negative_sampling', sampling)]:
+        if config.setdefault(field, value) != value:
+            raise ValueError(f'{field} противоречит режиму {mode}')
+    if sampling == 'semantic':
+        config.setdefault('semantic_pool_size', 20)
+    else:
+        config.pop('semantic_pool_size', None)
+        if model in ('LightFM', 'FM'):
+            for key in ('encoder_device', 'encoder_batch_size', 'query_instruction', 'max_length'):
+                config.pop(key, None)
+    if loss == 'mse' or model != 'Projected BGE':
+        config.pop('temperature', None)
+    identity = config.copy()
+    if model == 'Projected BGE' and mode == 'bpr_random':
+        identity.pop('loss')
+        identity.pop('negative_sampling')
+    identifier = _key([model, identity])
+    return Trial(model, model, identifier, identifier, config, {})
+
+
+def _needs_encoder(trial):
+    return (trial.base_model in ('CMF', 'HybridSVD + refinement')
+            or trial.fit_config.get('negative_sampling') == 'semantic'
+            or issubclass(FACTORIES[trial.base_model], (ZeroShotBGERanker, CFBaseRanker)))
 
 
 def _numeric_grid(axes, mode):
@@ -162,7 +217,7 @@ def build_grid(*, numeric_mode='axis', models=MODEL_NAMES, include_api_neighbors
     if numeric_mode not in ('axis', 'cartesian'):
         raise ValueError('numeric_mode должен быть axis или cartesian')
     models = tuple(dict.fromkeys(models))
-    if not models or set(models) - set(FACTORIES):
+    if not models or set(models) - set(MODEL_NAMES):
         raise ValueError(f'Выберите модели из {MODEL_NAMES}')
     batch_sizes = {
         'BGE': _batch_axis(bge_batch_sizes, 'bge_batch_sizes'),
@@ -338,26 +393,35 @@ def _fit_progress(tqdm, model_name):
 
 
 def _fit(trial, train_corpus, data, weights, device, seed, encoders, progress=None, *,
-         cache_dir=None, checkpoint_key=None):
+         cache_dir=None, checkpoint_key=None, checkpoint=None):
     factory = FACTORIES[trial.base_model]
     config = dict(trial.fit_config)
-    if issubclass(factory, (ZeroShotBGERanker, CFBaseRanker)):
-        key = (config['max_length'], config.get('encoder_batch_size', 32)
-               if issubclass(factory, CFBaseRanker) else config['batch_size'])
+    cold = trial.base_model in COLD_MODELS
+    if cold or issubclass(factory, CFBaseRanker) or factory is ProjectedBGERanker:
+        config.setdefault('seed', seed)
+        config.setdefault('device', device)
+    if _needs_encoder(trial):
+        encoder_device = resolve_device(config.get('encoder_device') or device)
+        batch = config.get('encoder_batch_size', 32) if cold or issubclass(
+            factory, CFBaseRanker) else config['batch_size']
+        key = (config['max_length'], batch, encoder_device)
         if key not in encoders:
             encoders[key] = CachedEncoder.from_local(
-                weights, device=device, max_length=key[0], batch_size=key[1],
+                weights, device=encoder_device, max_length=key[0], batch_size=batch,
                 cache_dir=cache_dir, checkpoint_key=checkpoint_key,
             )
-        config.update(encoder=encoders[key], device=device)
-        if issubclass(factory, CFBaseRanker):
-            config.update(seed=seed, encoder_device=device)
-        elif factory is ProjectedBGERanker:
-            config.update(seed=seed)
+        config['encoder'] = encoders[key]
+        if factory is ZeroShotBGERanker:
+            config['device'] = device
+        else:
+            config['encoder_device'] = encoder_device
     model = factory(**config)
+    if checkpoint is not None:
+        model.load(checkpoint)
+        return model
     fit_options = {'train_queries': data.queries['train']}
     if progress is not None:
-        if isinstance(model, CFBaseRanker):
+        if cold or isinstance(model, CFBaseRanker):
             progress.unit = 'эпоха'
             progress.reset(total=model.config['epochs'])
 
@@ -414,7 +478,7 @@ def _trial_record(trial, fit_s=np.nan, prepare_s=np.nan, rank_s=np.nan):
     return dict(trial_id=trial.trial_id, fit_id=trial.fit_id, model=trial.model,
                 base_model=trial.base_model, fit_config=_json(trial.fit_config),
                 inference_config=_json(trial.inference_config), fit_s=fit_s,
-                prepare_s=prepare_s, rank_s=rank_s)
+                prepare_s=prepare_s, rank_s=rank_s, reused=False, skipped_rows=None)
 
 
 def _rss_bytes():
@@ -425,11 +489,10 @@ def _rss_bytes():
 def _grid_groups(trials, weights, cache_dir, knn_batch_size):
     if type(knn_batch_size) is not int or knn_batch_size < 1:
         raise ValueError('Размер батча KNN должен быть положительным целым')
-    needs_weights = any(issubclass(FACTORIES[trial.base_model], (ZeroShotBGERanker, CFBaseRanker))
-                        for trial in trials)
+    needs_weights = any(_needs_encoder(trial) for trial in trials)
     if needs_weights and (weights is None or not Path(weights).is_dir()):
         raise FileNotFoundError('Укажите каталог локальных весов BGE')
-    checkpoint_key = CachedEncoder.checkpoint_key(weights) if needs_weights and cache_dir is not None else None
+    checkpoint_key = CachedEncoder.checkpoint_key(weights) if needs_weights else None
     groups = defaultdict(list)
     for trial in trials:
         groups[trial.fit_id].append(trial)
@@ -438,7 +501,7 @@ def _grid_groups(trials, weights, cache_dir, knn_batch_size):
 
 
 def _fit_grid(data, train_corpus, groups, *, weights, device, seed, verbose, cache_dir,
-              needs_weights, checkpoint_key):
+              needs_weights, checkpoint_key, archive=None, required=()):
     tqdm = None
     if verbose:
         from tqdm.auto import tqdm
@@ -452,6 +515,9 @@ def _fit_grid(data, train_corpus, groups, *, weights, device, seed, verbose, cac
             if tqdm is not None:
                 run_groups.set_description_str(f'run {index}/{total}')
             first = group[0]
+            if archive and not any(t.trial_id in required or archive.missing(t) for t in group):
+                yield group, None, 0., None
+                continue
             start = perf_counter()
             model = reason = None
             if first.fit_config.get('n_families', 0) > len(data.queries['train']):
@@ -461,8 +527,12 @@ def _fit_grid(data, train_corpus, groups, *, weights, device, seed, verbose, cac
                     inner = (_fit_progress(tqdm, f'run {index}/{total} · {first.base_model}') if tqdm is not None
                              else nullcontext())
                     with inner as progress:
+                        checkpoint = archive.checkpoint(first) if archive else None
                         model = _fit(first, train_corpus, data, weights, device, seed,
-                                     encoders, progress, cache_dir=cache_dir, checkpoint_key=checkpoint_key)
+                                     encoders, progress, cache_dir=cache_dir,
+                                     checkpoint_key=checkpoint_key, checkpoint=checkpoint)
+                        if archive and not checkpoint:
+                            archive.save_model(first, model)
                 except ValueError as error:
                     if str(error) not in INFEASIBLE:
                         raise
@@ -524,6 +594,7 @@ class _GridEvaluation:
         prepare_s = perf_counter() - start
         for trial in group:
             record = _trial_record(trial, fit_s, prepare_s)
+            record['skipped_rows'] = getattr(model, 'skipped_rows_', getattr(model, 'skipped_rows', None))
             if trial.inference_config.get('api_neighbor_k', 0) > len(self.train_corpus):
                 yield dict(record, status='infeasible', reason='Недостаточно train API'), None
                 continue
@@ -539,11 +610,56 @@ class _GridEvaluation:
             yield record, values
 
 
-def _save_grid_tables(output, trials, records, winners, winner_scores, coverage, bootstrap_seed):
+def _evaluate(archive, name, evaluation, model, group, fit_s, reason):
+    if archive is None:
+        yield from evaluation.rank(model, group, fit_s, reason)
+        return
+    gaps = [t for t in group if archive.missing(t, name)]
+    fresh = iter(evaluation.rank(model, gaps, fit_s, reason)) if gaps else iter(())
+    for trial in group:
+        if archive.missing(trial, name):
+            record, values = next(fresh)
+        else:
+            record, values = archive.read(trial, name)
+        if values is not None and values.size:
+            archive.write(trial, name, record, values)
+        yield record, values
+
+
+def _winner_intervals(archive, name, evaluation, winners, scores, trials, data, options):
+    """Досчитать отсутствующую парную статистику только для выбранных моделей."""
+    if not any(not values.size for values in scores.values()):
+        return None
+    paired = archive.intervals(name, winners)
+    if paired is not None:
+        return paired
+    by_id = {t.trial_id: t for t in trials}
+    encoders = {}
+    for model, values in scores.items():
+        if values.size:
+            continue
+        trial = by_id[winners[model]['trial_id']]
+        checkpoint = archive.checkpoint(trial)
+        fitted = _fit(trial, evaluation.train_corpus, data, options['weights'], options['device'],
+                      options['seed'], encoders, cache_dir=evaluation.cache_dir,
+                      checkpoint_key=options['checkpoint_key'], checkpoint=checkpoint)
+        if checkpoint is None:
+            archive.save_model(trial, fitted)
+        record, matrix = next(evaluation.rank(fitted, [trial], 0., None))
+        if not np.allclose([record[k] for k in METRIC_COLUMNS], [winners[model][k] for k in METRIC_COLUMNS]):
+            raise ValueError(f'Архивные метрики {model} не совпадают при восстановлении интервалов')
+        scores[model] = matrix
+        archive.write(trial, name, record, matrix)
+    return None
+
+
+def _save_grid_tables(output, trials, records, winners, winner_scores, coverage, bootstrap_seed,
+                      paired=None):
     table = pd.DataFrame(records).reindex(columns=[*_trial_record(trials[0]), 'status', 'reason',
                                                  'process_peak_rss_bytes', *METRIC_COLUMNS, *AP_COLUMNS])
     best = pd.DataFrame(winners.values(), columns=table.columns)
-    paired = (paired_intervals(winner_scores, seed=bootstrap_seed) if winners else
+    if paired is None:
+        paired = (paired_intervals(winner_scores, seed=bootstrap_seed) if winners else
               pd.DataFrame(columns=['model', 'metric', 'k', 'reference', 'mean', 'low', 'high',
                                     'delta', 'delta_low', 'delta_high']))
     selected = {name: {'trial_id': record['trial_id'], 'base_model': record['base_model'],
@@ -565,8 +681,11 @@ def _save_grid_inputs(output, data, splits, coverage):
 
 
 def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=68, verbose=False,
-             cache_dir=DEFAULT_EMBEDDING_CACHE, knn_batch_size=128, use_raw_api_descriptions=False):
+             cache_dir=DEFAULT_EMBEDDING_CACHE, knn_batch_size=128, use_raw_api_descriptions=False,
+             resume_from=None, legacy_hashes=None):
     """Обучить и оценить сетку, опционально показывая прогресс запусков и fit."""
+    if device == 'auto':
+        device = resolve_device(device)
     trials = list(trials)
     if not trials or not data.queries.get('train') or not data.queries.get('val'):
         raise ValueError('Нужны конфигурации, train и validation')
@@ -587,14 +706,18 @@ def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=6
                     checkpoint_key=checkpoint_key, knn_batch_size=knn_batch_size,
                     use_raw_api_descriptions=use_raw_api_descriptions,
                     memory='process_peak_rss_bytes', intervals='paired_validation_bootstrap')
+    manifest.update(fingerprints(data, train_corpus, {'': data}, 'val'))
     (output / 'manifest.json').write_text(_json(manifest) + '\n', encoding='utf-8')
     _save_grid_inputs(output, data, ('train', 'val'), evaluation.coverage)
 
+    archive = TrialArchive(output, resume_from, data, train_corpus, {'': data}, manifest,
+                           trials, _needs_encoder, legacy_hashes) if resume_from is not None else None
     records, winners, winner_order, winner_scores = [], {}, {}, {}
     for group, model, fit_s, reason in _fit_grid(
             data, train_corpus, groups, weights=weights, device=device, seed=seed, verbose=verbose,
-            cache_dir=cache_dir, needs_weights=needs_weights, checkpoint_key=checkpoint_key):
-        for record, values in evaluation.rank(model, group, fit_s, reason):
+            cache_dir=cache_dir, needs_weights=needs_weights, checkpoint_key=checkpoint_key,
+            archive=archive):
+        for record, values in _evaluate(archive, '', evaluation, model, group, fit_s, reason):
             records.append(record)
             if values is None:
                 continue
@@ -604,8 +727,9 @@ def run_grid(data, trials, output, *, weights, device, seed=67, bootstrap_seed=6
                 winners[name], winner_order[name], winner_scores[name] = record, order, values
         del model
 
+    paired = _winner_intervals(archive, '', evaluation, winners, winner_scores, trials, data, manifest)
     return _save_grid_tables(output, trials, records, winners, winner_scores, evaluation.coverage,
-                             bootstrap_seed)
+                             bootstrap_seed, paired)
 
 
 def _filter_source_duplicates(data, targets, threshold, *, dataset_name='ToolBench'):
@@ -644,7 +768,7 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
                  seed=67, bootstrap_seed=68, verbose=False, cache_dir=DEFAULT_EMBEDDING_CACHE,
                  knn_batch_size=128, duplicate_threshold=.9, winners_only=False,
                  dataset_name='ToolBench', source_name='ToolLens', same_source=None,
-                 use_raw_api_descriptions=False, filter_duplicates=True):
+                 use_raw_api_descriptions=False, filter_duplicates=True, resume_from=None, legacy_hashes=None):
     """Оценить конфигурации источника на полных каталогах целевых test-сплитов.
 
     Для переноса целевые каталоги заранее сопоставляются через align_target.
@@ -653,6 +777,8 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
     При winners_only оцениваются победители validation. При filter_duplicates
     из test исключаются компоненты дубликатов, общие с train или validation.
     """
+    if device == 'auto':
+        device = resolve_device(device)
     valid_ids = set(validation['trials'].loc[lambda table: table['status'].eq('ok'), 'trial_id'])
     trials = [trial for trial in trials if trial.trial_id in valid_ids]
     if not valid_ids or not data.queries.get('train') or not targets:
@@ -713,6 +839,7 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
                     duplicate_threshold=duplicate_threshold if filter_duplicates else None,
                     excluded_source_duplicates={name: len(ids) for name, ids in excluded_duplicates.items()},
                     intervals='paired_test_bootstrap', best_trials=frozen, hybrid_selection=hybrid_selection)
+    manifest.update(fingerprints(data, train_corpus, targets, 'test'))
     (output / 'manifest.json').write_text(_json(manifest) + '\n', encoding='utf-8')
     for name, target in targets.items():
         directory = output / name
@@ -721,13 +848,16 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
             directory / 'excluded_source_duplicates.csv', index=False)
         _save_grid_inputs(directory, target, ('test',), evaluations[name].coverage)
 
+    archive = TrialArchive(output, resume_from, data, train_corpus, targets, manifest,
+                           trials, _needs_encoder, legacy_hashes) if resume_from is not None else None
     records = {name: [] for name in targets}
     winners = {name: {} for name in targets}
     winner_scores = {name: {} for name in targets}
     fitted = {}
     for group, model, fit_s, reason in _fit_grid(
             data, train_corpus, groups, weights=weights, device=device, seed=seed, verbose=verbose,
-            cache_dir=cache_dir, needs_weights=needs_weights, checkpoint_key=checkpoint_key):
+            cache_dir=cache_dir, needs_weights=needs_weights, checkpoint_key=checkpoint_key,
+            archive=archive, required=component_ids):
         if reason is not None:
             raise RuntimeError(f'Не удалось повторить допустимый fit {group[0].fit_id}: {reason}')
         for trial in group:
@@ -738,7 +868,7 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
                 fitted[trial.model] = component
 
         for name, evaluation in evaluations.items():
-            for record, values in evaluation.rank(model, group, fit_s, reason):
+            for record, values in _evaluate(archive, name, evaluation, model, group, fit_s, reason):
                 if values is None:
                     raise RuntimeError(f'Не удалось оценить {record["trial_id"]}: {record["reason"]}')
                 records[name].append(record)
@@ -763,8 +893,10 @@ def run_transfer(data, trials, validation, targets, output, *, hybrid_selection,
         evaluation = evaluations[name]
         ordered_winners = {model: winners[name][model] for model in frozen}
         ordered_scores = {model: winner_scores[name][model] for model in frozen}
+        paired = _winner_intervals(archive, name, evaluation, ordered_winners, ordered_scores,
+                                   trials, data, manifest)
         results[name] = _save_grid_tables(directory, trials, records[name], ordered_winners,
-                                          ordered_scores, evaluation.coverage, bootstrap_seed)
+                                          ordered_scores, evaluation.coverage, bootstrap_seed, paired)
         curves = pd.DataFrame(columns=['model', 'metric', 'k', 'value'])
         if hybrids:
             evaluation_data = Dataset(target.corpus, {'test': target.queries['test']},
@@ -849,3 +981,45 @@ def run_hybrids(data, trials, best, output, *, weights, device,
     summary.to_csv(directory / 'metrics.csv', index=False)
     return summary
 
+
+
+def run_extension(data, trials, targets, run_root, *, weights, device, dataset_name='ToolLens',
+                  source_name='ToolLens', validation_dirs=('validation',), transfer_dirs=('transfer',),
+                  winners_only=True, filter_duplicates=True, duplicate_threshold=.9, **options):
+    """Добавить результаты в новый подкаталог запуска и вернуть путь и обе таблицы."""
+    from uuid import uuid4
+
+    root = Path(run_root)
+    previous = sorted(root.glob('extension_*'))
+    extension = root / f'extension_{uuid4().hex}'
+    extension.mkdir()
+    trials = list(trials)
+    validation_dirs = [root / path for path in validation_dirs]
+    transfer_dirs = [root / path for path in transfer_dirs]
+    validation_dirs.extend(path / 'validation' for path in previous)
+    transfer_dirs.extend(path / 'transfer' for path in previous)
+    transfer_dirs.append(root / ('in_domain' if dataset_name == source_name else f'transfer/{dataset_name}'))
+    common = dict(weights=weights, device=device, **options)
+    validation = run_grid(data, trials, extension / 'validation', resume_from=validation_dirs, **common)
+    results = run_transfer(
+        data, trials, validation, targets, extension / 'transfer', hybrid_selection=None,
+        winners_only=winners_only, dataset_name=dataset_name, source_name=source_name,
+        filter_duplicates=filter_duplicates, duplicate_threshold=duplicate_threshold,
+        resume_from=[extension / 'validation', *validation_dirs, *transfer_dirs], **common)
+    from experiments.search_plots import save_best_plot, save_search_plots
+
+    source = f'{source_name} validation'
+    plots = extension / 'plots'
+    save_search_plots(validation, pd.DataFrame(columns=['model']), plots / source_name / 'validation',
+                      context=source, semantic_model='BGE', validation_source=source)
+    for name, result in results.items():
+        directory = plots / dataset_name / name
+        context = f'{dataset_name} {name}'
+        if winners_only:
+            directory.mkdir(parents=True)
+            save_best_plot(result['best'], directory / 'best.png', context=context,
+                           validation_source=source)
+        else:
+            save_search_plots(result, result['hybrids'], directory, context=context,
+                              semantic_model='BGE', validation_source=source)
+    return extension, validation, results
