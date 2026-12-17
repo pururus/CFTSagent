@@ -1,0 +1,1673 @@
+API_id,queries,Recall@3,Recall@5,Recall@10,Recall@20,model,seed,arm
+5,45,0.022222222222222223,0.022222222222222223,0.022222222222222223,0.022222222222222223,BGE,67,hidden
+38,115,0.017391304347826087,0.02608695652173913,0.06956521739130435,0.14782608695652175,BGE,67,hidden
+53,5,0.0,0.0,0.4,0.8,BGE,67,hidden
+72,17,0.0,0.058823529411764705,0.11764705882352941,0.29411764705882354,BGE,67,hidden
+98,4,0.5,1.0,1.0,1.0,BGE,67,hidden
+103,4,1.0,1.0,1.0,1.0,BGE,67,hidden
+126,3,0.0,0.0,0.0,0.0,BGE,67,hidden
+132,14,0.7857142857142857,0.8571428571428571,0.9285714285714286,0.9285714285714286,BGE,67,hidden
+133,10,0.1,0.1,0.4,0.6,BGE,67,hidden
+141,21,0.0,0.0,0.047619047619047616,0.2857142857142857,BGE,67,hidden
+152,4,0.25,0.75,1.0,1.0,BGE,67,hidden
+153,11,0.09090909090909091,0.18181818181818182,0.18181818181818182,0.45454545454545453,BGE,67,hidden
+154,24,0.0,0.0,0.08333333333333333,0.08333333333333333,BGE,67,hidden
+155,1,1.0,1.0,1.0,1.0,BGE,67,hidden
+171,8,0.0,0.0,0.125,0.25,BGE,67,hidden
+174,4,0.0,0.25,0.75,1.0,BGE,67,hidden
+185,3,0.0,0.0,0.0,0.0,BGE,67,hidden
+188,2,0.0,0.0,0.0,0.5,BGE,67,hidden
+189,5,0.0,0.0,0.4,0.8,BGE,67,hidden
+191,4,0.25,0.25,1.0,1.0,BGE,67,hidden
+196,1,0.0,0.0,0.0,1.0,BGE,67,hidden
+201,3,0.3333333333333333,0.6666666666666666,0.6666666666666666,0.6666666666666666,BGE,67,hidden
+203,4,0.0,0.0,0.0,0.75,BGE,67,hidden
+217,4,0.25,0.25,0.75,1.0,BGE,67,hidden
+235,9,1.0,1.0,1.0,1.0,BGE,67,hidden
+236,7,1.0,1.0,1.0,1.0,BGE,67,hidden
+255,5,0.0,0.0,0.0,0.4,BGE,67,hidden
+291,4,0.0,0.0,0.0,0.0,BGE,67,hidden
+301,4,0.75,1.0,1.0,1.0,BGE,67,hidden
+311,5,0.0,0.0,0.4,0.8,BGE,67,hidden
+312,4,0.0,0.0,0.0,0.0,BGE,67,hidden
+323,6,0.16666666666666666,0.5,0.5,0.5,BGE,67,hidden
+326,9,0.0,0.0,0.0,0.0,BGE,67,hidden
+327,5,0.4,0.4,0.6,0.8,BGE,67,hidden
+334,7,0.7142857142857143,0.7142857142857143,0.8571428571428571,0.8571428571428571,BGE,67,hidden
+338,5,0.0,0.0,0.4,0.4,BGE,67,hidden
+362,5,0.6,0.6,0.6,1.0,BGE,67,hidden
+370,5,0.0,0.0,0.0,0.0,BGE,67,hidden
+374,8,1.0,1.0,1.0,1.0,BGE,67,hidden
+380,8,0.0,0.0,0.0,0.0,BGE,67,hidden
+391,6,1.0,1.0,1.0,1.0,BGE,67,hidden
+399,3,0.0,0.0,0.3333333333333333,0.3333333333333333,BGE,67,hidden
+433,3,0.0,0.0,0.3333333333333333,0.3333333333333333,BGE,67,hidden
+454,6,0.16666666666666666,0.3333333333333333,0.5,1.0,BGE,67,hidden
+5,45,0.0,0.022222222222222223,0.022222222222222223,0.044444444444444446,Projected BGE,67,hidden
+38,115,0.11304347826086956,0.14782608695652175,0.21739130434782608,0.3391304347826087,Projected BGE,67,hidden
+53,5,0.0,0.0,0.0,0.4,Projected BGE,67,hidden
+72,17,0.0,0.11764705882352941,0.35294117647058826,0.5882352941176471,Projected BGE,67,hidden
+98,4,0.75,1.0,1.0,1.0,Projected BGE,67,hidden
+103,4,1.0,1.0,1.0,1.0,Projected BGE,67,hidden
+126,3,0.0,0.0,0.3333333333333333,0.3333333333333333,Projected BGE,67,hidden
+132,14,0.5714285714285714,0.7142857142857143,0.8571428571428571,0.9285714285714286,Projected BGE,67,hidden
+133,10,0.1,0.2,0.5,0.6,Projected BGE,67,hidden
+141,21,0.0,0.0,0.047619047619047616,0.09523809523809523,Projected BGE,67,hidden
+152,4,0.0,0.25,0.25,1.0,Projected BGE,67,hidden
+153,11,0.36363636363636365,0.6363636363636364,0.8181818181818182,0.9090909090909091,Projected BGE,67,hidden
+154,24,0.0,0.0,0.041666666666666664,0.08333333333333333,Projected BGE,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+188,2,0.0,0.0,0.0,0.5,Projected BGE,67,hidden
+189,5,0.4,1.0,1.0,1.0,Projected BGE,67,hidden
+191,4,0.0,0.0,0.75,0.75,Projected BGE,67,hidden
+196,1,0.0,1.0,1.0,1.0,Projected BGE,67,hidden
+201,3,0.0,0.0,0.6666666666666666,0.6666666666666666,Projected BGE,67,hidden
+203,4,0.5,1.0,1.0,1.0,Projected BGE,67,hidden
+217,4,0.0,0.0,0.0,0.5,Projected BGE,67,hidden
+235,9,1.0,1.0,1.0,1.0,Projected BGE,67,hidden
+236,7,0.0,0.0,0.42857142857142855,0.8571428571428571,Projected BGE,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+301,4,0.0,0.0,0.25,0.25,Projected BGE,67,hidden
+311,5,0.0,0.0,0.4,1.0,Projected BGE,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+323,6,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.5,Projected BGE,67,hidden
+326,9,0.0,0.0,0.0,0.1111111111111111,Projected BGE,67,hidden
+327,5,0.8,1.0,1.0,1.0,Projected BGE,67,hidden
+334,7,0.2857142857142857,0.2857142857142857,0.42857142857142855,0.5714285714285714,Projected BGE,67,hidden
+338,5,0.0,0.0,0.0,0.2,Projected BGE,67,hidden
+362,5,0.6,0.6,0.6,1.0,Projected BGE,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+374,8,0.0,0.0,0.25,0.5,Projected BGE,67,hidden
+380,8,0.25,0.375,0.75,0.875,Projected BGE,67,hidden
+391,6,0.16666666666666666,0.16666666666666666,0.6666666666666666,0.8333333333333334,Projected BGE,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected BGE,67,hidden
+454,6,0.0,0.0,0.0,0.3333333333333333,Projected BGE,67,hidden
+5,45,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Query-KNN CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,Family CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Family CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Family CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Family CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Family CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Family CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Family CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Family CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Family CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Family CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Family CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Family CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Family CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Family CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Family CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Family CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Family CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Family CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Family CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Family CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Family CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Family CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Family CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Family CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Family CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Family CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Family CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Family CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Projected CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+38,115,0.0,0.05217391304347826,0.1826086956521739,0.26956521739130435,Query-KNN CF + API projection,67,hidden
+53,5,0.0,0.0,0.0,1.0,Query-KNN CF + API projection,67,hidden
+72,17,0.0,0.0,0.23529411764705882,0.5294117647058824,Query-KNN CF + API projection,67,hidden
+98,4,0.0,0.0,0.5,1.0,Query-KNN CF + API projection,67,hidden
+103,4,0.0,0.0,0.0,0.25,Query-KNN CF + API projection,67,hidden
+126,3,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,Query-KNN CF + API projection,67,hidden
+132,14,0.07142857142857142,0.5,0.9285714285714286,1.0,Query-KNN CF + API projection,67,hidden
+133,10,0.1,0.1,0.2,0.5,Query-KNN CF + API projection,67,hidden
+141,21,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+152,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+153,11,0.0,0.2727272727272727,0.45454545454545453,0.45454545454545453,Query-KNN CF + API projection,67,hidden
+154,24,0.041666666666666664,0.041666666666666664,0.125,0.3333333333333333,Query-KNN CF + API projection,67,hidden
+155,1,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+171,8,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+174,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+188,2,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+189,5,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+191,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+196,1,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+201,3,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+203,4,0.0,0.0,0.0,1.0,Query-KNN CF + API projection,67,hidden
+217,4,0.0,0.0,0.0,0.5,Query-KNN CF + API projection,67,hidden
+235,9,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+236,7,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+255,5,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+291,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+301,4,0.0,0.0,0.0,0.25,Query-KNN CF + API projection,67,hidden
+311,5,0.0,0.0,0.0,0.8,Query-KNN CF + API projection,67,hidden
+312,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+323,6,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+326,9,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+327,5,0.0,0.0,0.2,0.2,Query-KNN CF + API projection,67,hidden
+334,7,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+338,5,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+362,5,0.0,0.0,0.2,0.8,Query-KNN CF + API projection,67,hidden
+370,5,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+374,8,0.0,0.125,0.625,0.875,Query-KNN CF + API projection,67,hidden
+380,8,0.0,0.0,0.625,1.0,Query-KNN CF + API projection,67,hidden
+391,6,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+399,3,0.0,0.0,0.0,0.6666666666666666,Query-KNN CF + API projection,67,hidden
+433,3,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,hidden
+454,6,0.0,0.0,0.0,0.3333333333333333,Query-KNN CF + API projection,67,hidden
+5,45,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+38,115,0.0,0.034782608695652174,0.13043478260869565,0.25217391304347825,Family CF + API projection,67,hidden
+53,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+72,17,0.0,0.0,0.35294117647058826,0.5294117647058824,Family CF + API projection,67,hidden
+98,4,0.0,0.0,0.0,1.0,Family CF + API projection,67,hidden
+103,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+126,3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1.0,Family CF + API projection,67,hidden
+132,14,0.14285714285714285,0.5,0.6428571428571429,0.7142857142857143,Family CF + API projection,67,hidden
+133,10,0.0,0.0,0.2,0.5,Family CF + API projection,67,hidden
+141,21,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+152,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+153,11,0.0,0.0,0.36363636363636365,0.45454545454545453,Family CF + API projection,67,hidden
+154,24,0.0,0.0,0.041666666666666664,0.5,Family CF + API projection,67,hidden
+155,1,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+171,8,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+174,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+185,3,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+188,2,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+189,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+191,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+196,1,0.0,0.0,0.0,1.0,Family CF + API projection,67,hidden
+201,3,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+203,4,0.0,0.0,0.0,0.75,Family CF + API projection,67,hidden
+217,4,0.0,0.0,0.25,0.5,Family CF + API projection,67,hidden
+235,9,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+236,7,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+255,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+291,4,0.0,0.0,0.0,0.25,Family CF + API projection,67,hidden
+301,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+311,5,0.0,0.0,0.0,1.0,Family CF + API projection,67,hidden
+312,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+323,6,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+326,9,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+327,5,0.0,0.2,0.2,0.2,Family CF + API projection,67,hidden
+334,7,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+338,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+362,5,0.0,0.0,0.0,0.4,Family CF + API projection,67,hidden
+370,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+374,8,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+380,8,0.0,0.0,0.25,1.0,Family CF + API projection,67,hidden
+391,6,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+399,3,0.0,0.0,0.0,1.0,Family CF + API projection,67,hidden
+433,3,0.0,0.0,0.0,0.0,Family CF + API projection,67,hidden
+454,6,0.0,0.16666666666666666,0.8333333333333334,1.0,Family CF + API projection,67,hidden
+5,45,0.0,0.0,0.0,0.2,Query-KNN CF + API neighbors,67,hidden
+38,115,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+53,5,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+72,17,0.0,0.0,0.0,0.23529411764705882,Query-KNN CF + API neighbors,67,hidden
+98,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+103,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+126,3,0.0,0.3333333333333333,0.6666666666666666,0.6666666666666666,Query-KNN CF + API neighbors,67,hidden
+132,14,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+133,10,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+141,21,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+152,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+153,11,0.0,0.0,0.0,0.2727272727272727,Query-KNN CF + API neighbors,67,hidden
+154,24,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+155,1,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+171,8,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+174,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+188,2,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+189,5,0.0,0.0,0.0,0.4,Query-KNN CF + API neighbors,67,hidden
+191,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+196,1,0.0,0.0,0.0,1.0,Query-KNN CF + API neighbors,67,hidden
+201,3,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+203,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+217,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+235,9,0.0,0.0,0.0,0.3333333333333333,Query-KNN CF + API neighbors,67,hidden
+236,7,0.0,0.0,0.0,0.42857142857142855,Query-KNN CF + API neighbors,67,hidden
+255,5,0.0,0.0,0.0,0.2,Query-KNN CF + API neighbors,67,hidden
+291,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+301,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+311,5,0.0,0.0,1.0,1.0,Query-KNN CF + API neighbors,67,hidden
+312,4,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+323,6,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+326,9,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+327,5,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+334,7,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+338,5,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+362,5,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+370,5,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+374,8,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+380,8,0.0,0.0,0.0,0.75,Query-KNN CF + API neighbors,67,hidden
+391,6,0.0,0.0,0.0,0.16666666666666666,Query-KNN CF + API neighbors,67,hidden
+399,3,0.0,0.0,0.0,0.6666666666666666,Query-KNN CF + API neighbors,67,hidden
+433,3,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+454,6,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,hidden
+5,45,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+38,115,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+53,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+72,17,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+98,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+103,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+126,3,0.0,0.0,0.6666666666666666,0.6666666666666666,Family CF + API neighbors,67,hidden
+132,14,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+133,10,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+141,21,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+152,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+153,11,0.0,0.0,0.0,0.18181818181818182,Family CF + API neighbors,67,hidden
+154,24,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+155,1,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+171,8,0.0,0.0,0.0,0.25,Family CF + API neighbors,67,hidden
+174,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+185,3,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+188,2,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+189,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+191,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+196,1,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,hidden
+201,3,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+203,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+217,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+235,9,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+236,7,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+255,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+291,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+301,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+311,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+312,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+323,6,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+326,9,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+327,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+334,7,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+338,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+362,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+370,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+374,8,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+380,8,0.0,0.0,0.0,0.375,Family CF + API neighbors,67,hidden
+391,6,0.0,0.0,0.0,0.16666666666666666,Family CF + API neighbors,67,hidden
+399,3,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,hidden
+433,3,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,hidden
+454,6,0.0,0.0,0.0,0.3333333333333333,Family CF + API neighbors,67,hidden
+5,45,0.0,0.0,0.0,0.022222222222222223,Projected CF + API neighbors,67,hidden
+38,115,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+53,5,0.0,0.0,0.0,0.8,Projected CF + API neighbors,67,hidden
+72,17,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+98,4,0.0,0.25,1.0,1.0,Projected CF + API neighbors,67,hidden
+103,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+126,3,0.0,0.0,0.0,0.6666666666666666,Projected CF + API neighbors,67,hidden
+132,14,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+133,10,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+141,21,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+152,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+153,11,0.0,0.0,0.2727272727272727,0.5454545454545454,Projected CF + API neighbors,67,hidden
+154,24,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+188,2,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+189,5,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+191,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+196,1,0.0,0.0,0.0,1.0,Projected CF + API neighbors,67,hidden
+201,3,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+203,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+217,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+235,9,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+236,7,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+301,4,0.0,0.0,0.0,0.25,Projected CF + API neighbors,67,hidden
+311,5,0.0,0.0,1.0,1.0,Projected CF + API neighbors,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+323,6,0.0,0.0,0.0,0.16666666666666666,Projected CF + API neighbors,67,hidden
+326,9,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+327,5,0.0,0.0,0.0,0.2,Projected CF + API neighbors,67,hidden
+334,7,0.0,0.0,0.0,0.14285714285714285,Projected CF + API neighbors,67,hidden
+338,5,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+362,5,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+374,8,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+380,8,0.0,0.0,0.125,0.75,Projected CF + API neighbors,67,hidden
+391,6,0.0,0.0,0.8333333333333334,1.0,Projected CF + API neighbors,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected CF + API neighbors,67,hidden
+454,6,0.0,0.0,0.0,0.16666666666666666,Projected CF + API neighbors,67,hidden
+5,45,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+38,115,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+53,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+72,17,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+98,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+103,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+126,3,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+132,14,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+133,10,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+141,21,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+152,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+153,11,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+154,24,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+155,1,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+171,8,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+174,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+185,3,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+188,2,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+189,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+191,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+196,1,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+201,3,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+203,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+217,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+235,9,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+236,7,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+255,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+291,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+301,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+311,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+312,4,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+323,6,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+326,9,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+327,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+334,7,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+338,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+362,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+370,5,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+374,8,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+380,8,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+391,6,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+399,3,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+433,3,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+454,6,0.0,0.0,0.0,0.0,Projected BGE + Projected CF,67,hidden
+5,45,0.0,0.0,0.0,0.0,LightFM,67,hidden
+38,115,0.0,0.0,0.0,0.0,LightFM,67,hidden
+53,5,0.0,0.0,0.0,0.0,LightFM,67,hidden
+72,17,0.0,0.0,0.0,0.0,LightFM,67,hidden
+98,4,0.0,0.0,0.0,1.0,LightFM,67,hidden
+103,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+126,3,0.0,0.3333333333333333,0.3333333333333333,0.6666666666666666,LightFM,67,hidden
+132,14,0.0,0.0,0.0,0.0,LightFM,67,hidden
+133,10,0.0,0.0,0.0,0.0,LightFM,67,hidden
+141,21,0.0,0.0,0.0,0.0,LightFM,67,hidden
+152,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+153,11,0.0,0.0,0.0,0.0,LightFM,67,hidden
+154,24,0.0,0.0,0.0,0.0,LightFM,67,hidden
+155,1,0.0,0.0,0.0,0.0,LightFM,67,hidden
+171,8,0.0,0.0,0.0,0.0,LightFM,67,hidden
+174,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+185,3,0.0,0.0,0.0,0.0,LightFM,67,hidden
+188,2,0.0,0.0,0.0,0.0,LightFM,67,hidden
+189,5,0.0,0.0,0.0,0.0,LightFM,67,hidden
+191,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+196,1,0.0,0.0,0.0,1.0,LightFM,67,hidden
+201,3,0.0,0.0,0.0,0.0,LightFM,67,hidden
+203,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+217,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+235,9,0.0,0.0,0.0,0.0,LightFM,67,hidden
+236,7,0.0,0.0,0.0,0.0,LightFM,67,hidden
+255,5,0.0,0.0,0.0,0.0,LightFM,67,hidden
+291,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+301,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+311,5,0.0,0.0,1.0,1.0,LightFM,67,hidden
+312,4,0.0,0.0,0.0,0.0,LightFM,67,hidden
+323,6,0.0,0.0,0.0,0.0,LightFM,67,hidden
+326,9,0.0,0.0,0.0,0.0,LightFM,67,hidden
+327,5,0.0,0.0,0.0,0.6,LightFM,67,hidden
+334,7,0.0,0.0,0.0,0.2857142857142857,LightFM,67,hidden
+338,5,0.0,0.0,0.0,0.2,LightFM,67,hidden
+362,5,0.0,0.0,0.0,0.4,LightFM,67,hidden
+370,5,0.0,0.0,0.0,0.0,LightFM,67,hidden
+374,8,0.0,0.0,0.0,0.0,LightFM,67,hidden
+380,8,0.0,0.0,0.25,1.0,LightFM,67,hidden
+391,6,0.0,0.0,0.0,1.0,LightFM,67,hidden
+399,3,0.0,0.0,0.3333333333333333,1.0,LightFM,67,hidden
+433,3,0.0,0.0,0.0,0.0,LightFM,67,hidden
+454,6,0.0,0.0,0.3333333333333333,1.0,LightFM,67,hidden
+5,45,0.0,0.0,0.0,0.0,FM,67,hidden
+38,115,0.0,0.0,0.0,0.0,FM,67,hidden
+53,5,0.0,0.0,0.0,0.0,FM,67,hidden
+72,17,0.0,0.0,0.0,0.0,FM,67,hidden
+98,4,0.25,1.0,1.0,1.0,FM,67,hidden
+103,4,0.0,0.0,0.0,0.0,FM,67,hidden
+126,3,0.0,0.3333333333333333,1.0,1.0,FM,67,hidden
+132,14,0.0,0.0,0.0,0.0,FM,67,hidden
+133,10,0.0,0.0,0.0,0.0,FM,67,hidden
+141,21,0.0,0.0,0.0,0.0,FM,67,hidden
+152,4,0.0,0.0,0.0,0.0,FM,67,hidden
+153,11,0.0,0.0,0.0,0.09090909090909091,FM,67,hidden
+154,24,0.0,0.0,0.0,0.0,FM,67,hidden
+155,1,0.0,0.0,0.0,0.0,FM,67,hidden
+171,8,0.0,0.0,0.125,0.25,FM,67,hidden
+174,4,0.0,0.0,0.0,0.0,FM,67,hidden
+185,3,0.0,0.0,0.0,0.0,FM,67,hidden
+188,2,0.0,0.0,0.0,0.0,FM,67,hidden
+189,5,0.0,0.0,0.0,0.0,FM,67,hidden
+191,4,0.0,0.0,0.0,0.0,FM,67,hidden
+196,1,0.0,0.0,0.0,0.0,FM,67,hidden
+201,3,0.0,0.0,0.0,0.0,FM,67,hidden
+203,4,0.0,0.0,0.0,0.0,FM,67,hidden
+217,4,0.0,0.0,0.0,0.0,FM,67,hidden
+235,9,0.0,0.0,0.0,0.0,FM,67,hidden
+236,7,0.0,0.0,0.0,0.0,FM,67,hidden
+255,5,0.0,0.0,0.0,0.0,FM,67,hidden
+291,4,0.0,0.0,0.0,0.0,FM,67,hidden
+301,4,0.0,0.0,0.0,0.0,FM,67,hidden
+311,5,0.0,0.0,1.0,1.0,FM,67,hidden
+312,4,0.0,0.0,0.0,0.0,FM,67,hidden
+323,6,0.0,0.0,0.0,0.0,FM,67,hidden
+326,9,0.0,0.0,0.0,0.0,FM,67,hidden
+327,5,0.0,0.0,0.0,0.0,FM,67,hidden
+334,7,0.0,0.0,0.0,0.0,FM,67,hidden
+338,5,0.0,0.0,0.0,0.0,FM,67,hidden
+362,5,0.0,0.0,0.2,0.4,FM,67,hidden
+370,5,0.0,0.0,0.0,0.0,FM,67,hidden
+374,8,0.0,0.0,0.0,0.0,FM,67,hidden
+380,8,0.0,0.25,0.75,0.875,FM,67,hidden
+391,6,0.0,0.0,0.0,1.0,FM,67,hidden
+399,3,0.0,0.0,0.0,0.3333333333333333,FM,67,hidden
+433,3,0.0,0.0,0.0,0.0,FM,67,hidden
+454,6,0.0,0.0,0.3333333333333333,1.0,FM,67,hidden
+5,45,0.022222222222222223,0.1111111111111111,0.17777777777777778,0.2,CMF,67,hidden
+38,115,0.008695652173913044,0.017391304347826087,0.05217391304347826,0.19130434782608696,CMF,67,hidden
+53,5,0.2,0.6,0.6,0.8,CMF,67,hidden
+72,17,0.0,0.0,0.0,0.058823529411764705,CMF,67,hidden
+98,4,0.5,0.75,0.75,1.0,CMF,67,hidden
+103,4,0.25,0.5,0.5,0.75,CMF,67,hidden
+126,3,0.3333333333333333,0.6666666666666666,0.6666666666666666,0.6666666666666666,CMF,67,hidden
+132,14,0.21428571428571427,0.42857142857142855,0.7142857142857143,0.9285714285714286,CMF,67,hidden
+133,10,0.1,0.1,0.4,0.5,CMF,67,hidden
+141,21,0.0,0.0,0.14285714285714285,0.2857142857142857,CMF,67,hidden
+152,4,0.0,0.25,0.5,0.5,CMF,67,hidden
+153,11,1.0,1.0,1.0,1.0,CMF,67,hidden
+154,24,0.08333333333333333,0.08333333333333333,0.125,0.20833333333333334,CMF,67,hidden
+155,1,0.0,0.0,0.0,0.0,CMF,67,hidden
+171,8,0.0,0.125,0.125,0.25,CMF,67,hidden
+174,4,0.75,1.0,1.0,1.0,CMF,67,hidden
+185,3,0.0,0.0,0.0,0.0,CMF,67,hidden
+188,2,0.0,0.0,0.0,1.0,CMF,67,hidden
+189,5,0.4,0.8,1.0,1.0,CMF,67,hidden
+191,4,0.0,0.0,0.25,0.25,CMF,67,hidden
+196,1,1.0,1.0,1.0,1.0,CMF,67,hidden
+201,3,0.0,0.0,0.0,0.0,CMF,67,hidden
+203,4,0.25,0.5,0.5,0.75,CMF,67,hidden
+217,4,0.0,0.0,0.0,0.0,CMF,67,hidden
+235,9,0.2222222222222222,0.2222222222222222,0.4444444444444444,0.7777777777777778,CMF,67,hidden
+236,7,0.0,0.0,0.14285714285714285,0.2857142857142857,CMF,67,hidden
+255,5,0.0,0.0,0.0,0.0,CMF,67,hidden
+291,4,0.0,0.0,0.25,1.0,CMF,67,hidden
+301,4,0.0,0.0,0.0,0.25,CMF,67,hidden
+311,5,0.0,0.2,0.2,0.6,CMF,67,hidden
+312,4,0.0,0.0,0.0,0.0,CMF,67,hidden
+323,6,0.0,0.0,0.16666666666666666,0.16666666666666666,CMF,67,hidden
+326,9,0.0,0.0,0.0,0.0,CMF,67,hidden
+327,5,0.4,0.4,0.4,0.6,CMF,67,hidden
+334,7,0.42857142857142855,0.42857142857142855,0.42857142857142855,0.5714285714285714,CMF,67,hidden
+338,5,0.0,0.0,0.0,0.0,CMF,67,hidden
+362,5,0.2,0.2,0.4,0.4,CMF,67,hidden
+370,5,0.0,0.0,0.0,0.2,CMF,67,hidden
+374,8,0.125,0.375,0.625,0.625,CMF,67,hidden
+380,8,0.125,0.25,0.25,0.375,CMF,67,hidden
+391,6,0.6666666666666666,1.0,1.0,1.0,CMF,67,hidden
+399,3,0.0,0.0,0.3333333333333333,0.3333333333333333,CMF,67,hidden
+433,3,0.0,0.0,0.0,0.0,CMF,67,hidden
+454,6,0.16666666666666666,0.16666666666666666,0.3333333333333333,0.5,CMF,67,hidden
+5,45,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+38,115,0.0,0.0,0.008695652173913044,0.09565217391304348,HybridSVD + refinement,67,hidden
+53,5,0.0,0.4,1.0,1.0,HybridSVD + refinement,67,hidden
+72,17,0.0,0.058823529411764705,0.5294117647058824,0.9411764705882353,HybridSVD + refinement,67,hidden
+98,4,0.0,0.5,1.0,1.0,HybridSVD + refinement,67,hidden
+103,4,0.0,0.0,0.25,1.0,HybridSVD + refinement,67,hidden
+126,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+132,14,0.0,0.0,0.07142857142857142,0.7857142857142857,HybridSVD + refinement,67,hidden
+133,10,0.0,0.0,0.2,0.4,HybridSVD + refinement,67,hidden
+141,21,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+152,4,0.0,0.0,1.0,1.0,HybridSVD + refinement,67,hidden
+153,11,0.0,0.0,0.18181818181818182,0.9090909090909091,HybridSVD + refinement,67,hidden
+154,24,0.0,0.0,0.0,0.041666666666666664,HybridSVD + refinement,67,hidden
+155,1,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+171,8,0.0,0.0,0.125,0.75,HybridSVD + refinement,67,hidden
+174,4,0.0,0.0,0.0,0.5,HybridSVD + refinement,67,hidden
+185,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+188,2,0.0,0.0,0.0,0.5,HybridSVD + refinement,67,hidden
+189,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+191,4,0.0,0.0,0.0,0.75,HybridSVD + refinement,67,hidden
+196,1,0.0,0.0,1.0,1.0,HybridSVD + refinement,67,hidden
+201,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+203,4,0.0,0.0,0.5,0.5,HybridSVD + refinement,67,hidden
+217,4,0.0,0.0,0.0,0.25,HybridSVD + refinement,67,hidden
+235,9,0.0,0.0,0.4444444444444444,0.7777777777777778,HybridSVD + refinement,67,hidden
+236,7,0.0,0.0,0.0,0.5714285714285714,HybridSVD + refinement,67,hidden
+255,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+291,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+301,4,0.0,0.0,0.25,0.75,HybridSVD + refinement,67,hidden
+311,5,0.0,0.2,1.0,1.0,HybridSVD + refinement,67,hidden
+312,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+323,6,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+326,9,0.0,0.0,0.0,0.2222222222222222,HybridSVD + refinement,67,hidden
+327,5,0.0,0.0,0.0,0.6,HybridSVD + refinement,67,hidden
+334,7,0.0,0.0,0.14285714285714285,0.7142857142857143,HybridSVD + refinement,67,hidden
+338,5,0.0,0.0,0.0,0.2,HybridSVD + refinement,67,hidden
+362,5,0.0,0.0,0.2,0.4,HybridSVD + refinement,67,hidden
+370,5,0.0,0.0,0.0,0.2,HybridSVD + refinement,67,hidden
+374,8,0.0,0.0,0.125,0.125,HybridSVD + refinement,67,hidden
+380,8,0.0,0.0,0.75,1.0,HybridSVD + refinement,67,hidden
+391,6,0.0,0.0,0.16666666666666666,0.8333333333333334,HybridSVD + refinement,67,hidden
+399,3,0.0,0.0,0.0,1.0,HybridSVD + refinement,67,hidden
+433,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,hidden
+454,6,0.0,0.0,0.8333333333333334,1.0,HybridSVD + refinement,67,hidden
+5,45,0.0,0.0,0.0,0.0,QSA default,67,hidden
+38,115,0.0,0.0,0.0,0.0,QSA default,67,hidden
+53,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+72,17,0.0,0.0,0.0,0.0,QSA default,67,hidden
+98,4,0.0,0.0,0.0,0.75,QSA default,67,hidden
+103,4,0.5,0.5,1.0,1.0,QSA default,67,hidden
+126,3,0.0,0.0,0.0,0.0,QSA default,67,hidden
+132,14,0.0,0.0,0.0,0.0,QSA default,67,hidden
+133,10,0.0,0.0,0.0,0.0,QSA default,67,hidden
+141,21,0.0,0.0,0.0,0.0,QSA default,67,hidden
+152,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+153,11,0.0,0.0,0.0,0.0,QSA default,67,hidden
+154,24,0.0,0.0,0.0,0.0,QSA default,67,hidden
+155,1,0.0,0.0,0.0,0.0,QSA default,67,hidden
+171,8,0.0,0.0,0.0,0.0,QSA default,67,hidden
+174,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+185,3,0.0,0.0,0.0,0.0,QSA default,67,hidden
+188,2,0.0,0.0,0.0,0.0,QSA default,67,hidden
+189,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+191,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+196,1,0.0,0.0,0.0,0.0,QSA default,67,hidden
+201,3,0.0,0.0,0.0,0.0,QSA default,67,hidden
+203,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+217,4,0.0,0.0,0.0,0.25,QSA default,67,hidden
+235,9,0.8888888888888888,0.8888888888888888,1.0,1.0,QSA default,67,hidden
+236,7,0.0,0.2857142857142857,0.5714285714285714,0.7142857142857143,QSA default,67,hidden
+255,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+291,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+301,4,0.0,0.0,0.25,0.25,QSA default,67,hidden
+311,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+312,4,0.0,0.0,0.0,0.0,QSA default,67,hidden
+323,6,0.0,0.0,0.0,0.0,QSA default,67,hidden
+326,9,0.0,0.0,0.0,0.0,QSA default,67,hidden
+327,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+334,7,0.0,0.14285714285714285,0.2857142857142857,0.42857142857142855,QSA default,67,hidden
+338,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+362,5,0.4,0.4,0.4,0.4,QSA default,67,hidden
+370,5,0.0,0.0,0.0,0.0,QSA default,67,hidden
+374,8,0.0,0.0,0.125,0.25,QSA default,67,hidden
+380,8,0.0,0.0,0.0,0.0,QSA default,67,hidden
+391,6,0.0,0.0,0.0,0.6666666666666666,QSA default,67,hidden
+399,3,0.0,0.0,0.0,0.0,QSA default,67,hidden
+433,3,0.0,0.0,0.0,0.0,QSA default,67,hidden
+454,6,0.0,0.0,0.0,0.0,QSA default,67,hidden
+5,45,0.0,0.0,0.0,0.0,QSA search,67,hidden
+38,115,0.0,0.0,0.0,0.0,QSA search,67,hidden
+53,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+72,17,0.0,0.0,0.0,0.0,QSA search,67,hidden
+98,4,0.0,0.0,0.0,0.75,QSA search,67,hidden
+103,4,0.5,0.75,1.0,1.0,QSA search,67,hidden
+126,3,0.0,0.0,0.0,0.0,QSA search,67,hidden
+132,14,0.0,0.0,0.0,0.21428571428571427,QSA search,67,hidden
+133,10,0.0,0.0,0.0,0.0,QSA search,67,hidden
+141,21,0.0,0.0,0.0,0.047619047619047616,QSA search,67,hidden
+152,4,0.0,0.0,0.0,0.25,QSA search,67,hidden
+153,11,0.0,0.0,0.0,0.0,QSA search,67,hidden
+154,24,0.0,0.0,0.0,0.0,QSA search,67,hidden
+155,1,0.0,0.0,0.0,0.0,QSA search,67,hidden
+171,8,0.0,0.0,0.0,0.0,QSA search,67,hidden
+174,4,0.0,0.0,0.0,0.0,QSA search,67,hidden
+185,3,0.0,0.0,0.0,0.0,QSA search,67,hidden
+188,2,0.0,0.0,0.0,0.0,QSA search,67,hidden
+189,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+191,4,0.0,0.0,0.0,0.25,QSA search,67,hidden
+196,1,0.0,0.0,0.0,0.0,QSA search,67,hidden
+201,3,0.0,0.0,0.0,0.0,QSA search,67,hidden
+203,4,0.0,0.0,0.0,0.0,QSA search,67,hidden
+217,4,0.0,0.0,0.25,0.25,QSA search,67,hidden
+235,9,1.0,1.0,1.0,1.0,QSA search,67,hidden
+236,7,0.5714285714285714,0.7142857142857143,0.8571428571428571,0.8571428571428571,QSA search,67,hidden
+255,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+291,4,0.0,0.0,0.0,0.0,QSA search,67,hidden
+301,4,0.0,0.0,0.25,0.25,QSA search,67,hidden
+311,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+312,4,0.0,0.0,0.0,0.0,QSA search,67,hidden
+323,6,0.0,0.0,0.0,0.0,QSA search,67,hidden
+326,9,0.0,0.0,0.0,0.0,QSA search,67,hidden
+327,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+334,7,0.14285714285714285,0.14285714285714285,0.2857142857142857,0.42857142857142855,QSA search,67,hidden
+338,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+362,5,0.4,0.4,0.4,0.6,QSA search,67,hidden
+370,5,0.0,0.0,0.0,0.0,QSA search,67,hidden
+374,8,0.125,0.125,0.25,0.5,QSA search,67,hidden
+380,8,0.0,0.0,0.0,0.0,QSA search,67,hidden
+391,6,0.0,0.0,0.16666666666666666,0.6666666666666666,QSA search,67,hidden
+399,3,0.0,0.0,0.0,0.0,QSA search,67,hidden
+433,3,0.0,0.0,0.0,0.0,QSA search,67,hidden
+454,6,0.0,0.0,0.0,0.0,QSA search,67,hidden
+5,45,0.022222222222222223,0.022222222222222223,0.022222222222222223,0.022222222222222223,BGE,67,control
+38,115,0.017391304347826087,0.02608695652173913,0.06956521739130435,0.14782608695652175,BGE,67,control
+53,5,0.0,0.0,0.4,0.8,BGE,67,control
+72,17,0.0,0.058823529411764705,0.11764705882352941,0.29411764705882354,BGE,67,control
+98,4,0.5,1.0,1.0,1.0,BGE,67,control
+103,4,1.0,1.0,1.0,1.0,BGE,67,control
+126,3,0.0,0.0,0.0,0.0,BGE,67,control
+132,14,0.7857142857142857,0.8571428571428571,0.9285714285714286,0.9285714285714286,BGE,67,control
+133,10,0.1,0.1,0.4,0.6,BGE,67,control
+141,21,0.0,0.0,0.047619047619047616,0.2857142857142857,BGE,67,control
+152,4,0.25,0.75,1.0,1.0,BGE,67,control
+153,11,0.09090909090909091,0.18181818181818182,0.18181818181818182,0.45454545454545453,BGE,67,control
+154,24,0.0,0.0,0.08333333333333333,0.08333333333333333,BGE,67,control
+155,1,1.0,1.0,1.0,1.0,BGE,67,control
+171,8,0.0,0.0,0.125,0.25,BGE,67,control
+174,4,0.0,0.25,0.75,1.0,BGE,67,control
+185,3,0.0,0.0,0.0,0.0,BGE,67,control
+188,2,0.0,0.0,0.0,0.5,BGE,67,control
+189,5,0.0,0.0,0.4,0.8,BGE,67,control
+191,4,0.25,0.25,1.0,1.0,BGE,67,control
+196,1,0.0,0.0,0.0,1.0,BGE,67,control
+201,3,0.3333333333333333,0.6666666666666666,0.6666666666666666,0.6666666666666666,BGE,67,control
+203,4,0.0,0.0,0.0,0.75,BGE,67,control
+217,4,0.25,0.25,0.75,1.0,BGE,67,control
+235,9,1.0,1.0,1.0,1.0,BGE,67,control
+236,7,1.0,1.0,1.0,1.0,BGE,67,control
+255,5,0.0,0.0,0.0,0.4,BGE,67,control
+291,4,0.0,0.0,0.0,0.0,BGE,67,control
+301,4,0.75,1.0,1.0,1.0,BGE,67,control
+311,5,0.0,0.0,0.4,0.8,BGE,67,control
+312,4,0.0,0.0,0.0,0.0,BGE,67,control
+323,6,0.16666666666666666,0.5,0.5,0.5,BGE,67,control
+326,9,0.0,0.0,0.0,0.0,BGE,67,control
+327,5,0.4,0.4,0.6,0.8,BGE,67,control
+334,7,0.7142857142857143,0.7142857142857143,0.8571428571428571,0.8571428571428571,BGE,67,control
+338,5,0.0,0.0,0.4,0.4,BGE,67,control
+362,5,0.6,0.6,0.6,1.0,BGE,67,control
+370,5,0.0,0.0,0.0,0.0,BGE,67,control
+374,8,1.0,1.0,1.0,1.0,BGE,67,control
+380,8,0.0,0.0,0.0,0.0,BGE,67,control
+391,6,1.0,1.0,1.0,1.0,BGE,67,control
+399,3,0.0,0.0,0.3333333333333333,0.3333333333333333,BGE,67,control
+433,3,0.0,0.0,0.3333333333333333,0.3333333333333333,BGE,67,control
+454,6,0.16666666666666666,0.3333333333333333,0.5,1.0,BGE,67,control
+5,45,0.2,0.28888888888888886,0.4666666666666667,0.6888888888888889,Projected BGE,67,control
+38,115,0.6434782608695652,0.782608695652174,0.9043478260869565,0.9826086956521739,Projected BGE,67,control
+53,5,0.0,0.0,0.2,0.8,Projected BGE,67,control
+72,17,0.29411764705882354,0.5294117647058824,0.7058823529411765,0.7647058823529411,Projected BGE,67,control
+98,4,0.0,0.25,0.75,1.0,Projected BGE,67,control
+103,4,0.25,1.0,1.0,1.0,Projected BGE,67,control
+126,3,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,Projected BGE,67,control
+132,14,0.8571428571428571,1.0,1.0,1.0,Projected BGE,67,control
+133,10,0.4,0.5,0.7,0.8,Projected BGE,67,control
+141,21,0.2857142857142857,0.5714285714285714,0.6666666666666666,0.8571428571428571,Projected BGE,67,control
+152,4,0.25,0.5,0.75,1.0,Projected BGE,67,control
+153,11,0.9090909090909091,0.9090909090909091,1.0,1.0,Projected BGE,67,control
+154,24,0.4166666666666667,0.4583333333333333,0.75,0.9166666666666666,Projected BGE,67,control
+155,1,0.0,0.0,0.0,1.0,Projected BGE,67,control
+171,8,0.0,0.0,0.0,0.125,Projected BGE,67,control
+174,4,0.5,0.75,0.75,1.0,Projected BGE,67,control
+185,3,0.0,0.0,0.0,0.3333333333333333,Projected BGE,67,control
+188,2,0.0,0.0,1.0,1.0,Projected BGE,67,control
+189,5,0.8,1.0,1.0,1.0,Projected BGE,67,control
+191,4,0.5,0.75,1.0,1.0,Projected BGE,67,control
+196,1,1.0,1.0,1.0,1.0,Projected BGE,67,control
+201,3,0.3333333333333333,1.0,1.0,1.0,Projected BGE,67,control
+203,4,1.0,1.0,1.0,1.0,Projected BGE,67,control
+217,4,0.0,0.0,0.25,0.75,Projected BGE,67,control
+235,9,1.0,1.0,1.0,1.0,Projected BGE,67,control
+236,7,0.14285714285714285,0.5714285714285714,1.0,1.0,Projected BGE,67,control
+255,5,0.0,0.0,0.0,0.2,Projected BGE,67,control
+291,4,0.5,0.75,0.75,0.75,Projected BGE,67,control
+301,4,0.75,0.75,1.0,1.0,Projected BGE,67,control
+311,5,0.0,0.2,1.0,1.0,Projected BGE,67,control
+312,4,0.5,0.75,1.0,1.0,Projected BGE,67,control
+323,6,0.5,0.5,0.5,0.8333333333333334,Projected BGE,67,control
+326,9,0.2222222222222222,0.2222222222222222,0.5555555555555556,1.0,Projected BGE,67,control
+327,5,0.6,0.6,1.0,1.0,Projected BGE,67,control
+334,7,0.42857142857142855,0.7142857142857143,0.7142857142857143,0.7142857142857143,Projected BGE,67,control
+338,5,0.2,0.6,0.8,0.8,Projected BGE,67,control
+362,5,1.0,1.0,1.0,1.0,Projected BGE,67,control
+370,5,0.0,0.0,0.0,0.2,Projected BGE,67,control
+374,8,0.75,1.0,1.0,1.0,Projected BGE,67,control
+380,8,0.75,0.75,1.0,1.0,Projected BGE,67,control
+391,6,0.5,0.6666666666666666,0.8333333333333334,1.0,Projected BGE,67,control
+399,3,0.0,0.0,0.6666666666666666,1.0,Projected BGE,67,control
+433,3,0.0,0.0,0.0,0.3333333333333333,Projected BGE,67,control
+454,6,0.0,0.16666666666666666,0.3333333333333333,0.6666666666666666,Projected BGE,67,control
+5,45,0.6,0.6444444444444445,0.7777777777777778,0.8444444444444444,Query-KNN CF,67,control
+38,115,0.9565217391304348,0.9826086956521739,1.0,1.0,Query-KNN CF,67,control
+53,5,0.0,0.8,1.0,1.0,Query-KNN CF,67,control
+72,17,0.7647058823529411,0.8235294117647058,0.8235294117647058,0.8823529411764706,Query-KNN CF,67,control
+98,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+103,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Query-KNN CF,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,Query-KNN CF,67,control
+133,10,0.8,0.9,1.0,1.0,Query-KNN CF,67,control
+141,21,0.8571428571428571,0.9523809523809523,0.9523809523809523,0.9523809523809523,Query-KNN CF,67,control
+152,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+153,11,0.9090909090909091,1.0,1.0,1.0,Query-KNN CF,67,control
+154,24,0.75,0.7916666666666666,0.8333333333333334,0.9166666666666666,Query-KNN CF,67,control
+155,1,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+171,8,0.125,0.375,0.5,0.625,Query-KNN CF,67,control
+174,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF,67,control
+188,2,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+189,5,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+191,4,0.0,0.0,0.25,0.25,Query-KNN CF,67,control
+196,1,0.0,0.0,0.0,1.0,Query-KNN CF,67,control
+201,3,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+203,4,0.0,0.5,1.0,1.0,Query-KNN CF,67,control
+217,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+235,9,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+236,7,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+255,5,0.2,0.2,0.2,0.2,Query-KNN CF,67,control
+291,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+301,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+311,5,0.0,0.4,1.0,1.0,Query-KNN CF,67,control
+312,4,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+323,6,0.8333333333333334,0.8333333333333334,0.8333333333333334,1.0,Query-KNN CF,67,control
+326,9,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.8888888888888888,Query-KNN CF,67,control
+327,5,0.0,0.6,0.8,1.0,Query-KNN CF,67,control
+334,7,0.0,0.14285714285714285,0.42857142857142855,0.42857142857142855,Query-KNN CF,67,control
+338,5,0.8,1.0,1.0,1.0,Query-KNN CF,67,control
+362,5,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+370,5,0.0,1.0,1.0,1.0,Query-KNN CF,67,control
+374,8,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+380,8,0.0,0.0,0.125,0.625,Query-KNN CF,67,control
+391,6,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+399,3,1.0,1.0,1.0,1.0,Query-KNN CF,67,control
+433,3,0.3333333333333333,0.6666666666666666,0.6666666666666666,1.0,Query-KNN CF,67,control
+454,6,0.5,0.8333333333333334,1.0,1.0,Query-KNN CF,67,control
+5,45,0.4888888888888889,0.6444444444444445,0.7777777777777778,0.8222222222222222,Family CF,67,control
+38,115,0.8434782608695652,0.9043478260869565,0.9130434782608695,0.9304347826086956,Family CF,67,control
+53,5,0.0,0.0,0.0,1.0,Family CF,67,control
+72,17,0.35294117647058826,0.5882352941176471,0.8235294117647058,0.8823529411764706,Family CF,67,control
+98,4,0.0,1.0,1.0,1.0,Family CF,67,control
+103,4,0.0,0.0,1.0,1.0,Family CF,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Family CF,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,0.9285714285714286,Family CF,67,control
+133,10,0.7,0.7,0.9,1.0,Family CF,67,control
+141,21,0.3333333333333333,0.7142857142857143,0.9047619047619048,0.9047619047619048,Family CF,67,control
+152,4,0.0,0.0,1.0,1.0,Family CF,67,control
+153,11,0.0,0.0,0.9090909090909091,1.0,Family CF,67,control
+154,24,0.75,0.8333333333333334,0.875,0.875,Family CF,67,control
+155,1,0.0,0.0,1.0,1.0,Family CF,67,control
+171,8,0.0,0.0,0.0,0.125,Family CF,67,control
+174,4,0.25,1.0,1.0,1.0,Family CF,67,control
+185,3,0.0,0.0,0.0,0.0,Family CF,67,control
+188,2,0.0,0.0,0.5,1.0,Family CF,67,control
+189,5,1.0,1.0,1.0,1.0,Family CF,67,control
+191,4,0.0,0.0,0.0,0.0,Family CF,67,control
+196,1,0.0,0.0,0.0,1.0,Family CF,67,control
+201,3,0.3333333333333333,0.6666666666666666,1.0,1.0,Family CF,67,control
+203,4,0.0,0.0,0.0,1.0,Family CF,67,control
+217,4,0.5,0.75,0.75,0.75,Family CF,67,control
+235,9,0.1111111111111111,0.2222222222222222,0.2222222222222222,1.0,Family CF,67,control
+236,7,0.0,0.0,0.0,0.0,Family CF,67,control
+255,5,0.0,0.0,0.0,0.0,Family CF,67,control
+291,4,1.0,1.0,1.0,1.0,Family CF,67,control
+301,4,1.0,1.0,1.0,1.0,Family CF,67,control
+311,5,0.0,0.8,1.0,1.0,Family CF,67,control
+312,4,0.0,0.0,1.0,1.0,Family CF,67,control
+323,6,0.0,0.0,0.8333333333333334,1.0,Family CF,67,control
+326,9,0.5555555555555556,0.5555555555555556,0.5555555555555556,0.8888888888888888,Family CF,67,control
+327,5,0.0,0.0,0.2,0.8,Family CF,67,control
+334,7,0.0,0.0,0.2857142857142857,0.42857142857142855,Family CF,67,control
+338,5,0.4,1.0,1.0,1.0,Family CF,67,control
+362,5,0.0,0.0,1.0,1.0,Family CF,67,control
+370,5,0.0,0.0,0.0,1.0,Family CF,67,control
+374,8,1.0,1.0,1.0,1.0,Family CF,67,control
+380,8,0.0,0.0,0.125,0.5,Family CF,67,control
+391,6,0.0,0.0,0.0,1.0,Family CF,67,control
+399,3,0.0,1.0,1.0,1.0,Family CF,67,control
+433,3,0.0,0.0,0.0,0.6666666666666666,Family CF,67,control
+454,6,0.0,0.0,0.8333333333333334,1.0,Family CF,67,control
+5,45,0.08888888888888889,0.26666666666666666,0.5333333333333333,0.8,Projected CF,67,control
+38,115,0.591304347826087,0.7652173913043478,0.9043478260869565,0.9739130434782609,Projected CF,67,control
+53,5,0.0,0.0,1.0,1.0,Projected CF,67,control
+72,17,0.11764705882352941,0.47058823529411764,0.7058823529411765,1.0,Projected CF,67,control
+98,4,0.0,1.0,1.0,1.0,Projected CF,67,control
+103,4,1.0,1.0,1.0,1.0,Projected CF,67,control
+126,3,0.6666666666666666,0.6666666666666666,1.0,1.0,Projected CF,67,control
+132,14,1.0,1.0,1.0,1.0,Projected CF,67,control
+133,10,0.3,0.5,1.0,1.0,Projected CF,67,control
+141,21,0.38095238095238093,0.7142857142857143,0.8571428571428571,0.9047619047619048,Projected CF,67,control
+152,4,0.0,0.25,1.0,1.0,Projected CF,67,control
+153,11,0.09090909090909091,0.36363636363636365,0.8181818181818182,0.9090909090909091,Projected CF,67,control
+154,24,0.3333333333333333,0.5416666666666666,0.75,0.9166666666666666,Projected CF,67,control
+155,1,0.0,1.0,1.0,1.0,Projected CF,67,control
+171,8,0.0,0.0,0.375,1.0,Projected CF,67,control
+174,4,1.0,1.0,1.0,1.0,Projected CF,67,control
+185,3,0.0,0.0,0.3333333333333333,0.6666666666666666,Projected CF,67,control
+188,2,0.0,0.0,0.5,1.0,Projected CF,67,control
+189,5,1.0,1.0,1.0,1.0,Projected CF,67,control
+191,4,0.25,0.75,1.0,1.0,Projected CF,67,control
+196,1,0.0,0.0,0.0,1.0,Projected CF,67,control
+201,3,1.0,1.0,1.0,1.0,Projected CF,67,control
+203,4,0.0,0.0,0.5,1.0,Projected CF,67,control
+217,4,1.0,1.0,1.0,1.0,Projected CF,67,control
+235,9,1.0,1.0,1.0,1.0,Projected CF,67,control
+236,7,0.0,0.42857142857142855,0.8571428571428571,1.0,Projected CF,67,control
+255,5,0.0,0.0,0.0,0.2,Projected CF,67,control
+291,4,1.0,1.0,1.0,1.0,Projected CF,67,control
+301,4,0.0,1.0,1.0,1.0,Projected CF,67,control
+311,5,0.0,0.4,1.0,1.0,Projected CF,67,control
+312,4,0.0,0.25,1.0,1.0,Projected CF,67,control
+323,6,1.0,1.0,1.0,1.0,Projected CF,67,control
+326,9,0.4444444444444444,0.4444444444444444,0.6666666666666666,0.8888888888888888,Projected CF,67,control
+327,5,0.8,0.8,0.8,1.0,Projected CF,67,control
+334,7,0.0,0.0,0.5714285714285714,0.7142857142857143,Projected CF,67,control
+338,5,0.4,0.6,0.8,1.0,Projected CF,67,control
+362,5,0.8,0.8,0.8,1.0,Projected CF,67,control
+370,5,0.0,0.0,0.2,0.8,Projected CF,67,control
+374,8,0.75,0.875,1.0,1.0,Projected CF,67,control
+380,8,0.125,0.125,0.5,0.875,Projected CF,67,control
+391,6,0.0,0.3333333333333333,0.8333333333333334,1.0,Projected CF,67,control
+399,3,0.6666666666666666,1.0,1.0,1.0,Projected CF,67,control
+433,3,1.0,1.0,1.0,1.0,Projected CF,67,control
+454,6,0.0,0.0,0.8333333333333334,1.0,Projected CF,67,control
+5,45,0.4666666666666667,0.6444444444444445,0.6666666666666666,0.6666666666666666,Query-KNN CF + API projection,67,control
+38,115,0.8,0.8521739130434782,0.9130434782608695,0.9565217391304348,Query-KNN CF + API projection,67,control
+53,5,0.0,0.0,0.0,0.4,Query-KNN CF + API projection,67,control
+72,17,0.17647058823529413,0.29411764705882354,0.8235294117647058,1.0,Query-KNN CF + API projection,67,control
+98,4,0.0,0.0,1.0,1.0,Query-KNN CF + API projection,67,control
+103,4,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+126,3,0.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+132,14,0.9285714285714286,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+133,10,0.0,0.5,0.8,1.0,Query-KNN CF + API projection,67,control
+141,21,0.6666666666666666,0.7142857142857143,0.7619047619047619,0.9523809523809523,Query-KNN CF + API projection,67,control
+152,4,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+153,11,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+154,24,0.7083333333333334,0.8333333333333334,0.8333333333333334,0.875,Query-KNN CF + API projection,67,control
+155,1,0.0,0.0,0.0,1.0,Query-KNN CF + API projection,67,control
+171,8,0.0,0.0,0.0,0.25,Query-KNN CF + API projection,67,control
+174,4,0.25,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,control
+188,2,0.0,0.0,0.5,1.0,Query-KNN CF + API projection,67,control
+189,5,0.0,0.0,0.0,0.4,Query-KNN CF + API projection,67,control
+191,4,0.0,0.0,0.0,0.0,Query-KNN CF + API projection,67,control
+196,1,0.0,0.0,0.0,1.0,Query-KNN CF + API projection,67,control
+201,3,0.3333333333333333,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+203,4,0.5,0.5,0.75,1.0,Query-KNN CF + API projection,67,control
+217,4,0.0,0.25,0.5,0.75,Query-KNN CF + API projection,67,control
+235,9,0.0,0.7777777777777778,0.7777777777777778,1.0,Query-KNN CF + API projection,67,control
+236,7,0.8571428571428571,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+255,5,0.0,0.0,0.0,0.2,Query-KNN CF + API projection,67,control
+291,4,0.75,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+301,4,0.75,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+311,5,0.0,0.0,0.0,1.0,Query-KNN CF + API projection,67,control
+312,4,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+323,6,0.16666666666666666,0.3333333333333333,0.3333333333333333,0.6666666666666666,Query-KNN CF + API projection,67,control
+326,9,0.3333333333333333,0.3333333333333333,0.6666666666666666,0.6666666666666666,Query-KNN CF + API projection,67,control
+327,5,0.4,0.8,0.8,0.8,Query-KNN CF + API projection,67,control
+334,7,0.0,0.0,0.2857142857142857,0.7142857142857143,Query-KNN CF + API projection,67,control
+338,5,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+362,5,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+370,5,0.0,0.0,0.6,1.0,Query-KNN CF + API projection,67,control
+374,8,1.0,1.0,1.0,1.0,Query-KNN CF + API projection,67,control
+380,8,0.0,0.125,0.625,1.0,Query-KNN CF + API projection,67,control
+391,6,0.0,0.0,1.0,1.0,Query-KNN CF + API projection,67,control
+399,3,0.0,0.6666666666666666,1.0,1.0,Query-KNN CF + API projection,67,control
+433,3,0.0,0.0,0.0,0.3333333333333333,Query-KNN CF + API projection,67,control
+454,6,0.0,0.0,0.6666666666666666,1.0,Query-KNN CF + API projection,67,control
+5,45,0.0,0.0,0.24444444444444444,0.4666666666666667,Family CF + API projection,67,control
+38,115,0.6695652173913044,0.7217391304347827,0.7391304347826086,0.8173913043478261,Family CF + API projection,67,control
+53,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+72,17,0.0,0.5882352941176471,0.8823529411764706,0.9411764705882353,Family CF + API projection,67,control
+98,4,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+103,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+126,3,1.0,1.0,1.0,1.0,Family CF + API projection,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,Family CF + API projection,67,control
+133,10,0.1,0.3,0.5,0.7,Family CF + API projection,67,control
+141,21,0.0,0.0,0.23809523809523808,0.5714285714285714,Family CF + API projection,67,control
+152,4,0.0,0.0,0.0,0.25,Family CF + API projection,67,control
+153,11,0.9090909090909091,1.0,1.0,1.0,Family CF + API projection,67,control
+154,24,0.3333333333333333,0.75,1.0,1.0,Family CF + API projection,67,control
+155,1,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+171,8,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+174,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+185,3,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+188,2,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+189,5,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+191,4,0.0,0.0,0.0,0.25,Family CF + API projection,67,control
+196,1,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+201,3,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+203,4,0.0,0.0,0.0,0.75,Family CF + API projection,67,control
+217,4,0.0,0.0,0.25,0.75,Family CF + API projection,67,control
+235,9,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+236,7,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+255,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+291,4,0.0,0.0,1.0,1.0,Family CF + API projection,67,control
+301,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+311,5,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+312,4,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+323,6,0.0,0.0,0.0,0.3333333333333333,Family CF + API projection,67,control
+326,9,0.0,0.0,0.1111111111111111,0.2222222222222222,Family CF + API projection,67,control
+327,5,0.2,0.4,0.6,0.8,Family CF + API projection,67,control
+334,7,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+338,5,0.2,0.4,0.8,1.0,Family CF + API projection,67,control
+362,5,0.0,0.0,0.2,1.0,Family CF + API projection,67,control
+370,5,0.0,0.0,0.0,0.0,Family CF + API projection,67,control
+374,8,1.0,1.0,1.0,1.0,Family CF + API projection,67,control
+380,8,0.0,0.125,0.25,1.0,Family CF + API projection,67,control
+391,6,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+399,3,0.0,0.0,0.0,1.0,Family CF + API projection,67,control
+433,3,0.0,0.0,0.0,0.3333333333333333,Family CF + API projection,67,control
+454,6,0.0,0.8333333333333334,1.0,1.0,Family CF + API projection,67,control
+5,45,0.6,0.6444444444444445,0.7777777777777778,0.8444444444444444,Query-KNN CF + API neighbors,67,control
+38,115,0.9565217391304348,0.9826086956521739,1.0,1.0,Query-KNN CF + API neighbors,67,control
+53,5,0.0,0.8,1.0,1.0,Query-KNN CF + API neighbors,67,control
+72,17,0.7647058823529411,0.8235294117647058,0.8235294117647058,0.8823529411764706,Query-KNN CF + API neighbors,67,control
+98,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+103,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,Query-KNN CF + API neighbors,67,control
+133,10,0.8,0.9,1.0,1.0,Query-KNN CF + API neighbors,67,control
+141,21,0.8571428571428571,0.9523809523809523,0.9523809523809523,0.9523809523809523,Query-KNN CF + API neighbors,67,control
+152,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+153,11,0.9090909090909091,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+154,24,0.75,0.7916666666666666,0.8333333333333334,0.9166666666666666,Query-KNN CF + API neighbors,67,control
+155,1,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+171,8,0.125,0.375,0.5,0.625,Query-KNN CF + API neighbors,67,control
+174,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+185,3,0.0,0.0,0.0,0.0,Query-KNN CF + API neighbors,67,control
+188,2,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+189,5,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+191,4,0.0,0.0,0.25,0.25,Query-KNN CF + API neighbors,67,control
+196,1,0.0,0.0,0.0,1.0,Query-KNN CF + API neighbors,67,control
+201,3,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+203,4,0.0,0.5,1.0,1.0,Query-KNN CF + API neighbors,67,control
+217,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+235,9,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+236,7,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+255,5,0.2,0.2,0.2,0.2,Query-KNN CF + API neighbors,67,control
+291,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+301,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+311,5,0.0,0.4,1.0,1.0,Query-KNN CF + API neighbors,67,control
+312,4,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+323,6,0.8333333333333334,0.8333333333333334,0.8333333333333334,1.0,Query-KNN CF + API neighbors,67,control
+326,9,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.8888888888888888,Query-KNN CF + API neighbors,67,control
+327,5,0.0,0.6,0.8,1.0,Query-KNN CF + API neighbors,67,control
+334,7,0.0,0.14285714285714285,0.42857142857142855,0.42857142857142855,Query-KNN CF + API neighbors,67,control
+338,5,0.8,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+362,5,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+370,5,0.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+374,8,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+380,8,0.0,0.0,0.125,0.625,Query-KNN CF + API neighbors,67,control
+391,6,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+399,3,1.0,1.0,1.0,1.0,Query-KNN CF + API neighbors,67,control
+433,3,0.3333333333333333,0.6666666666666666,0.6666666666666666,1.0,Query-KNN CF + API neighbors,67,control
+454,6,0.5,0.8333333333333334,1.0,1.0,Query-KNN CF + API neighbors,67,control
+5,45,0.4888888888888889,0.6444444444444445,0.7777777777777778,0.8222222222222222,Family CF + API neighbors,67,control
+38,115,0.8434782608695652,0.9043478260869565,0.9130434782608695,0.9304347826086956,Family CF + API neighbors,67,control
+53,5,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,control
+72,17,0.35294117647058826,0.5882352941176471,0.8235294117647058,0.8823529411764706,Family CF + API neighbors,67,control
+98,4,0.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+103,4,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Family CF + API neighbors,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,0.9285714285714286,Family CF + API neighbors,67,control
+133,10,0.7,0.7,0.9,1.0,Family CF + API neighbors,67,control
+141,21,0.3333333333333333,0.7142857142857143,0.9047619047619048,0.9047619047619048,Family CF + API neighbors,67,control
+152,4,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,control
+153,11,0.0,0.0,0.9090909090909091,1.0,Family CF + API neighbors,67,control
+154,24,0.75,0.8333333333333334,0.875,0.875,Family CF + API neighbors,67,control
+155,1,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,control
+171,8,0.0,0.0,0.0,0.125,Family CF + API neighbors,67,control
+174,4,0.25,1.0,1.0,1.0,Family CF + API neighbors,67,control
+185,3,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,control
+188,2,0.0,0.0,0.5,1.0,Family CF + API neighbors,67,control
+189,5,1.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+191,4,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,control
+196,1,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,control
+201,3,0.3333333333333333,0.6666666666666666,1.0,1.0,Family CF + API neighbors,67,control
+203,4,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,control
+217,4,0.5,0.75,0.75,0.75,Family CF + API neighbors,67,control
+235,9,0.1111111111111111,0.2222222222222222,0.2222222222222222,1.0,Family CF + API neighbors,67,control
+236,7,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,control
+255,5,0.0,0.0,0.0,0.0,Family CF + API neighbors,67,control
+291,4,1.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+301,4,1.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+311,5,0.0,0.8,1.0,1.0,Family CF + API neighbors,67,control
+312,4,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,control
+323,6,0.0,0.0,0.8333333333333334,1.0,Family CF + API neighbors,67,control
+326,9,0.5555555555555556,0.5555555555555556,0.5555555555555556,0.8888888888888888,Family CF + API neighbors,67,control
+327,5,0.0,0.0,0.2,0.8,Family CF + API neighbors,67,control
+334,7,0.0,0.0,0.2857142857142857,0.42857142857142855,Family CF + API neighbors,67,control
+338,5,0.4,1.0,1.0,1.0,Family CF + API neighbors,67,control
+362,5,0.0,0.0,1.0,1.0,Family CF + API neighbors,67,control
+370,5,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,control
+374,8,1.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+380,8,0.0,0.0,0.125,0.5,Family CF + API neighbors,67,control
+391,6,0.0,0.0,0.0,1.0,Family CF + API neighbors,67,control
+399,3,0.0,1.0,1.0,1.0,Family CF + API neighbors,67,control
+433,3,0.0,0.0,0.0,0.6666666666666666,Family CF + API neighbors,67,control
+454,6,0.0,0.0,0.8333333333333334,1.0,Family CF + API neighbors,67,control
+5,45,0.08888888888888889,0.26666666666666666,0.5333333333333333,0.8,Projected CF + API neighbors,67,control
+38,115,0.591304347826087,0.7652173913043478,0.9043478260869565,0.9739130434782609,Projected CF + API neighbors,67,control
+53,5,0.0,0.0,1.0,1.0,Projected CF + API neighbors,67,control
+72,17,0.11764705882352941,0.47058823529411764,0.7058823529411765,1.0,Projected CF + API neighbors,67,control
+98,4,0.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+103,4,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+126,3,0.6666666666666666,0.6666666666666666,1.0,1.0,Projected CF + API neighbors,67,control
+132,14,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+133,10,0.3,0.5,1.0,1.0,Projected CF + API neighbors,67,control
+141,21,0.38095238095238093,0.7142857142857143,0.8571428571428571,0.9047619047619048,Projected CF + API neighbors,67,control
+152,4,0.0,0.25,1.0,1.0,Projected CF + API neighbors,67,control
+153,11,0.09090909090909091,0.36363636363636365,0.8181818181818182,0.9090909090909091,Projected CF + API neighbors,67,control
+154,24,0.3333333333333333,0.5416666666666666,0.75,0.9166666666666666,Projected CF + API neighbors,67,control
+155,1,0.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+171,8,0.0,0.0,0.375,1.0,Projected CF + API neighbors,67,control
+174,4,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+185,3,0.0,0.0,0.3333333333333333,0.6666666666666666,Projected CF + API neighbors,67,control
+188,2,0.0,0.0,0.5,1.0,Projected CF + API neighbors,67,control
+189,5,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+191,4,0.25,0.75,1.0,1.0,Projected CF + API neighbors,67,control
+196,1,0.0,0.0,0.0,1.0,Projected CF + API neighbors,67,control
+201,3,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+203,4,0.0,0.0,0.5,1.0,Projected CF + API neighbors,67,control
+217,4,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+235,9,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+236,7,0.0,0.42857142857142855,0.8571428571428571,1.0,Projected CF + API neighbors,67,control
+255,5,0.0,0.0,0.0,0.2,Projected CF + API neighbors,67,control
+291,4,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+301,4,0.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+311,5,0.0,0.4,1.0,1.0,Projected CF + API neighbors,67,control
+312,4,0.0,0.25,1.0,1.0,Projected CF + API neighbors,67,control
+323,6,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+326,9,0.4444444444444444,0.4444444444444444,0.6666666666666666,0.8888888888888888,Projected CF + API neighbors,67,control
+327,5,0.8,0.8,0.8,1.0,Projected CF + API neighbors,67,control
+334,7,0.0,0.0,0.5714285714285714,0.7142857142857143,Projected CF + API neighbors,67,control
+338,5,0.4,0.6,0.8,1.0,Projected CF + API neighbors,67,control
+362,5,0.8,0.8,0.8,1.0,Projected CF + API neighbors,67,control
+370,5,0.0,0.0,0.2,0.8,Projected CF + API neighbors,67,control
+374,8,0.75,0.875,1.0,1.0,Projected CF + API neighbors,67,control
+380,8,0.125,0.125,0.5,0.875,Projected CF + API neighbors,67,control
+391,6,0.0,0.3333333333333333,0.8333333333333334,1.0,Projected CF + API neighbors,67,control
+399,3,0.6666666666666666,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+433,3,1.0,1.0,1.0,1.0,Projected CF + API neighbors,67,control
+454,6,0.0,0.0,0.8333333333333334,1.0,Projected CF + API neighbors,67,control
+5,45,0.6,0.6444444444444445,0.7777777777777778,0.8444444444444444,Projected BGE + Query-KNN CF,67,control
+38,115,0.9478260869565217,0.991304347826087,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+53,5,0.0,0.8,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+72,17,0.7647058823529411,0.8235294117647058,0.8823529411764706,0.8823529411764706,Projected BGE + Query-KNN CF,67,control
+98,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+103,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,Projected BGE + Query-KNN CF,67,control
+133,10,0.9,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+141,21,0.8571428571428571,0.9523809523809523,0.9523809523809523,1.0,Projected BGE + Query-KNN CF,67,control
+152,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+153,11,0.9090909090909091,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+154,24,0.75,0.7916666666666666,0.875,0.9166666666666666,Projected BGE + Query-KNN CF,67,control
+155,1,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+171,8,0.125,0.375,0.5,0.625,Projected BGE + Query-KNN CF,67,control
+174,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+185,3,0.0,0.0,0.0,0.0,Projected BGE + Query-KNN CF,67,control
+188,2,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+189,5,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+191,4,0.0,0.0,0.25,0.5,Projected BGE + Query-KNN CF,67,control
+196,1,0.0,0.0,0.0,1.0,Projected BGE + Query-KNN CF,67,control
+201,3,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+203,4,0.0,0.5,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+217,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+235,9,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+236,7,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+255,5,0.2,0.2,0.2,0.2,Projected BGE + Query-KNN CF,67,control
+291,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+301,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+311,5,0.0,0.6,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+312,4,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+323,6,0.6666666666666666,0.8333333333333334,0.8333333333333334,1.0,Projected BGE + Query-KNN CF,67,control
+326,9,0.5555555555555556,0.6666666666666666,0.7777777777777778,1.0,Projected BGE + Query-KNN CF,67,control
+327,5,0.2,0.6,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+334,7,0.0,0.2857142857142857,0.42857142857142855,0.5714285714285714,Projected BGE + Query-KNN CF,67,control
+338,5,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+362,5,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+370,5,0.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+374,8,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+380,8,0.0,0.0,0.25,1.0,Projected BGE + Query-KNN CF,67,control
+391,6,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+399,3,1.0,1.0,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+433,3,0.6666666666666666,0.6666666666666666,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+454,6,0.5,0.8333333333333334,1.0,1.0,Projected BGE + Query-KNN CF,67,control
+5,45,0.4,0.6888888888888889,0.8,0.8666666666666667,Projected BGE + Family CF,67,control
+38,115,0.8695652173913043,0.9130434782608695,0.9217391304347826,0.9478260869565217,Projected BGE + Family CF,67,control
+53,5,0.0,0.0,0.4,1.0,Projected BGE + Family CF,67,control
+72,17,0.11764705882352941,0.7647058823529411,0.8235294117647058,1.0,Projected BGE + Family CF,67,control
+98,4,0.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+103,4,0.5,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+126,3,0.6666666666666666,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,0.9285714285714286,Projected BGE + Family CF,67,control
+133,10,0.7,0.9,0.9,1.0,Projected BGE + Family CF,67,control
+141,21,0.3333333333333333,0.7619047619047619,0.9047619047619048,0.9523809523809523,Projected BGE + Family CF,67,control
+152,4,0.0,0.0,1.0,1.0,Projected BGE + Family CF,67,control
+153,11,0.0,0.2727272727272727,1.0,1.0,Projected BGE + Family CF,67,control
+154,24,0.75,0.875,0.875,0.9166666666666666,Projected BGE + Family CF,67,control
+155,1,0.0,0.0,1.0,1.0,Projected BGE + Family CF,67,control
+171,8,0.0,0.0,0.125,0.125,Projected BGE + Family CF,67,control
+174,4,1.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+185,3,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,control
+188,2,0.0,0.0,0.5,1.0,Projected BGE + Family CF,67,control
+189,5,1.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+191,4,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,control
+196,1,0.0,0.0,0.0,1.0,Projected BGE + Family CF,67,control
+201,3,0.3333333333333333,0.6666666666666666,1.0,1.0,Projected BGE + Family CF,67,control
+203,4,0.0,0.0,0.75,1.0,Projected BGE + Family CF,67,control
+217,4,0.75,0.75,0.75,0.75,Projected BGE + Family CF,67,control
+235,9,0.2222222222222222,0.2222222222222222,1.0,1.0,Projected BGE + Family CF,67,control
+236,7,0.0,0.0,0.0,1.0,Projected BGE + Family CF,67,control
+255,5,0.0,0.0,0.0,0.0,Projected BGE + Family CF,67,control
+291,4,1.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+301,4,1.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+311,5,0.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+312,4,0.0,0.0,1.0,1.0,Projected BGE + Family CF,67,control
+323,6,0.16666666666666666,0.5,0.8333333333333334,1.0,Projected BGE + Family CF,67,control
+326,9,0.5555555555555556,0.5555555555555556,0.5555555555555556,1.0,Projected BGE + Family CF,67,control
+327,5,0.0,0.2,0.4,0.8,Projected BGE + Family CF,67,control
+334,7,0.0,0.0,0.42857142857142855,0.5714285714285714,Projected BGE + Family CF,67,control
+338,5,0.6,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+362,5,0.0,0.6,1.0,1.0,Projected BGE + Family CF,67,control
+370,5,0.0,0.0,0.0,1.0,Projected BGE + Family CF,67,control
+374,8,1.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+380,8,0.0,0.25,0.625,0.875,Projected BGE + Family CF,67,control
+391,6,0.0,0.0,0.16666666666666666,1.0,Projected BGE + Family CF,67,control
+399,3,0.0,1.0,1.0,1.0,Projected BGE + Family CF,67,control
+433,3,0.0,0.0,0.6666666666666666,1.0,Projected BGE + Family CF,67,control
+454,6,0.0,0.0,1.0,1.0,Projected BGE + Family CF,67,control
+5,45,0.1111111111111111,0.28888888888888886,0.5777777777777777,0.8,Projected BGE + Projected CF,67,control
+38,115,0.6434782608695652,0.7913043478260869,0.9304347826086956,0.9739130434782609,Projected BGE + Projected CF,67,control
+53,5,0.0,0.0,1.0,1.0,Projected BGE + Projected CF,67,control
+72,17,0.17647058823529413,0.47058823529411764,0.7647058823529411,1.0,Projected BGE + Projected CF,67,control
+98,4,0.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+103,4,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+126,3,0.6666666666666666,0.6666666666666666,1.0,1.0,Projected BGE + Projected CF,67,control
+132,14,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+133,10,0.3,0.6,1.0,1.0,Projected BGE + Projected CF,67,control
+141,21,0.38095238095238093,0.7619047619047619,0.8571428571428571,0.9047619047619048,Projected BGE + Projected CF,67,control
+152,4,0.0,0.25,1.0,1.0,Projected BGE + Projected CF,67,control
+153,11,0.09090909090909091,0.5454545454545454,0.8181818181818182,1.0,Projected BGE + Projected CF,67,control
+154,24,0.4166666666666667,0.5833333333333334,0.75,0.9583333333333334,Projected BGE + Projected CF,67,control
+155,1,0.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+171,8,0.0,0.0,0.375,1.0,Projected BGE + Projected CF,67,control
+174,4,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+185,3,0.0,0.0,0.3333333333333333,0.6666666666666666,Projected BGE + Projected CF,67,control
+188,2,0.0,0.0,0.5,1.0,Projected BGE + Projected CF,67,control
+189,5,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+191,4,0.25,0.75,1.0,1.0,Projected BGE + Projected CF,67,control
+196,1,0.0,0.0,0.0,1.0,Projected BGE + Projected CF,67,control
+201,3,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+203,4,0.0,0.0,0.75,1.0,Projected BGE + Projected CF,67,control
+217,4,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+235,9,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+236,7,0.0,0.5714285714285714,0.8571428571428571,1.0,Projected BGE + Projected CF,67,control
+255,5,0.0,0.0,0.0,0.2,Projected BGE + Projected CF,67,control
+291,4,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+301,4,0.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+311,5,0.0,0.4,1.0,1.0,Projected BGE + Projected CF,67,control
+312,4,0.0,0.5,1.0,1.0,Projected BGE + Projected CF,67,control
+323,6,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+326,9,0.4444444444444444,0.4444444444444444,0.6666666666666666,1.0,Projected BGE + Projected CF,67,control
+327,5,0.8,0.8,0.8,1.0,Projected BGE + Projected CF,67,control
+334,7,0.0,0.14285714285714285,0.5714285714285714,0.7142857142857143,Projected BGE + Projected CF,67,control
+338,5,0.2,0.6,1.0,1.0,Projected BGE + Projected CF,67,control
+362,5,0.8,0.8,0.8,1.0,Projected BGE + Projected CF,67,control
+370,5,0.0,0.0,0.2,0.6,Projected BGE + Projected CF,67,control
+374,8,0.875,0.875,1.0,1.0,Projected BGE + Projected CF,67,control
+380,8,0.125,0.125,0.5,0.875,Projected BGE + Projected CF,67,control
+391,6,0.0,0.5,1.0,1.0,Projected BGE + Projected CF,67,control
+399,3,0.6666666666666666,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+433,3,1.0,1.0,1.0,1.0,Projected BGE + Projected CF,67,control
+454,6,0.0,0.0,0.8333333333333334,1.0,Projected BGE + Projected CF,67,control
+5,45,0.4888888888888889,0.7111111111111111,0.8,0.8222222222222222,LightFM,67,control
+38,115,0.9217391304347826,0.9739130434782609,1.0,1.0,LightFM,67,control
+53,5,0.4,1.0,1.0,1.0,LightFM,67,control
+72,17,0.6470588235294118,0.7647058823529411,0.8823529411764706,0.9411764705882353,LightFM,67,control
+98,4,1.0,1.0,1.0,1.0,LightFM,67,control
+103,4,1.0,1.0,1.0,1.0,LightFM,67,control
+126,3,0.0,0.6666666666666666,0.6666666666666666,0.6666666666666666,LightFM,67,control
+132,14,0.9285714285714286,1.0,1.0,1.0,LightFM,67,control
+133,10,0.0,0.4,0.7,1.0,LightFM,67,control
+141,21,0.7142857142857143,0.9047619047619048,1.0,1.0,LightFM,67,control
+152,4,0.25,0.75,1.0,1.0,LightFM,67,control
+153,11,0.9090909090909091,1.0,1.0,1.0,LightFM,67,control
+154,24,0.9166666666666666,0.9583333333333334,1.0,1.0,LightFM,67,control
+155,1,1.0,1.0,1.0,1.0,LightFM,67,control
+171,8,0.125,0.25,0.375,0.75,LightFM,67,control
+174,4,1.0,1.0,1.0,1.0,LightFM,67,control
+185,3,0.0,0.0,0.6666666666666666,1.0,LightFM,67,control
+188,2,1.0,1.0,1.0,1.0,LightFM,67,control
+189,5,1.0,1.0,1.0,1.0,LightFM,67,control
+191,4,0.0,0.25,0.25,0.75,LightFM,67,control
+196,1,1.0,1.0,1.0,1.0,LightFM,67,control
+201,3,0.3333333333333333,0.6666666666666666,1.0,1.0,LightFM,67,control
+203,4,0.0,0.25,0.75,1.0,LightFM,67,control
+217,4,0.0,0.0,0.25,1.0,LightFM,67,control
+235,9,1.0,1.0,1.0,1.0,LightFM,67,control
+236,7,1.0,1.0,1.0,1.0,LightFM,67,control
+255,5,0.0,0.4,0.6,0.6,LightFM,67,control
+291,4,1.0,1.0,1.0,1.0,LightFM,67,control
+301,4,0.5,1.0,1.0,1.0,LightFM,67,control
+311,5,1.0,1.0,1.0,1.0,LightFM,67,control
+312,4,1.0,1.0,1.0,1.0,LightFM,67,control
+323,6,0.6666666666666666,0.6666666666666666,1.0,1.0,LightFM,67,control
+326,9,0.5555555555555556,0.8888888888888888,0.8888888888888888,0.8888888888888888,LightFM,67,control
+327,5,0.4,0.8,0.8,0.8,LightFM,67,control
+334,7,0.0,0.14285714285714285,0.8571428571428571,0.8571428571428571,LightFM,67,control
+338,5,0.4,0.6,1.0,1.0,LightFM,67,control
+362,5,0.8,1.0,1.0,1.0,LightFM,67,control
+370,5,0.8,1.0,1.0,1.0,LightFM,67,control
+374,8,0.625,0.875,0.875,1.0,LightFM,67,control
+380,8,0.0,0.5,1.0,1.0,LightFM,67,control
+391,6,0.0,0.0,0.5,1.0,LightFM,67,control
+399,3,0.0,1.0,1.0,1.0,LightFM,67,control
+433,3,0.0,0.6666666666666666,1.0,1.0,LightFM,67,control
+454,6,0.0,0.5,1.0,1.0,LightFM,67,control
+5,45,0.4,0.6222222222222222,0.7555555555555555,0.8888888888888888,FM,67,control
+38,115,0.9478260869565217,0.9826086956521739,0.991304347826087,0.991304347826087,FM,67,control
+53,5,1.0,1.0,1.0,1.0,FM,67,control
+72,17,0.7058823529411765,0.7647058823529411,1.0,1.0,FM,67,control
+98,4,1.0,1.0,1.0,1.0,FM,67,control
+103,4,1.0,1.0,1.0,1.0,FM,67,control
+126,3,0.3333333333333333,0.6666666666666666,1.0,1.0,FM,67,control
+132,14,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,FM,67,control
+133,10,0.8,0.8,1.0,1.0,FM,67,control
+141,21,0.8095238095238095,0.9523809523809523,0.9523809523809523,0.9523809523809523,FM,67,control
+152,4,0.5,1.0,1.0,1.0,FM,67,control
+153,11,0.7272727272727273,0.9090909090909091,1.0,1.0,FM,67,control
+154,24,0.5833333333333334,0.9166666666666666,0.9166666666666666,0.9583333333333334,FM,67,control
+155,1,1.0,1.0,1.0,1.0,FM,67,control
+171,8,0.125,0.125,0.5,0.75,FM,67,control
+174,4,1.0,1.0,1.0,1.0,FM,67,control
+185,3,0.0,0.0,0.0,1.0,FM,67,control
+188,2,0.5,0.5,1.0,1.0,FM,67,control
+189,5,1.0,1.0,1.0,1.0,FM,67,control
+191,4,0.0,0.0,0.25,0.25,FM,67,control
+196,1,1.0,1.0,1.0,1.0,FM,67,control
+201,3,0.0,0.3333333333333333,0.6666666666666666,1.0,FM,67,control
+203,4,0.25,0.25,0.75,1.0,FM,67,control
+217,4,0.0,0.5,0.75,0.75,FM,67,control
+235,9,1.0,1.0,1.0,1.0,FM,67,control
+236,7,1.0,1.0,1.0,1.0,FM,67,control
+255,5,0.0,0.4,0.4,0.4,FM,67,control
+291,4,1.0,1.0,1.0,1.0,FM,67,control
+301,4,0.25,0.5,0.75,1.0,FM,67,control
+311,5,1.0,1.0,1.0,1.0,FM,67,control
+312,4,1.0,1.0,1.0,1.0,FM,67,control
+323,6,0.5,0.5,0.8333333333333334,0.8333333333333334,FM,67,control
+326,9,0.5555555555555556,0.7777777777777778,0.8888888888888888,1.0,FM,67,control
+327,5,0.8,1.0,1.0,1.0,FM,67,control
+334,7,0.2857142857142857,0.5714285714285714,0.8571428571428571,0.8571428571428571,FM,67,control
+338,5,0.6,0.6,1.0,1.0,FM,67,control
+362,5,1.0,1.0,1.0,1.0,FM,67,control
+370,5,1.0,1.0,1.0,1.0,FM,67,control
+374,8,0.75,0.875,0.875,1.0,FM,67,control
+380,8,0.0,0.375,0.5,0.875,FM,67,control
+391,6,0.16666666666666666,1.0,1.0,1.0,FM,67,control
+399,3,0.3333333333333333,1.0,1.0,1.0,FM,67,control
+433,3,0.3333333333333333,0.3333333333333333,0.6666666666666666,0.6666666666666666,FM,67,control
+454,6,0.16666666666666666,0.6666666666666666,0.8333333333333334,1.0,FM,67,control
+5,45,0.4666666666666667,0.5555555555555556,0.6444444444444445,0.7111111111111111,CMF,67,control
+38,115,0.8347826086956521,0.9130434782608695,0.9304347826086956,0.9565217391304348,CMF,67,control
+53,5,0.0,0.0,0.6,0.6,CMF,67,control
+72,17,0.23529411764705882,0.23529411764705882,0.35294117647058826,0.5882352941176471,CMF,67,control
+98,4,0.75,0.75,1.0,1.0,CMF,67,control
+103,4,0.0,0.0,0.25,0.5,CMF,67,control
+126,3,0.3333333333333333,0.6666666666666666,1.0,1.0,CMF,67,control
+132,14,0.8571428571428571,0.9285714285714286,0.9285714285714286,1.0,CMF,67,control
+133,10,0.1,0.3,0.5,0.7,CMF,67,control
+141,21,0.5714285714285714,0.8095238095238095,0.8571428571428571,0.9047619047619048,CMF,67,control
+152,4,0.0,0.0,0.75,0.75,CMF,67,control
+153,11,0.45454545454545453,0.7272727272727273,0.8181818181818182,0.8181818181818182,CMF,67,control
+154,24,0.625,0.7083333333333334,0.7916666666666666,0.875,CMF,67,control
+155,1,1.0,1.0,1.0,1.0,CMF,67,control
+171,8,0.0,0.0,0.0,0.0,CMF,67,control
+174,4,0.5,0.5,0.5,1.0,CMF,67,control
+185,3,0.0,0.0,0.0,0.0,CMF,67,control
+188,2,0.0,0.0,0.0,0.5,CMF,67,control
+189,5,0.0,1.0,1.0,1.0,CMF,67,control
+191,4,0.0,0.0,0.0,0.0,CMF,67,control
+196,1,0.0,0.0,1.0,1.0,CMF,67,control
+201,3,0.0,0.0,0.0,0.0,CMF,67,control
+203,4,0.0,0.0,0.0,0.75,CMF,67,control
+217,4,0.0,0.0,0.25,0.75,CMF,67,control
+235,9,0.8888888888888888,1.0,1.0,1.0,CMF,67,control
+236,7,0.42857142857142855,0.8571428571428571,1.0,1.0,CMF,67,control
+255,5,0.0,0.0,0.0,0.0,CMF,67,control
+291,4,0.5,1.0,1.0,1.0,CMF,67,control
+301,4,0.0,0.0,0.0,0.0,CMF,67,control
+311,5,0.0,0.0,1.0,1.0,CMF,67,control
+312,4,1.0,1.0,1.0,1.0,CMF,67,control
+323,6,0.0,0.0,0.5,0.6666666666666666,CMF,67,control
+326,9,0.2222222222222222,0.2222222222222222,0.4444444444444444,0.5555555555555556,CMF,67,control
+327,5,0.0,0.0,0.0,0.2,CMF,67,control
+334,7,0.0,0.0,0.0,0.5714285714285714,CMF,67,control
+338,5,0.2,0.2,0.4,0.4,CMF,67,control
+362,5,0.0,0.0,0.2,0.4,CMF,67,control
+370,5,0.0,0.0,0.0,0.0,CMF,67,control
+374,8,0.25,0.5,0.625,0.875,CMF,67,control
+380,8,0.0,0.0,0.0,0.0,CMF,67,control
+391,6,0.0,0.0,0.16666666666666666,1.0,CMF,67,control
+399,3,1.0,1.0,1.0,1.0,CMF,67,control
+433,3,0.0,0.0,0.0,0.0,CMF,67,control
+454,6,0.0,0.0,0.0,0.0,CMF,67,control
+5,45,0.6444444444444445,0.8444444444444444,0.9777777777777777,1.0,HybridSVD + refinement,67,control
+38,115,0.7391304347826086,0.9043478260869565,0.991304347826087,1.0,HybridSVD + refinement,67,control
+53,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+72,17,0.5882352941176471,0.8235294117647058,0.9411764705882353,1.0,HybridSVD + refinement,67,control
+98,4,0.0,0.25,1.0,1.0,HybridSVD + refinement,67,control
+103,4,0.0,0.0,0.0,1.0,HybridSVD + refinement,67,control
+126,3,0.0,0.0,0.3333333333333333,0.3333333333333333,HybridSVD + refinement,67,control
+132,14,1.0,1.0,1.0,1.0,HybridSVD + refinement,67,control
+133,10,0.0,0.0,0.6,0.8,HybridSVD + refinement,67,control
+141,21,0.8571428571428571,0.9523809523809523,1.0,1.0,HybridSVD + refinement,67,control
+152,4,0.0,0.0,0.0,0.75,HybridSVD + refinement,67,control
+153,11,0.0,0.0,0.0,0.45454545454545453,HybridSVD + refinement,67,control
+154,24,0.75,0.875,0.9166666666666666,0.9583333333333334,HybridSVD + refinement,67,control
+155,1,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+171,8,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+174,4,0.0,0.0,0.25,1.0,HybridSVD + refinement,67,control
+185,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+188,2,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+189,5,0.0,0.0,0.8,1.0,HybridSVD + refinement,67,control
+191,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+196,1,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+201,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+203,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+217,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+235,9,1.0,1.0,1.0,1.0,HybridSVD + refinement,67,control
+236,7,0.0,0.0,0.8571428571428571,1.0,HybridSVD + refinement,67,control
+255,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+291,4,0.0,0.25,1.0,1.0,HybridSVD + refinement,67,control
+301,4,0.0,0.0,0.0,0.25,HybridSVD + refinement,67,control
+311,5,0.0,0.0,0.0,1.0,HybridSVD + refinement,67,control
+312,4,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+323,6,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+326,9,0.0,0.0,0.0,0.6666666666666666,HybridSVD + refinement,67,control
+327,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+334,7,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+338,5,0.0,0.0,0.0,0.2,HybridSVD + refinement,67,control
+362,5,0.0,0.0,0.0,0.4,HybridSVD + refinement,67,control
+370,5,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+374,8,0.0,0.0,0.25,1.0,HybridSVD + refinement,67,control
+380,8,0.0,0.0,0.0,0.25,HybridSVD + refinement,67,control
+391,6,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+399,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+433,3,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+454,6,0.0,0.0,0.0,0.0,HybridSVD + refinement,67,control
+5,45,0.5111111111111111,0.5777777777777777,0.7555555555555555,0.8222222222222222,QSA default,67,control
+38,115,0.26956521739130435,0.5304347826086957,0.782608695652174,0.8782608695652174,QSA default,67,control
+53,5,1.0,1.0,1.0,1.0,QSA default,67,control
+72,17,0.6470588235294118,0.7058823529411765,0.8823529411764706,0.9411764705882353,QSA default,67,control
+98,4,1.0,1.0,1.0,1.0,QSA default,67,control
+103,4,1.0,1.0,1.0,1.0,QSA default,67,control
+126,3,1.0,1.0,1.0,1.0,QSA default,67,control
+132,14,1.0,1.0,1.0,1.0,QSA default,67,control
+133,10,0.9,0.9,1.0,1.0,QSA default,67,control
+141,21,0.8095238095238095,1.0,1.0,1.0,QSA default,67,control
+152,4,1.0,1.0,1.0,1.0,QSA default,67,control
+153,11,0.7272727272727273,0.7272727272727273,1.0,1.0,QSA default,67,control
+154,24,0.4583333333333333,0.6666666666666666,0.875,0.9583333333333334,QSA default,67,control
+155,1,1.0,1.0,1.0,1.0,QSA default,67,control
+171,8,0.875,0.875,1.0,1.0,QSA default,67,control
+174,4,1.0,1.0,1.0,1.0,QSA default,67,control
+185,3,0.6666666666666666,0.6666666666666666,1.0,1.0,QSA default,67,control
+188,2,1.0,1.0,1.0,1.0,QSA default,67,control
+189,5,1.0,1.0,1.0,1.0,QSA default,67,control
+191,4,1.0,1.0,1.0,1.0,QSA default,67,control
+196,1,0.0,0.0,1.0,1.0,QSA default,67,control
+201,3,1.0,1.0,1.0,1.0,QSA default,67,control
+203,4,1.0,1.0,1.0,1.0,QSA default,67,control
+217,4,1.0,1.0,1.0,1.0,QSA default,67,control
+235,9,1.0,1.0,1.0,1.0,QSA default,67,control
+236,7,1.0,1.0,1.0,1.0,QSA default,67,control
+255,5,0.2,0.4,0.4,0.6,QSA default,67,control
+291,4,1.0,1.0,1.0,1.0,QSA default,67,control
+301,4,1.0,1.0,1.0,1.0,QSA default,67,control
+311,5,0.6,1.0,1.0,1.0,QSA default,67,control
+312,4,1.0,1.0,1.0,1.0,QSA default,67,control
+323,6,0.8333333333333334,1.0,1.0,1.0,QSA default,67,control
+326,9,1.0,1.0,1.0,1.0,QSA default,67,control
+327,5,1.0,1.0,1.0,1.0,QSA default,67,control
+334,7,0.8571428571428571,0.8571428571428571,0.8571428571428571,0.8571428571428571,QSA default,67,control
+338,5,1.0,1.0,1.0,1.0,QSA default,67,control
+362,5,1.0,1.0,1.0,1.0,QSA default,67,control
+370,5,1.0,1.0,1.0,1.0,QSA default,67,control
+374,8,1.0,1.0,1.0,1.0,QSA default,67,control
+380,8,0.5,0.625,0.625,0.875,QSA default,67,control
+391,6,1.0,1.0,1.0,1.0,QSA default,67,control
+399,3,1.0,1.0,1.0,1.0,QSA default,67,control
+433,3,1.0,1.0,1.0,1.0,QSA default,67,control
+454,6,1.0,1.0,1.0,1.0,QSA default,67,control
+5,45,0.6,0.6888888888888889,0.7777777777777778,0.9333333333333333,QSA search,67,control
+38,115,0.45217391304347826,0.7478260869565218,0.8956521739130435,0.9739130434782609,QSA search,67,control
+53,5,1.0,1.0,1.0,1.0,QSA search,67,control
+72,17,0.7647058823529411,0.7647058823529411,0.8823529411764706,0.9411764705882353,QSA search,67,control
+98,4,1.0,1.0,1.0,1.0,QSA search,67,control
+103,4,1.0,1.0,1.0,1.0,QSA search,67,control
+126,3,1.0,1.0,1.0,1.0,QSA search,67,control
+132,14,0.9285714285714286,1.0,1.0,1.0,QSA search,67,control
+133,10,0.8,0.9,1.0,1.0,QSA search,67,control
+141,21,0.9047619047619048,0.9523809523809523,1.0,1.0,QSA search,67,control
+152,4,1.0,1.0,1.0,1.0,QSA search,67,control
+153,11,0.7272727272727273,0.7272727272727273,1.0,1.0,QSA search,67,control
+154,24,0.6666666666666666,0.8333333333333334,0.9166666666666666,0.9583333333333334,QSA search,67,control
+155,1,1.0,1.0,1.0,1.0,QSA search,67,control
+171,8,0.875,0.875,1.0,1.0,QSA search,67,control
+174,4,1.0,1.0,1.0,1.0,QSA search,67,control
+185,3,1.0,1.0,1.0,1.0,QSA search,67,control
+188,2,1.0,1.0,1.0,1.0,QSA search,67,control
+189,5,1.0,1.0,1.0,1.0,QSA search,67,control
+191,4,1.0,1.0,1.0,1.0,QSA search,67,control
+196,1,0.0,0.0,0.0,1.0,QSA search,67,control
+201,3,1.0,1.0,1.0,1.0,QSA search,67,control
+203,4,0.75,1.0,1.0,1.0,QSA search,67,control
+217,4,1.0,1.0,1.0,1.0,QSA search,67,control
+235,9,1.0,1.0,1.0,1.0,QSA search,67,control
+236,7,1.0,1.0,1.0,1.0,QSA search,67,control
+255,5,0.2,0.2,0.4,0.6,QSA search,67,control
+291,4,1.0,1.0,1.0,1.0,QSA search,67,control
+301,4,1.0,1.0,1.0,1.0,QSA search,67,control
+311,5,0.4,1.0,1.0,1.0,QSA search,67,control
+312,4,1.0,1.0,1.0,1.0,QSA search,67,control
+323,6,0.8333333333333334,1.0,1.0,1.0,QSA search,67,control
+326,9,1.0,1.0,1.0,1.0,QSA search,67,control
+327,5,1.0,1.0,1.0,1.0,QSA search,67,control
+334,7,0.8571428571428571,0.8571428571428571,0.8571428571428571,0.8571428571428571,QSA search,67,control
+338,5,1.0,1.0,1.0,1.0,QSA search,67,control
+362,5,1.0,1.0,1.0,1.0,QSA search,67,control
+370,5,1.0,1.0,1.0,1.0,QSA search,67,control
+374,8,1.0,1.0,1.0,1.0,QSA search,67,control
+380,8,0.25,0.625,0.625,0.875,QSA search,67,control
+391,6,1.0,1.0,1.0,1.0,QSA search,67,control
+399,3,1.0,1.0,1.0,1.0,QSA search,67,control
+433,3,0.6666666666666666,1.0,1.0,1.0,QSA search,67,control
+454,6,1.0,1.0,1.0,1.0,QSA search,67,control

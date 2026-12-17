@@ -1,0 +1,309 @@
+{
+  "source": "ToolLens",
+  "api_format": "full",
+  "seeds": [
+    67
+  ],
+  "fraction": 0.1,
+  "model_seed": 67,
+  "arms": [
+    "hidden",
+    "control"
+  ],
+  "device": "cpu",
+  "checkpoint_key": "de7572abec118d05fcbb2b13b82976368c0eebebe565f8b6ea6be4a4c28cab4c",
+  "data_hashes": {
+    "apis.parquet": "7f3f6fa2a9b8afe45b254342f93a3892634b956cc1559d87b775567916b9c0ad",
+    "requests.parquet": "40e5d94950682167537e01e2f11b087aebf4a810d782f6ae02d7ab0fe96e366f",
+    "interactions.parquet": "82ab57b8f760e86f7d3f61ceaa1a55d97a88ea18c515a5575244d30804650d36"
+  },
+  "config": {
+    "base": {
+      "BGE": {
+        "base_model": "BGE",
+        "fit_config": {
+          "batch_size": 32,
+          "max_length": 512,
+          "query_instruction": "Represent this sentence for searching relevant passages: "
+        },
+        "inference_config": {},
+        "trial_id": "25f1511e44ff85a2"
+      },
+      "Projected BGE": {
+        "base_model": "Projected BGE",
+        "fit_config": {
+          "batch_size": 32,
+          "epochs": 10,
+          "learning_rate": 0.01,
+          "max_length": 512,
+          "projection_dim": 64,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "temperature": 0.05
+        },
+        "inference_config": {},
+        "trial_id": "a2df8958a6a68c0e"
+      },
+      "Query-KNN CF": {
+        "base_model": "Query-KNN CF",
+        "fit_config": {
+          "batch_size": 128,
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "factors": 64,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "n_neighbors": 10,
+          "neighbor_weighting": "cosine"
+        },
+        "trial_id": "3ed190b05522124e"
+      },
+      "Family CF": {
+        "base_model": "Family CF",
+        "fit_config": {
+          "aggregation": "frequency",
+          "batch_size": 128,
+          "clustering": "dbscan",
+          "count_transform": "count",
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "eps": 0.1,
+          "factors": 16,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "min_samples": 5,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "n_neighbors": 10,
+          "neighbor_weighting": "cosine"
+        },
+        "trial_id": "3d5bb4b805412c31"
+      },
+      "Projected CF": {
+        "base_model": "Projected CF",
+        "fit_config": {
+          "batch_size": 128,
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "factors": 64,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {},
+        "trial_id": "f8202e3df8206809"
+      },
+      "Query-KNN CF + API projection": {
+        "base_model": "Query-KNN CF + API projection",
+        "fit_config": {
+          "batch_size": 128,
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "factors": 64,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "n_neighbors": 10,
+          "neighbor_weighting": "cosine"
+        },
+        "trial_id": "591a1eae2bfab7db"
+      },
+      "Family CF + API projection": {
+        "base_model": "Family CF + API projection",
+        "fit_config": {
+          "aggregation": "binary",
+          "batch_size": 128,
+          "clustering": "dbscan",
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "eps": 0.1,
+          "factors": 16,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "min_samples": 5,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "n_neighbors": 10,
+          "neighbor_weighting": "uniform"
+        },
+        "trial_id": "cca4518a252fd32b"
+      },
+      "Query-KNN CF + API neighbors": {
+        "base_model": "Query-KNN CF",
+        "fit_config": {
+          "batch_size": 128,
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "factors": 64,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "api_neighbor_k": 5,
+          "api_neighbor_weighting": "uniform",
+          "n_neighbors": 10,
+          "neighbor_weighting": "cosine"
+        },
+        "trial_id": "bf9d1e8c98e840a9"
+      },
+      "Family CF + API neighbors": {
+        "base_model": "Family CF",
+        "fit_config": {
+          "aggregation": "frequency",
+          "batch_size": 128,
+          "clustering": "dbscan",
+          "count_transform": "count",
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "eps": 0.1,
+          "factors": 16,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "min_samples": 5,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "api_neighbor_k": 5,
+          "api_neighbor_weighting": "cosine",
+          "n_neighbors": 10,
+          "neighbor_weighting": "cosine"
+        },
+        "trial_id": "032ba6f43f25de70"
+      },
+      "Projected CF + API neighbors": {
+        "base_model": "Projected CF",
+        "fit_config": {
+          "batch_size": 128,
+          "encoder_batch_size": 32,
+          "epochs": 5,
+          "factors": 64,
+          "learning_rate": 0.01,
+          "loss": "bpr",
+          "max_length": 512,
+          "negative_sampling": "random",
+          "negatives_per_positive": 1,
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "regularization": 0.1
+        },
+        "inference_config": {
+          "api_neighbor_k": 5,
+          "api_neighbor_weighting": "cosine"
+        },
+        "trial_id": "64a95b36b1e6751d"
+      }
+    },
+    "extra": {
+      "LightFM": {
+        "batch_size": 1024,
+        "epochs": 20,
+        "factors": 32,
+        "learning_rate": 0.003,
+        "loss": "bpr",
+        "negative_sampling": "random",
+        "regularization": 0.0001,
+        "use_api_id": true
+      },
+      "FM": {
+        "batch_size": 1024,
+        "epochs": 20,
+        "factors": 64,
+        "learning_rate": 0.001,
+        "loss": "mse",
+        "negative_sampling": "random",
+        "regularization": 0.0001,
+        "use_api_id": true
+      },
+      "CMF": {
+        "aux_weight": 0.3,
+        "batch_size": 1024,
+        "encoder_batch_size": 32,
+        "epochs": 20,
+        "factors": 64,
+        "learning_rate": 0.001,
+        "loss": "bpr",
+        "max_length": 512,
+        "negative_sampling": "random",
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "regularization": 0.0001,
+        "ridge": 0.001
+      },
+      "HybridSVD + refinement": {
+        "batch_size": 1024,
+        "encoder_batch_size": 32,
+        "epochs": 20,
+        "factors": 64,
+        "learning_rate": 0.001,
+        "loss": "mse",
+        "max_length": 512,
+        "negative_sampling": "random",
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "regularization": 0.0001,
+        "ridge": 0.1,
+        "similarity_weight": 0.1
+      },
+      "QSA default": {
+        "alpha": 0.25,
+        "batch_size": 32,
+        "gamma": 0.95,
+        "k_max": 8,
+        "kappa": 12.5,
+        "max_iter": 30,
+        "max_length": 512,
+        "query_instruction": "",
+        "score_block_size": 1024
+      },
+      "QSA search": {
+        "alpha": 0.0,
+        "batch_size": 32,
+        "gamma": 0.95,
+        "k_max": 8,
+        "kappa": 12.5,
+        "max_iter": 30,
+        "max_length": 512,
+        "query_instruction": "",
+        "score_block_size": 1024
+      }
+    },
+    "semantic": "Projected BGE",
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "kmax": 20
+}
