@@ -1,0 +1,143 @@
+{
+  "all_relevant_in_train_queries": 592,
+  "all_relevant_in_train_share": 0.3153969099627065,
+  "elapsed_s": 26.975052441004664,
+  "encoder_name": "bge-small",
+  "status": "completed",
+  "test_queries": 1877,
+  "train_history_queries": 1738,
+  "transfer_audit": {
+    "counts": {
+      "catalog": 464,
+      "group_splits": {
+        "G1/train": 1159,
+        "G1/validation": 135,
+        "G2/train": 578,
+        "G2/validation": 63,
+        "G3/train": 1,
+        "ToolLens/test": 1877
+      },
+      "groups": {
+        "G1": 1294,
+        "G2": 641,
+        "G3": 1,
+        "ToolLens": 1877
+      },
+      "history": {
+        "train_endpoint_combinations": 488,
+        "train_positive_endpoints": 320,
+        "train_queries": 1738
+      },
+      "positive_labels": 8797,
+      "queries": 3813,
+      "splits": {
+        "test": 1877,
+        "train": 1738,
+        "validation": 198
+      }
+    },
+    "coverage": {
+      "excluded_source_queries": 179657,
+      "excluded_source_queries_by_reason": {
+        "unmapped_positive_endpoints": 179657
+      },
+      "excluded_source_queries_by_split": {
+        "train": 159678,
+        "validation": 19979
+      },
+      "full_source_coverage_claimed": false,
+      "official_target_test_queries": 1877,
+      "retained_source_queries": 1936,
+      "retained_target_test_queries": 1877,
+      "source_queries_total": 201770,
+      "source_test_queries_not_used": 20177,
+      "source_train_validation_queries": 181593,
+      "target_non_test_queries_not_used": 16892
+    },
+    "data_sha256": {
+      "corpus.jsonl": "f20eb33a7b58b95253ac2897e084dbe98b1695d16c7e49f26cf8908d3c46727f",
+      "queries.jsonl": "1a476e9703a10a035bbf2e9f6d6876ebcae51957d6167aac5f6be8d46fd40bed"
+    },
+    "duplicates": {
+      "algorithm": "exact_rare_first_prefix_jaccard_connected_components",
+      "candidate_pairs_checked": 46897,
+      "clusters": 178183,
+      "exact_duplicate_rows": 3908,
+      "largest_cluster": 120,
+      "near_duplicate_edges": 1425,
+      "non_singleton_clusters": 4668,
+      "normalization": "NFKC, casefold, Unicode word tokens",
+      "short_query_policy": "exact_normalized_tokens",
+      "threshold": 0.8,
+      "token_ngram": 5
+    },
+    "mapping": {
+      "ambiguous_alias_source_endpoints": 2,
+      "exact_canonical_identity": 464,
+      "mapped_source_endpoints": 464,
+      "mapped_target_endpoints": 464,
+      "source_catalog": 16351,
+      "target_catalog": 464,
+      "unique_upstream_slug_alias": 0,
+      "unmapped_source_endpoints": 15887
+    },
+    "outputs": {
+      "corpus.jsonl": {
+        "bytes": 299380,
+        "git_blob_sha1": "741183f48f3653822dc6854606f74629faffb95e",
+        "sha256": "f20eb33a7b58b95253ac2897e084dbe98b1695d16c7e49f26cf8908d3c46727f"
+      },
+      "duplicate_clusters.jsonl": {
+        "bytes": 831539,
+        "git_blob_sha1": "3c92ebc224705a10458274c09326ffc7bc32196a",
+        "sha256": "5182126c16aaa46f23cb3c987b0f11c217ac0991a62169b7adab76ba9743dd52"
+      },
+      "endpoint_mapping.jsonl": {
+        "bytes": 102080,
+        "git_blob_sha1": "73c56369db5e92a2ff43a5db87b4bbd1f46cf8b9",
+        "sha256": "a200272544b2fb05f8abb8793588a768835de96c374cc30302795e09398a7d33"
+      },
+      "excluded_source_queries.jsonl": {
+        "bytes": 54351884,
+        "git_blob_sha1": "776cf0292106789b86f825ac68f7d02ed8b710d2",
+        "sha256": "cd6ad57ee122a04297334e52048559c58ac3a8e7327ea6cbd319bcdcefeb7087"
+      },
+      "queries.jsonl": {
+        "bytes": 2711943,
+        "git_blob_sha1": "e53b3066166cc812ac8d58ec688486bd5939f654",
+        "sha256": "1a476e9703a10a035bbf2e9f6d6876ebcae51957d6167aac5f6be8d46fd40bed"
+      }
+    },
+    "overlaps": {
+      "near_duplicate_cluster_split_overlap": 0,
+      "query_id_split_overlap": 0,
+      "source_train_target_test_endpoint_overlap": 318,
+      "target_test_queries_with_seen_train_combination": 43
+    },
+    "protocol": "toolbench_to_toollens",
+    "source_data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "status": "complete",
+    "target_data_sha256": {
+      "corpus.jsonl": "5ac1560cf5a580fff263bea96182767efb2c4a44fade16fb1f5d4735d0447d62",
+      "queries.jsonl": "1a69ae9d8d583238c1a7f8e1c746869bedf97006b9afedc23432cfddb9d78e37"
+    },
+    "target_history_coverage": {
+      "cold_catalog_endpoints": 144,
+      "cold_test_positive_labels": 1956,
+      "cold_unique_test_endpoints": 144,
+      "query_labels": {
+        "cold": 229,
+        "mixed": 1056,
+        "warm": 592
+      },
+      "warm_catalog_endpoints": 320,
+      "warm_test_positive_labels": 3031,
+      "warm_unique_test_endpoints": 318
+    }
+  },
+  "val_queries": 198,
+  "winning_two_tower_mode": "BPR/semantic"
+}

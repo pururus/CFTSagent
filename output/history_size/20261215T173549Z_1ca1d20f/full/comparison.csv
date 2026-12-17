@@ -1,0 +1,193 @@
+metric,k,model,dataset,1%,5%,20%,100%
+FullCoverage,3,BGE,ToolBench-G3,5.81,5.81,5.81,5.81
+FullCoverage,3,BGE,ToolLens,7.73,7.73,7.73,7.73
+FullCoverage,3,Family CF,ToolBench-G3,2.95,4.76,5.52,4.67
+FullCoverage,3,Family CF,ToolLens,0.8,3.46,10.71,19.18
+FullCoverage,3,Projected BGE,ToolBench-G3,1.81,4.0,6.99,8.84
+FullCoverage,3,Projected BGE,ToolLens,3.2,5.27,9.96,15.45
+FullCoverage,3,Projected BGE + Family CF,ToolBench-G3,4.34,4.88,6.27,5.43
+FullCoverage,3,Projected BGE + Family CF,ToolLens,3.84,10.23,13.85,25.73
+FullCoverage,3,Projected BGE + Projected CF,ToolBench-G3,5.56,7.07,13.47,16.63
+FullCoverage,3,Projected BGE + Projected CF,ToolLens,0.75,2.61,11.88,19.29
+FullCoverage,3,Projected BGE + Query-KNN CF,ToolBench-G3,5.01,7.07,9.94,11.24
+FullCoverage,3,Projected BGE + Query-KNN CF,ToolLens,5.43,13.85,36.17,60.26
+FullCoverage,3,Projected CF,ToolBench-G3,2.61,4.67,9.43,12.67
+FullCoverage,3,Projected CF,ToolLens,0.59,2.02,10.44,18.01
+FullCoverage,3,Query-KNN CF,ToolBench-G3,3.07,6.74,8.46,10.74
+FullCoverage,3,Query-KNN CF,ToolLens,2.18,11.03,35.32,59.24
+FullCoverage,5,BGE,ToolBench-G3,11.66,11.66,11.66,11.66
+FullCoverage,5,BGE,ToolLens,11.19,11.19,11.19,11.19
+FullCoverage,5,Family CF,ToolBench-G3,5.89,10.19,12.04,11.33
+FullCoverage,5,Family CF,ToolLens,1.28,7.46,20.14,42.94
+FullCoverage,5,Projected BGE,ToolBench-G3,4.42,9.47,15.41,19.58
+FullCoverage,5,Projected BGE,ToolLens,5.11,10.66,20.99,31.7
+FullCoverage,5,Projected BGE + Family CF,ToolBench-G3,9.22,11.66,13.73,13.43
+FullCoverage,5,Projected BGE + Family CF,ToolLens,6.45,20.3,27.6,51.25
+FullCoverage,5,Projected BGE + Projected CF,ToolBench-G3,9.64,15.54,26.06,31.41
+FullCoverage,5,Projected BGE + Projected CF,ToolLens,1.39,7.35,24.61,44.38
+FullCoverage,5,Projected BGE + Query-KNN CF,ToolBench-G3,10.82,17.14,21.89,24.38
+FullCoverage,5,Projected BGE + Query-KNN CF,ToolLens,11.13,26.37,57.38,79.81
+FullCoverage,5,Projected CF,ToolBench-G3,3.92,10.53,18.61,23.07
+FullCoverage,5,Projected CF,ToolLens,0.91,5.17,22.48,41.88
+FullCoverage,5,Query-KNN CF,ToolBench-G3,6.11,14.65,20.17,23.75
+FullCoverage,5,Query-KNN CF,ToolLens,4.16,20.03,55.14,78.53
+FullCoverage,10,BGE,ToolBench-G3,22.48,22.48,22.48,22.48
+FullCoverage,10,BGE,ToolLens,17.47,17.47,17.47,17.47
+FullCoverage,10,Family CF,ToolBench-G3,11.83,20.8,25.31,26.78
+FullCoverage,10,Family CF,ToolLens,2.61,14.6,37.03,69.37
+FullCoverage,10,Projected BGE,ToolBench-G3,11.41,20.46,32.59,42.65
+FullCoverage,10,Projected BGE,ToolLens,11.61,23.07,39.1,60.1
+FullCoverage,10,Projected BGE + Family CF,ToolBench-G3,17.6,24.25,28.59,30.02
+FullCoverage,10,Projected BGE + Family CF,ToolLens,13.59,34.79,48.43,77.89
+FullCoverage,10,Projected BGE + Projected CF,ToolBench-G3,17.14,30.57,44.51,52.72
+FullCoverage,10,Projected BGE + Projected CF,ToolLens,2.56,15.61,51.41,73.68
+FullCoverage,10,Projected BGE + Query-KNN CF,ToolBench-G3,20.17,29.98,39.28,46.57
+FullCoverage,10,Projected BGE + Query-KNN CF,ToolLens,19.61,42.73,75.17,88.39
+FullCoverage,10,Projected CF,ToolBench-G3,5.89,20.67,32.38,37.22
+FullCoverage,10,Projected CF,ToolLens,1.65,11.29,47.36,71.07
+FullCoverage,10,Query-KNN CF,ToolBench-G3,9.05,24.55,36.21,45.35
+FullCoverage,10,Query-KNN CF,ToolLens,8.52,31.86,71.66,86.84
+FullCoverage,20,BGE,ToolBench-G3,36.08,36.08,36.08,36.08
+FullCoverage,20,BGE,ToolLens,26.21,26.21,26.21,26.21
+FullCoverage,20,Family CF,ToolBench-G3,17.56,33.68,42.69,46.15
+FullCoverage,20,Family CF,ToolLens,4.79,22.54,53.28,83.86
+FullCoverage,20,Projected BGE,ToolBench-G3,22.44,36.8,53.05,64.04
+FullCoverage,20,Projected BGE,ToolLens,22.7,42.83,63.88,81.89
+FullCoverage,20,Projected BGE + Family CF,ToolBench-G3,29.47,39.28,47.07,49.39
+FullCoverage,20,Projected BGE + Family CF,ToolLens,24.03,51.25,66.49,88.55
+FullCoverage,20,Projected BGE + Projected CF,ToolBench-G3,28.42,47.16,62.36,70.86
+FullCoverage,20,Projected BGE + Projected CF,ToolLens,4.21,29.3,75.07,90.46
+FullCoverage,20,Projected BGE + Query-KNN CF,ToolBench-G3,31.87,44.38,56.55,65.14
+FullCoverage,20,Projected BGE + Query-KNN CF,ToolLens,31.49,57.91,84.92,93.02
+FullCoverage,20,Projected CF,ToolBench-G3,9.14,31.83,46.82,49.68
+FullCoverage,20,Projected CF,ToolLens,2.61,22.11,71.92,89.24
+FullCoverage,20,Query-KNN CF,ToolBench-G3,13.14,34.11,51.54,63.41
+FullCoverage,20,Query-KNN CF,ToolLens,13.69,41.93,81.35,91.37
+NDCG,3,BGE,ToolBench-G3,37.19,37.19,37.19,37.19
+NDCG,3,BGE,ToolLens,29.45,29.45,29.45,29.45
+NDCG,3,Family CF,ToolBench-G3,19.75,27.83,29.27,30.25
+NDCG,3,Family CF,ToolLens,16.26,36.39,52.75,63.65
+NDCG,3,Projected BGE,ToolBench-G3,20.62,28.74,36.99,43.37
+NDCG,3,Projected BGE,ToolLens,19.51,32.95,45.01,54.76
+NDCG,3,Projected BGE + Family CF,ToolBench-G3,24.33,30.03,31.89,32.39
+NDCG,3,Projected BGE + Family CF,ToolLens,25.8,46.68,56.12,67.7
+NDCG,3,Projected BGE + Projected CF,ToolBench-G3,28.22,37.62,47.94,52.76
+NDCG,3,Projected BGE + Projected CF,ToolLens,24.84,37.07,48.84,59.35
+NDCG,3,Projected BGE + Query-KNN CF,ToolBench-G3,28.96,36.35,42.63,44.22
+NDCG,3,Projected BGE + Query-KNN CF,ToolLens,35.34,49.78,70.59,82.42
+NDCG,3,Projected CF,ToolBench-G3,16.97,29.25,40.42,46.23
+NDCG,3,Projected CF,ToolLens,21.79,34.78,47.05,57.71
+NDCG,3,Query-KNN CF,ToolBench-G3,21.26,34.48,40.78,43.13
+NDCG,3,Query-KNN CF,ToolLens,28.99,46.37,69.81,81.86
+NDCG,5,BGE,ToolBench-G3,40.42,40.42,40.42,40.42
+NDCG,5,BGE,ToolLens,33.1,33.1,33.1,33.1
+NDCG,5,Family CF,ToolBench-G3,22.61,31.86,33.87,34.86
+NDCG,5,Family CF,ToolLens,18.19,40.25,57.96,70.93
+NDCG,5,Projected BGE,ToolBench-G3,23.81,33.06,42.16,48.98
+NDCG,5,Projected BGE,ToolLens,23.32,37.86,51.77,62.14
+NDCG,5,Projected BGE + Family CF,ToolBench-G3,28.04,34.64,36.87,37.32
+NDCG,5,Projected BGE + Family CF,ToolLens,29.77,51.83,62.37,74.79
+NDCG,5,Projected BGE + Projected CF,ToolBench-G3,31.49,42.71,52.88,57.9
+NDCG,5,Projected BGE + Projected CF,ToolLens,27.8,41.32,56.15,68.59
+NDCG,5,Projected BGE + Query-KNN CF,ToolBench-G3,32.79,41.35,47.72,49.94
+NDCG,5,Projected BGE + Query-KNN CF,ToolLens,39.89,55.07,76.78,87.26
+NDCG,5,Projected CF,ToolBench-G3,18.45,32.92,44.34,50.29
+NDCG,5,Projected CF,ToolLens,24.6,38.63,54.26,66.88
+NDCG,5,Query-KNN CF,ToolBench-G3,23.52,38.28,45.68,48.92
+NDCG,5,Query-KNN CF,ToolLens,32.18,51.1,75.49,86.54
+NDCG,10,BGE,ToolBench-G3,44.94,44.94,44.94,44.94
+NDCG,10,BGE,ToolLens,37.2,37.2,37.2,37.2
+NDCG,10,Family CF,ToolBench-G3,26.82,37.39,40.32,41.53
+NDCG,10,Family CF,ToolLens,20.71,43.57,62.42,76.11
+NDCG,10,Projected BGE,ToolBench-G3,28.37,39.16,48.78,56.33
+NDCG,10,Projected BGE,ToolLens,29.01,44.43,58.32,69.37
+NDCG,10,Projected BGE + Family CF,ToolBench-G3,33.37,40.84,43.34,44.21
+NDCG,10,Projected BGE + Family CF,ToolLens,34.92,56.77,67.49,80.0
+NDCG,10,Projected BGE + Projected CF,ToolBench-G3,36.06,48.55,58.85,64.37
+NDCG,10,Projected BGE + Projected CF,ToolLens,29.88,45.61,63.44,75.1
+NDCG,10,Projected BGE + Query-KNN CF,ToolBench-G3,38.06,46.72,53.62,56.77
+NDCG,10,Projected BGE + Query-KNN CF,ToolLens,44.04,59.98,80.54,89.19
+NDCG,10,Projected CF,ToolBench-G3,20.56,37.95,49.32,54.99
+NDCG,10,Projected CF,ToolLens,26.38,42.47,61.29,73.59
+NDCG,10,Query-KNN CF,ToolBench-G3,26.24,42.55,51.4,55.64
+NDCG,10,Query-KNN CF,ToolLens,35.16,54.8,79.14,88.33
+NDCG,20,BGE,ToolBench-G3,48.73,48.73,48.73,48.73
+NDCG,20,BGE,ToolLens,40.9,40.9,40.9,40.9
+NDCG,20,Family CF,ToolBench-G3,29.74,41.54,44.95,46.46
+NDCG,20,Family CF,ToolLens,22.84,46.02,65.49,78.29
+NDCG,20,Projected BGE,ToolBench-G3,32.7,43.83,53.74,60.91
+NDCG,20,Projected BGE,ToolLens,33.73,49.38,62.79,72.79
+NDCG,20,Projected BGE + Family CF,ToolBench-G3,37.63,45.37,48.12,49.02
+NDCG,20,Projected BGE + Family CF,ToolLens,38.95,60.42,70.49,81.68
+NDCG,20,Projected BGE + Projected CF,ToolBench-G3,39.75,52.76,62.73,67.96
+NDCG,20,Projected BGE + Projected CF,ToolLens,31.75,49.56,67.34,77.58
+NDCG,20,Projected BGE + Query-KNN CF,ToolBench-G3,41.6,50.65,57.66,60.87
+NDCG,20,Projected BGE + Query-KNN CF,ToolLens,47.51,63.4,82.2,90.05
+NDCG,20,Projected CF,ToolBench-G3,22.62,41.46,53.03,57.97
+NDCG,20,Projected CF,ToolLens,28.09,46.08,65.46,76.35
+NDCG,20,Query-KNN CF,ToolBench-G3,28.49,45.45,55.1,59.74
+NDCG,20,Query-KNN CF,ToolLens,37.48,57.16,80.69,89.21
+Recall,3,BGE,ToolBench-G3,33.87,33.87,33.87,33.87
+Recall,3,BGE,ToolLens,27.97,27.97,27.97,27.97
+Recall,3,Family CF,ToolBench-G3,18.67,25.8,27.71,28.36
+Recall,3,Family CF,ToolLens,14.43,32.59,48.86,60.24
+Recall,3,Projected BGE,ToolBench-G3,19.48,26.82,34.9,40.21
+Recall,3,Projected BGE,ToolLens,19.22,31.19,43.46,52.22
+Recall,3,Projected BGE + Family CF,ToolBench-G3,23.22,27.56,30.14,30.38
+Recall,3,Projected BGE + Family CF,ToolLens,24.53,43.17,52.24,64.49
+Recall,3,Projected BGE + Projected CF,ToolBench-G3,26.74,34.87,44.82,49.16
+Recall,3,Projected BGE + Projected CF,ToolLens,24.34,33.96,47.75,57.37
+Recall,3,Projected BGE + Query-KNN CF,ToolBench-G3,27.39,33.48,39.32,41.23
+Recall,3,Projected BGE + Query-KNN CF,ToolLens,32.95,46.48,67.18,80.11
+Recall,3,Projected CF,ToolBench-G3,15.28,26.99,36.95,42.06
+Recall,3,Projected CF,ToolLens,21.16,31.54,46.12,55.7
+Recall,3,Query-KNN CF,ToolBench-G3,19.54,31.55,37.53,40.18
+Recall,3,Query-KNN CF,ToolLens,25.84,42.78,66.42,79.67
+Recall,5,BGE,ToolBench-G3,41.21,41.21,41.21,41.21
+Recall,5,BGE,ToolLens,34.78,34.78,34.78,34.78
+Recall,5,Family CF,ToolBench-G3,24.73,34.27,37.29,38.08
+Recall,5,Family CF,ToolLens,17.89,39.34,58.07,73.09
+Recall,5,Projected BGE,ToolBench-G3,26.26,35.88,45.78,52.07
+Recall,5,Projected BGE,ToolLens,26.14,40.13,55.61,65.5
+Recall,5,Projected BGE + Family CF,ToolBench-G3,31.02,37.19,40.54,40.79
+Recall,5,Projected BGE + Family CF,ToolLens,31.67,52.36,63.35,76.83
+Recall,5,Projected BGE + Projected CF,ToolBench-G3,34.0,45.8,55.77,60.67
+Recall,5,Projected BGE + Projected CF,ToolLens,29.46,41.56,60.95,73.84
+Recall,5,Projected BGE + Query-KNN CF,ToolBench-G3,35.72,44.33,50.4,53.43
+Recall,5,Projected BGE + Query-KNN CF,ToolLens,41.2,55.9,78.16,88.49
+Recall,5,Projected CF,ToolBench-G3,18.68,34.99,45.85,51.46
+Recall,5,Projected CF,ToolLens,26.11,38.44,59.08,72.1
+Recall,5,Query-KNN CF,ToolBench-G3,24.58,40.15,48.28,52.49
+Recall,5,Query-KNN CF,ToolLens,31.43,51.21,76.44,87.79
+Recall,10,BGE,ToolBench-G3,51.58,51.58,51.58,51.58
+Recall,10,BGE,ToolLens,44.39,44.39,44.39,44.39
+Recall,10,Family CF,ToolBench-G3,34.34,46.87,51.92,53.33
+Recall,10,Family CF,ToolLens,23.69,46.95,68.16,84.56
+Recall,10,Projected BGE,ToolBench-G3,36.77,49.81,60.75,68.86
+Recall,10,Projected BGE,ToolLens,39.16,55.41,70.39,81.99
+Recall,10,Projected BGE + Family CF,ToolBench-G3,43.18,51.32,55.35,56.51
+Recall,10,Projected BGE + Family CF,ToolLens,43.48,63.87,74.92,88.49
+Recall,10,Projected BGE + Projected CF,ToolBench-G3,44.43,59.14,69.24,75.3
+Recall,10,Projected BGE + Projected CF,ToolLens,34.09,51.49,77.59,88.63
+Recall,10,Projected BGE + Query-KNN CF,ToolBench-G3,47.79,56.48,63.77,68.89
+Recall,10,Projected BGE + Query-KNN CF,ToolLens,50.75,67.25,86.61,92.92
+Recall,10,Projected CF,ToolBench-G3,23.57,46.49,57.21,62.09
+Recall,10,Projected CF,ToolLens,30.12,47.14,75.22,87.29
+Recall,10,Query-KNN CF,ToolBench-G3,30.75,49.78,61.25,67.69
+Recall,10,Query-KNN CF,ToolLens,38.15,59.79,84.59,91.78
+Recall,20,BGE,ToolBench-G3,62.61,62.61,62.61,62.61
+Recall,20,BGE,ToolLens,55.15,55.15,55.15,55.15
+Recall,20,Family CF,ToolBench-G3,42.85,58.96,65.4,67.6
+Recall,20,Family CF,ToolLens,29.91,54.13,77.1,90.91
+Recall,20,Projected BGE,ToolBench-G3,49.52,63.41,75.16,82.04
+Recall,20,Projected BGE,ToolLens,53.07,69.95,83.48,91.94
+Recall,20,Projected BGE + Family CF,ToolBench-G3,55.64,64.38,69.27,70.48
+Recall,20,Projected BGE + Family CF,ToolLens,55.34,74.79,83.79,93.4
+Recall,20,Projected BGE + Projected CF,ToolBench-G3,55.3,71.31,80.39,85.61
+Recall,20,Projected BGE + Projected CF,ToolLens,39.53,63.13,88.92,95.8
+Recall,20,Projected BGE + Query-KNN CF,ToolBench-G3,58.13,67.87,75.42,80.68
+Recall,20,Projected BGE + Query-KNN CF,ToolLens,61.1,77.46,91.45,95.52
+Recall,20,Projected CF,ToolBench-G3,29.61,56.65,68.05,70.78
+Recall,20,Projected CF,ToolLens,35.1,57.79,87.4,95.27
+Recall,20,Query-KNN CF,ToolBench-G3,37.26,58.2,72.03,79.47
+Recall,20,Query-KNN CF,ToolLens,44.91,66.71,89.14,94.4

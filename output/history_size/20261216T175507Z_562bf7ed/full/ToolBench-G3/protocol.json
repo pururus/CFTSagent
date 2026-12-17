@@ -1,0 +1,15 @@
+{
+  "seed": 67,
+  "bootstrap_seed": 68,
+  "device": "cpu",
+  "checkpoint_key": "de7572abec118d05fcbb2b13b82976368c0eebebe565f8b6ea6be4a4c28cab4c",
+  "data_hashes": {
+    "apis.parquet": "0a192af5e09875ade50f11b5a70c732bedd09e1f4950bd3d93870d8877ac63b9",
+    "requests.parquet": "5d533cfcb600a340ba53d271646ceea535b24e8612bfe44a22be1249e2c42381",
+    "interactions.parquet": "83acf75c7c7cfaa4eba40c89ef06f97ff5e36f39affc2f8283c099c79464721d"
+  },
+  "history_order": "de4fb4d471694c196aec50769294952244bc8db5c79ad6aea4228b8227484452",
+  "source": "ToolBench-G3",
+  "api_format": "full",
+  "archive": "12dfcfcd1e55952b32da159f957d788527420421"
+}

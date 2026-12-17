@@ -1,0 +1,28 @@
+{
+  "api_format": "4_fields_with_schema",
+  "bootstrap_seed": 68,
+  "encoder_name": "bge-base",
+  "frozen_bge_hybrid": {
+    "alpha": 0.0,
+    "m": 20
+  },
+  "frozen_cf_m": 20,
+  "frozen_cooc_betas": {
+    "BGE + Cooc": 0.5,
+    "BGE + Direct Query-kNN CF + Cooc": 0.0,
+    "Direct Query-kNN CF + Cooc": 0.0,
+    "Two-Tower + Cooc": 0.5,
+    "Two-Tower + Direct Query-kNN CF + Cooc": 0.1
+  },
+  "frozen_tt_hybrid": {
+    "alpha": 0.1,
+    "m": 20
+  },
+  "intervals": "paired_validation_bootstrap",
+  "memory": "process_peak_rss_bytes",
+  "planned_trials": 110,
+  "seed": 67,
+  "source": "ToolLens",
+  "split": "val",
+  "winning_two_tower_mode": "MSE"
+}

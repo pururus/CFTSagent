@@ -1,0 +1,5 @@
+history_fraction,n_train_queries,split,queries,evaluated_queries,excluded_no_positive,catalogue_size,known_candidates,in_catalogue_macro,in_catalogue_micro,in_train_history_macro,in_train_history_micro
+0.01,151,test,1877,1877,0,464,192,1.0,1.0,0.675546084176878,0.7055288461538461
+0.05,751,test,1877,1877,0,464,402,1.0,1.0,0.9399751376309714,0.9471153846153846
+0.2,3004,test,1877,1877,0,464,464,1.0,1.0,1.0,1.0
+1.0,15016,test,1877,1877,0,464,464,1.0,1.0,1.0,1.0

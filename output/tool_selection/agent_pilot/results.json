@@ -1,0 +1,982 @@
+{
+  "pilot_complete": true,
+  "tasks": 100,
+  "expected_episodes": 1200,
+  "evaluated_episodes": 1200,
+  "expected_shards": 120,
+  "evaluated_shards": 120,
+  "tasks_sha256": "5291c7fb29f27ef63f2e153afcea6fba2187524228d8a3296e0c0d66e1ff76c6",
+  "candidates_sha256": "cf3a18a2068b7e3a159eb13c24c9e8817049d7455e0d2f3cae313de1ee73c35a",
+  "source_sha256": "12638afb898ea9bd06b2c2ab895c66eae3ae3d1eae33631f3c34ae769b8ef652",
+  "conditions": {
+    "oracle@3": {
+      "episodes": 100,
+      "fac_successes": 30,
+      "fac_success_rate": 0.3,
+      "ci95": [
+        0.21,
+        0.4
+      ],
+      "totals": {
+        "calls": 249,
+        "agent_prompt_tokens": 256500,
+        "agent_completion_tokens": 37134,
+        "simulator_prompt_tokens": 206803,
+        "simulator_completion_tokens": 88717,
+        "judge_prompt_tokens": 144493,
+        "judge_completion_tokens": 7895
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.2597402597402597
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.43478260869565216
+        }
+      },
+      "oracle_over_k": 15,
+      "context_limit_episodes": 2,
+      "retrieval_means": {
+        "Recall": 0.9610000002384186,
+        "NDCG": 1.0,
+        "FullCoverage": 0.85
+      },
+      "spearman_with_fac": {
+        "Recall": 0.023814557003493896,
+        "NDCG": null,
+        "FullCoverage": 0.030556616567607043
+      }
+    },
+    "oracle@5": {
+      "episodes": 100,
+      "fac_successes": 33,
+      "fac_success_rate": 0.33,
+      "ci95": [
+        0.24,
+        0.42024999999999973
+      ],
+      "totals": {
+        "calls": 254,
+        "agent_prompt_tokens": 342601,
+        "agent_completion_tokens": 36915,
+        "simulator_prompt_tokens": 209555,
+        "simulator_completion_tokens": 96318,
+        "judge_prompt_tokens": 142898,
+        "judge_completion_tokens": 7823
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.3116883116883117
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.391304347826087
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 3,
+      "retrieval_means": {
+        "Recall": 1.0,
+        "NDCG": 1.0,
+        "FullCoverage": 1.0
+      },
+      "spearman_with_fac": {
+        "Recall": null,
+        "NDCG": null,
+        "FullCoverage": null
+      }
+    },
+    "oracle@10": {
+      "episodes": 100,
+      "fac_successes": 42,
+      "fac_success_rate": 0.42,
+      "ci95": [
+        0.33,
+        0.51
+      ],
+      "totals": {
+        "calls": 325,
+        "agent_prompt_tokens": 637745,
+        "agent_completion_tokens": 43418,
+        "simulator_prompt_tokens": 269115,
+        "simulator_completion_tokens": 122416,
+        "judge_prompt_tokens": 143109,
+        "judge_completion_tokens": 7610
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.36363636363636365
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.6086956521739131
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 3,
+      "retrieval_means": {
+        "Recall": 1.0,
+        "NDCG": 1.0,
+        "FullCoverage": 1.0
+      },
+      "spearman_with_fac": {
+        "Recall": null,
+        "NDCG": null,
+        "FullCoverage": null
+      }
+    },
+    "oracle@20": {
+      "episodes": 100,
+      "fac_successes": 41,
+      "fac_success_rate": 0.41,
+      "ci95": [
+        0.32,
+        0.51
+      ],
+      "totals": {
+        "calls": 351,
+        "agent_prompt_tokens": 1078686,
+        "agent_completion_tokens": 43850,
+        "simulator_prompt_tokens": 287693,
+        "simulator_completion_tokens": 120120,
+        "judge_prompt_tokens": 138502,
+        "judge_completion_tokens": 7533
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.36363636363636365
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.5652173913043478
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 7,
+      "retrieval_means": {
+        "Recall": 1.0,
+        "NDCG": 1.0,
+        "FullCoverage": 1.0
+      },
+      "spearman_with_fac": {
+        "Recall": null,
+        "NDCG": null,
+        "FullCoverage": null
+      }
+    },
+    "semantic@3": {
+      "episodes": 100,
+      "fac_successes": 16,
+      "fac_success_rate": 0.16,
+      "ci95": [
+        0.09,
+        0.24
+      ],
+      "totals": {
+        "calls": 129,
+        "agent_prompt_tokens": 165034,
+        "agent_completion_tokens": 25220,
+        "simulator_prompt_tokens": 98611,
+        "simulator_completion_tokens": 46189,
+        "judge_prompt_tokens": 140698,
+        "judge_completion_tokens": 7576
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.12987012987012986
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.2608695652173913
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 0,
+      "retrieval_means": {
+        "Recall": 0.2845000030100346,
+        "NDCG": 0.2999960272014141,
+        "FullCoverage": 0.05
+      },
+      "spearman_with_fac": {
+        "Recall": 0.23997865244857497,
+        "NDCG": 0.28191782071497623,
+        "FullCoverage": 0.40050093945740706
+      }
+    },
+    "semantic@5": {
+      "episodes": 100,
+      "fac_successes": 18,
+      "fac_success_rate": 0.18,
+      "ci95": [
+        0.11,
+        0.26
+      ],
+      "totals": {
+        "calls": 160,
+        "agent_prompt_tokens": 254064,
+        "agent_completion_tokens": 28348,
+        "simulator_prompt_tokens": 122928,
+        "simulator_completion_tokens": 59199,
+        "judge_prompt_tokens": 142658,
+        "judge_completion_tokens": 7647
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.16883116883116883
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.21739130434782608
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 0,
+      "retrieval_means": {
+        "Recall": 0.3248333367705345,
+        "NDCG": 0.31905251190066336,
+        "FullCoverage": 0.09
+      },
+      "spearman_with_fac": {
+        "Recall": 0.23728493098884473,
+        "NDCG": 0.27129092529936893,
+        "FullCoverage": 0.4893247084840283
+      }
+    },
+    "semantic@10": {
+      "episodes": 100,
+      "fac_successes": 24,
+      "fac_success_rate": 0.24,
+      "ci95": [
+        0.16,
+        0.32
+      ],
+      "totals": {
+        "calls": 228,
+        "agent_prompt_tokens": 578054,
+        "agent_completion_tokens": 33777,
+        "simulator_prompt_tokens": 177341,
+        "simulator_completion_tokens": 95575,
+        "judge_prompt_tokens": 143275,
+        "judge_completion_tokens": 7824
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.22077922077922077
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.30434782608695654
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 1,
+      "retrieval_means": {
+        "Recall": 0.39650000363588334,
+        "NDCG": 0.35112184010446074,
+        "FullCoverage": 0.13
+      },
+      "spearman_with_fac": {
+        "Recall": 0.15784357570658197,
+        "NDCG": 0.19086588714485594,
+        "FullCoverage": 0.20051587802242427
+      }
+    },
+    "semantic@20": {
+      "episodes": 100,
+      "fac_successes": 26,
+      "fac_success_rate": 0.26,
+      "ci95": [
+        0.18,
+        0.35
+      ],
+      "totals": {
+        "calls": 306,
+        "agent_prompt_tokens": 1122748,
+        "agent_completion_tokens": 38774,
+        "simulator_prompt_tokens": 243444,
+        "simulator_completion_tokens": 138384,
+        "judge_prompt_tokens": 138939,
+        "judge_completion_tokens": 7524
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.24675324675324675
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.30434782608695654
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 5,
+      "retrieval_means": {
+        "Recall": 0.44316667020320893,
+        "NDCG": 0.3668273139744997,
+        "FullCoverage": 0.18
+      },
+      "spearman_with_fac": {
+        "Recall": 0.191921172291774,
+        "NDCG": 0.27015729769108826,
+        "FullCoverage": 0.2563527816185693
+      }
+    },
+    "hybrid@3": {
+      "episodes": 100,
+      "fac_successes": 26,
+      "fac_success_rate": 0.26,
+      "ci95": [
+        0.18,
+        0.35
+      ],
+      "totals": {
+        "calls": 182,
+        "agent_prompt_tokens": 193802,
+        "agent_completion_tokens": 29569,
+        "simulator_prompt_tokens": 153155,
+        "simulator_completion_tokens": 67387,
+        "judge_prompt_tokens": 139693,
+        "judge_completion_tokens": 7549
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.23376623376623376
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.34782608695652173
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 2,
+      "retrieval_means": {
+        "Recall": 0.5910000029206276,
+        "NDCG": 0.6250592820346356,
+        "FullCoverage": 0.34
+      },
+      "spearman_with_fac": {
+        "Recall": 0.15329985891750786,
+        "NDCG": 0.12480393498042884,
+        "FullCoverage": 0.2002070518545123
+      }
+    },
+    "hybrid@5": {
+      "episodes": 100,
+      "fac_successes": 30,
+      "fac_success_rate": 0.3,
+      "ci95": [
+        0.21,
+        0.4
+      ],
+      "totals": {
+        "calls": 237,
+        "agent_prompt_tokens": 337603,
+        "agent_completion_tokens": 36256,
+        "simulator_prompt_tokens": 204008,
+        "simulator_completion_tokens": 77182,
+        "judge_prompt_tokens": 143627,
+        "judge_completion_tokens": 7671
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.2727272727272727
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.391304347826087
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 2,
+      "retrieval_means": {
+        "Recall": 0.6788333356380463,
+        "NDCG": 0.6601557552814483,
+        "FullCoverage": 0.5
+      },
+      "spearman_with_fac": {
+        "Recall": 0.1766061563501185,
+        "NDCG": 0.19491277311359267,
+        "FullCoverage": 0.13093073414159542
+      }
+    },
+    "hybrid@10": {
+      "episodes": 100,
+      "fac_successes": 34,
+      "fac_success_rate": 0.34,
+      "ci95": [
+        0.25,
+        0.43
+      ],
+      "totals": {
+        "calls": 288,
+        "agent_prompt_tokens": 595396,
+        "agent_completion_tokens": 37992,
+        "simulator_prompt_tokens": 240981,
+        "simulator_completion_tokens": 99762,
+        "judge_prompt_tokens": 143659,
+        "judge_completion_tokens": 7762
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.2987012987012987
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.4782608695652174
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 1,
+      "retrieval_means": {
+        "Recall": 0.7433333352208138,
+        "NDCG": 0.6879521290957927,
+        "FullCoverage": 0.61
+      },
+      "spearman_with_fac": {
+        "Recall": 0.040868734177931826,
+        "NDCG": 0.07907425672821922,
+        "FullCoverage": 0.05453331489890511
+      }
+    },
+    "hybrid@20": {
+      "episodes": 100,
+      "fac_successes": 38,
+      "fac_success_rate": 0.38,
+      "ci95": [
+        0.29,
+        0.48
+      ],
+      "totals": {
+        "calls": 352,
+        "agent_prompt_tokens": 1197588,
+        "agent_completion_tokens": 43391,
+        "simulator_prompt_tokens": 293983,
+        "simulator_completion_tokens": 122264,
+        "judge_prompt_tokens": 143469,
+        "judge_completion_tokens": 7788
+      },
+      "strata": {
+        "False": {
+          "tasks": 77,
+          "fac_success": 0.35064935064935066
+        },
+        "True": {
+          "tasks": 23,
+          "fac_success": 0.4782608695652174
+        }
+      },
+      "oracle_over_k": 0,
+      "context_limit_episodes": 3,
+      "retrieval_means": {
+        "Recall": 0.763333335518837,
+        "NDCG": 0.6944680190831423,
+        "FullCoverage": 0.63
+      },
+      "spearman_with_fac": {
+        "Recall": 0.06358597171119303,
+        "NDCG": 0.059301274033570224,
+        "FullCoverage": 0.04523213480238726
+      }
+    }
+  },
+  "paired": {
+    "hybrid-semantic@3": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.1,
+          "ci95": [
+            0.03,
+            0.17
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.53,
+          "ci95": [
+            0.24,
+            0.82
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 331.17,
+          "ci95": [
+            -34.5115,
+            743.4517499999998
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 757.42,
+          "ci95": [
+            348.60725,
+            1185.775
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-semantic@3": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.14,
+          "ci95": [
+            0.05,
+            0.22
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 1.2,
+          "ci95": [
+            0.87,
+            1.51
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 1033.8,
+          "ci95": [
+            466.08475000000004,
+            1785.3862499999998
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 1507.2,
+          "ci95": [
+            1054.35125,
+            1974.375
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-hybrid@3": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.04,
+          "ci95": [
+            -0.03,
+            0.11
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.67,
+          "ci95": [
+            0.39,
+            0.94
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 702.63,
+          "ci95": [
+            184.7185,
+            1280.1464999999998
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 749.78,
+          "ci95": [
+            401.54475,
+            1113.4002500000001
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "hybrid-semantic@5": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.12,
+          "ci95": [
+            0.04,
+            0.2002499999999998
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.77,
+          "ci95": [
+            0.36,
+            1.15
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 914.47,
+          "ci95": [
+            59.61425000000002,
+            1782.8152499999999
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 990.63,
+          "ci95": [
+            445.6125,
+            1529.5304999999998
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-semantic@5": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.15,
+          "ci95": [
+            0.06975000000000002,
+            0.24
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.94,
+          "ci95": [
+            0.56,
+            1.3
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 971.04,
+          "ci95": [
+            217.12875000000003,
+            1846.9662499999997
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 1237.46,
+          "ci95": [
+            718.00925,
+            1797.1194999999998
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-hybrid@5": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.03,
+          "ci95": [
+            -0.05,
+            0.11
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.17,
+          "ci95": [
+            -0.1,
+            0.47
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 56.57,
+          "ci95": [
+            -782.8932500000001,
+            959.4559999999989
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 246.83,
+          "ci95": [
+            -51.71675,
+            591.5474999999998
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "hybrid-semantic@10": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.1,
+          "ci95": [
+            0.0,
+            0.19024999999999978
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.6,
+          "ci95": [
+            0.26,
+            0.9604999999999995
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 215.57,
+          "ci95": [
+            -934.44175,
+            1455.8245
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 678.27,
+          "ci95": [
+            178.48675000000003,
+            1204.4055
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-semantic@10": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.18,
+          "ci95": [
+            0.08,
+            0.26
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.97,
+          "ci95": [
+            0.65,
+            1.33
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 693.32,
+          "ci95": [
+            -374.42575,
+            1823.4029999999993
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 1186.15,
+          "ci95": [
+            673.34325,
+            1766.6215
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-hybrid@10": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.08,
+          "ci95": [
+            -0.01,
+            0.16
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.37,
+          "ci95": [
+            0.07,
+            0.72
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 477.75,
+          "ci95": [
+            -543.53825,
+            1407.6529999999996
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 507.88,
+          "ci95": [
+            50.04450000000002,
+            1056.4299999999998
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "hybrid-semantic@20": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.12,
+          "ci95": [
+            0.03,
+            0.21
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.46,
+          "ci95": [
+            0.12,
+            0.81
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": 794.57,
+          "ci95": [
+            -991.18,
+            2623.6307500000003
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 344.19,
+          "ci95": [
+            -144.63725000000002,
+            924.2797499999999
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-semantic@20": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.15,
+          "ci95": [
+            0.07,
+            0.24
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": 0.45,
+          "ci95": [
+            0.14950000000000002,
+            0.7602499999999998
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": -389.86,
+          "ci95": [
+            -1647.14375,
+            828.8574999999995
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": 259.85,
+          "ci95": [
+            -205.40275,
+            710.5142499999998
+          ],
+          "resamples": 1000
+        }
+      }
+    },
+    "oracle-hybrid@20": {
+      "tasks": 100,
+      "capacity_excluded": 0,
+      "metrics": {
+        "fac_success": {
+          "difference": 0.03,
+          "ci95": [
+            -0.06,
+            0.11
+          ],
+          "resamples": 1000
+        },
+        "calls": {
+          "difference": -0.01,
+          "ci95": [
+            -0.26,
+            0.25
+          ],
+          "resamples": 1000
+        },
+        "agent_tokens": {
+          "difference": -1184.43,
+          "ci95": [
+            -2476.6165,
+            103.19049999999986
+          ],
+          "resamples": 1000
+        },
+        "simulator_tokens": {
+          "difference": -84.34,
+          "ci95": [
+            -522.485,
+            385.0854999999999
+          ],
+          "resamples": 1000
+        }
+      }
+    }
+  },
+  "pooled_non_oracle": {
+    "Recall": {
+      "spearman": 0.2185261066421379,
+      "ci95_task_bootstrap": [
+        0.10383129756430698,
+        0.3261578965863126
+      ],
+      "defined_bootstrap_samples": 1000
+    },
+    "NDCG": {
+      "spearman": 0.22719261840917726,
+      "ci95_task_bootstrap": [
+        0.11756471076337115,
+        0.33416015573500074
+      ],
+      "defined_bootstrap_samples": 1000
+    },
+    "FullCoverage": {
+      "spearman": 0.22508817313220256,
+      "ci95_task_bootstrap": [
+        0.09627730900562387,
+        0.3410731717396238
+      ],
+      "defined_bootstrap_samples": 1000
+    }
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "unit": "task with all eight retrieval conditions",
+    "seed": 42
+  }
+}

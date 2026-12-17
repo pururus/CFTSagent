@@ -1,0 +1,13 @@
+{
+  "api_format": "full",
+  "elapsed_s": 378.8628755477257,
+  "encoder_name": "bge-small",
+  "fractions": [
+    0.01,
+    0.05,
+    0.2,
+    1.0
+  ],
+  "source": "ToolBench G3",
+  "status": "completed"
+}

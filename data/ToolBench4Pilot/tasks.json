@@ -1,0 +1,1976 @@
+{
+  "protocol": {
+    "requested_count": 100,
+    "actual_count": 100,
+    "sampling": "all distinct upstream-certified G2/G3 frozen-test tasks, seed42 fill from remaining frozen-test G2/G3; seed42 final shuffle",
+    "amendment": "Only 23 upstream-certified tasks intersect frozen retrieval test; preserve 100 tasks without train/validation leakage. Others are solvability-unverified, NOT certified solvable. All tasks remain in denominator; no answer-dependent filtering.",
+    "known_solvable_membership": {
+      "train": 239,
+      "validation": 29,
+      "test": 23
+    },
+    "selected_strata": {
+      "G2:known_solvable=False": 62,
+      "G2:known_solvable=True": 17,
+      "G3:known_solvable=False": 15,
+      "G3:known_solvable=True": 6
+    },
+    "methods": [
+      "oracle",
+      "semantic",
+      "hybrid"
+    ],
+    "k": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "limits": {
+      "seed": 42,
+      "temperature": 0,
+      "max_calls": 6,
+      "agent_output_tokens_per_turn": 512,
+      "agent_output_tokens_total": 4096,
+      "context_tokens": 8192,
+      "observation_truncation": "none; overflow is an explicit failed task",
+      "simulator_output_tokens": 2048,
+      "judge_output_tokens": 512
+    },
+    "oracle": "full-gold positive control, sorted gold IDs plus semantic padding to K; when gold>K expose every gold endpoint and flag oracle_over_k. Oracle is not an equal-budget retrieval baseline.",
+    "metrics": "FAC success for all100; calls/tokens over all tasks, including failures; paired task bootstrap; certified and unverified strata separately",
+    "data_sha256": {
+      "corpus.jsonl": "eb6a5dc002ee8716465a70f917e53a252460196dd97ac0bd0cc8cca6ed03c879",
+      "queries.jsonl": "02e2d3d0bda7fc606501b449e3eac3f5c285f40f01b38f49306ba84a4f8aa443"
+    },
+    "source_revision": "aa4ed9f4737ad98bd706663f01d63623c3427812",
+    "models": {
+      "agent": {
+        "repository": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "simulator": {
+        "repository": "stabletoolbench/MirrorAPI-Cache",
+        "revision": "df8f586d0f8d17bcbbaee11f1e8f9dd178a28c68"
+      },
+      "judge": {
+        "repository": "stabletoolbench/Evaluator",
+        "revision": "228c3bf20640ce6712c978bd9e574ae183fedef7"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "G2:60361",
+      "text": "I want to organize a surprise party for my best friend's birthday. Can you suggest some fun party games and decorations? Also, I need a random word to use as the party theme. Additionally, could you find some news articles about the latest party trends for inspiration? Finally, I would like information about hotels in the area for accommodation options. Thank you!",
+      "relevant": [
+        "0b55a4c8e5ae59f6575502628b3eb7e7a578f279b58c6f7e8337e67be824cb06",
+        "50daa767f705c2da8c68db8abf5b1ae341a012128ef916d379b14684f129c087",
+        "cd9b8158528c22042886e5c923dd84391dc88f35ca2199f5e8405dc26988e4b4",
+        "fe285d735023a1ebc0fd7bdff5067e706ad61598b914faec467f1c1481707622"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:8033",
+      "text": "My company is organizing a charity event and we need to find a suitable venue in Los Angeles. Can you help us by providing a list of available properties along with their details, historical monthly prices for Apple stock for the past 5 years, and also fetch the tokens based on the BSC network?",
+      "relevant": [
+        "7df9dad8afe5a5448455c2042781d44253f6cde948fa8229c3f848c11c1b4425",
+        "bcbd460d5fb2be524771e2cd6f0355b2d1c1ab2326b2719caa2ebbbb2d8a0e66"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:18166",
+      "text": "I'm curious about the public holidays in the state of Minas Gerais. Can you give me the list of holidays for the year 2023? Also, provide me with any historical events that occurred on those holidays.",
+      "relevant": [
+        "7c0ae589b06c3df1d26c3b2fecbcc78da73abaa5adef825ac0817da7c5b1957d",
+        "ca2d1d99e00a2be961e117ee0f8f893054115fbf8d35552a2f20a68455bd1e6c"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:43612",
+      "text": "I'm playing a video game and I want to calculate my KDA (Kill + Assists Death Ratio). I have 10 kills, 5 assists, and 2 deaths. Can you help me calculate my KDA?",
+      "relevant": [
+        "7d34af3f56eb05bab56a24e287fc6b8264f3f9d4310853bdf1c649dd17f59e45",
+        "d45817b0f99ac8d2502165885af1fbf181167395a487193f3adbba1fe906be1a",
+        "ec2fbba761ba378d054cbc28dc621eb23e9e263702900524181eeb0e23c19faf"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:19670",
+      "text": "I'm organizing a cryptocurrency conference and need the latest market cap, 24-hour volume, and supply for Bitcoin. Additionally, provide a random outcome of either heads or tails for a fun activity.",
+      "relevant": [
+        "07ee5cf8be27bd21310ae3f200e738f2f9e27d6e0fb44ec366dc0fe45f59449a",
+        "c18e34d33a8723e96dfce483d9b699f708969fb9a137c5e155018b00960a65e4"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:42232",
+      "text": "I want to create a language learning website and I need a list of available language codes. Can you provide me with a list of language codes supported by the Long Translator API? Also, suggest a language detection API to identify the native language of the website users.",
+      "relevant": [
+        "22c321d39b7cf0251850221adf864d380146d8059560a8acdad0a309afd1a642",
+        "7649df59835ce542cb44192abd5488f63dddf32fdce2e7fcd7814a167b654a7f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:13384",
+      "text": "I'm a freelance writer and I want to enhance the SEO of my personal website. Can you analyze the page speed performance of my website and provide recommendations for optimizing its loading experience? Additionally, generate a QR code image for my website's URL.",
+      "relevant": [
+        "2f237be70e3963f5c4748384de03565b7c4def5f2e4c17e36375a885cdb0ca52",
+        "a8ce977669b29af3d1cddec031b5dc664d33812b3aecf1e1b6313e7e2b3ea66a",
+        "ffa7e35d8d13509782442f2e4b8ae82b833f6f68b1a2432d4a3030378ca1327d"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:22018",
+      "text": "I'm planning a vacation and I need information about car makers. Fetch me the list of car makers along with their logos. Also, provide me with the fleet details of Singapore Airlines.",
+      "relevant": [
+        "91443082ac8dcc51a790369474734e4987ffa0c0ebd7b58094d0a157c3232bbc",
+        "b00d61d08eccf31c354a4d6223b9ca09bc1094a1488ad9c5bce81457a7b758fc"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:72118",
+      "text": "I'm planning a surprise birthday party for my best friend. Can you generate a QR code with the party details? Also, I need to remove any profanity from the party invitation text. Additionally, please check if the invitation text contains any profanity.",
+      "relevant": [
+        "1bd838774ef07b342e2bc189991a523542c32f1dd3133bebb83442ad34f14f27",
+        "967fd583aec5a9ea4cc1519505efbae254096912376226c1dc8c42e95faa45ec",
+        "fa8df788c34e282df458369f5b1a26653e31c728d48de8af67dc7f4a6af08da8"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:48332",
+      "text": "Please retrieve the buy/sell orders placed on the Steam Store for the 'Dreams & Nightmares Case'. Moreover, provide me with the list of all available Pokemons in Pokemon Unite.",
+      "relevant": [
+        "1155cdbabe1d44c84fc81828bf9c43930e981a6173260f5e5e7092b13508fde7",
+        "1a71f35fb94ae4be6907fdd35e915f60da9cd5d30b107ab875474b54ed570510",
+        "949c721dfc1fa6e2f93c464c2589c76ecca242c17979dde29ae4e364b1067671"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:24437",
+      "text": "Please check if the word 'chimpo' is considered vulgar. Also, provide me with the most up-to-date wrestling results.",
+      "relevant": [
+        "0436a261bba7e0682428aa6d79bf752e59176d7ecb523b33b592fa10e8eaa27f",
+        "d3955bd125a8062d2173623a3d210d854d1938a536bac880b3bf747234d1e799"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:52115",
+      "text": "We're planning a company event and we want to incorporate unique baby names into the theme. Retrieve 10 baby name suggestions from the Baby Names API by API-Ninjas. It would also be helpful if you could provide some pet food recommendations for the office pets.",
+      "relevant": [
+        "24c06c0f09713b1ce0a47943848f556309ff50d36517da715ca7740ef34fe6c4",
+        "58e8b2c426524cd9280867e4b56cab0f259d6dd37846c0005edcc7b1ff208c0f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:56168",
+      "text": "I'm helping my sister who is looking for a job as a Python developer. Can you search for Python developer jobs in Helsinki using the Indeed Jobs API - Finland? Also, generate a cover letter template for a Full Stack Web Developer position.",
+      "relevant": [
+        "65fe1508778a50ec55c073a762d5cb52472c58b686fd94a141c0be92eb1cf24c",
+        "bdffe6756f696aebb682e342ecb0af5166c67824b80096aec5b2af286e1c2595"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:20793",
+      "text": "I'm starting a new business and I need to convert 5000 USD to Bitcoin for investment purposes. Can you provide me with the current exchange rate? Additionally, I would like to gather the technical information for Ethereum to analyze its performance.",
+      "relevant": [
+        "08b84937472dbd28a6f31d1df8fb7024bf2256299a4569ccbe6066dfb1bfaf79",
+        "8ff3703c236e625aac0575bc247c24ed7e5ea4d2a34391d5a116967d395f0271"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:17034",
+      "text": "I am planning a beach vacation with my family and need information about the best beach destinations in the world. Can you suggest some top-rated beaches and provide me with image search results of these beaches?",
+      "relevant": [
+        "3d5dad7b5c481a23b5d68acfb83505aa0a4bffd250a14920d2f43a90a9d6c4bd",
+        "8391d999696c62bf5064b464de7a0cb5b95f2268e4b2040506401ef4ed3a2484"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:2",
+      "text": "I'm a food enthusiast and I want to explore different cuisines. Can you suggest some popular cocktails and their recipes that pair well with different types of cuisine? Also, find some interesting news articles about the culinary world. Additionally, provide me with the current threshold securities list for NVIDIA's stock.",
+      "relevant": [
+        "3992bd5bd7e649494d62530744f4729d952bcd4510b28d5708f9d39886155da9",
+        "449bc5d614b1795c87076218eaa50a4af59fb708ebfd63770af25634d860176c",
+        "5a6c65e9ac67dfa9af440695eebb86f653b20a3ccca8b101867fdc5ca684758c",
+        "7a6cbe66bba74363f00dcddea7c2a5095350f08437a89a12afdf2c0e29732322"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:14265",
+      "text": "Can you get me the mythic plus scores for my character Zadorie in the US region on the Stormrage realm using the Raider.IO API? Additionally, fetch the details of the top Diablo 4 influencers and players on page 1 using the Diablo4 Smartable API.",
+      "relevant": [
+        "0eba8d2ab8aa44f6a839fd5051c6de074846389a1d212620595dd45837f843f4",
+        "c0eff4777ae98598e5ef5f5053c45415d5949ccd73489190058fa5fb770fd8bb"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:42110",
+      "text": "I'm planning a multilingual conference for my company and I need a list of all supported languages. Can you provide me with the languages supported by the Translator and Google Translate_v3 APIs? Additionally, I would like to know the available languages for translation in the Translef - translator API.",
+      "relevant": [
+        "4dd8b4c5b9099bec52eb3451bcfb6997982aee5a9fbcfa9ead2debe8db96a8fc",
+        "7d33b3b938c1eeb7b7458011d2c631d7a1b21e7cc7d13c688d08a2b6cecaecc1",
+        "f42811ab1f5fbd5b6405bf0cdcf9f9a192f581b6687d6357664a87fa11109288"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:61075",
+      "text": "I'm a journalist working on an article about boat manufacturing companies. Can you give me information about a specific company based on their MIC? Also, provide me with the latest news related to the boat industry.",
+      "relevant": [
+        "596726301f234f6ee314da048a55230c3c43c9100f3fabcb0654dd46327e3879",
+        "78280d2e6444a4efc9b0861c943c381e54bc1594565c012fd06d2fff6cc01fee"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:4455",
+      "text": "I want to surprise my family with the top 100 cryptocurrencies list. Can you fetch the list using the Crypto Update Live API? Additionally, I would like to validate a card number using the Luhn algorithm.",
+      "relevant": [
+        "26238944461bf5dab622093582672298c46da911275c99f75d117d825d54f56a",
+        "e5e746a2284f6e93300b938af7e6dd4066625102cacb61e59d18954aa0c42bf2"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:21307",
+      "text": "I'm starting a car dealership and I need to gather information about various car makes and models. Can you fetch me a comprehensive list of car makes and models along with their body types? Additionally, provide me with the available exterior colors for these car models.",
+      "relevant": [
+        "0189f991fd702a20f9d148f32af7145a653b42768b4ef54d243bbda8e6efa2f5",
+        "91214cc834df33293a81021770c5d501f51dea44a60942f85bdc8e8c88f873df",
+        "b59aaadb956bd9c83ffa9030e105416560d0e9e60995f30926d6623808a67cc7",
+        "bf287e5e3119836e108b025b23b4411742080e63af1fc91fd39d264d1bd7ccd5"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9345",
+      "text": "I'm searching for inspiration for my next painting. Can you get me the category info for 'art', the channel info for 'Museum of Modern Art', and the comments for the video with ID '567890'? Also, find a website where I can stream or download a video on famous paintings with the ID 'UxxajLWwzqY'.",
+      "relevant": [
+        "6ff458d358ee0b9dcda3b0bcdd892608ea1957cefefe5abfea3e78fa869fb7bc",
+        "8c13a18f1d14a096087c3e953fc3bff33cb583205ae1f296078abb4075d163a7",
+        "9a8991099ebcf639c69054f74284f583d7106bd67861bf9da73108f68ce2bcc2",
+        "9eac7160f1f49568d7134f2ed38850e067c8f3b6c4bb23d95521c14dd43067f4"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:9814",
+      "text": "I'm organizing a spiritual retreat for a group of friends and would like to introduce them to fasting. Can you recommend some fasting centers with serene surroundings and knowledgeable staff? It would be great if you could provide the horoscopes for each friend during the retreat.",
+      "relevant": [
+        "174fd41824f9f8e8af500b510fea5972ba853d4fa6a576c3ee4fa2748aea7caa",
+        "66d52926b2f73e590a874e70c48eb9a6754d4d1edb9ca1468ac0984d6083d5e5",
+        "6f9b96cc11dc5b52b0f58655cb61b237715976ba253645c15060c54806fd73cd"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:19175",
+      "text": "I'm planning a trip to Dubai and I want to make sure I have accurate information about the Makani Numbers for various buildings. Can you provide me with the Makani details and latitude/longitude for the Makani Numbers in the coordinates 25.2048° N, 55.2708° E? Additionally, could you suggest some popular tourist attractions in Dubai?",
+      "relevant": [
+        "1560f8f6f939176b6ca0ddd7c2c39b1b94a75e88be9511b6de4247dbe5d9f530",
+        "8fe04a09f2400b18fdce9ce8f8258ed48ca210d94ee0dfbc49dc71a966129bd7",
+        "cb3d3cd7d8a524f1748723ade886e07796e911dfb4eca0981e7c41b31c02cf31"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6579",
+      "text": "I'm planning a road trip across Mexico and I want to create a playlist with the top songs from Mexican artists. Can you provide me with the Mexico Songs chart information and the top songs of Mexican artists on Shazam? Additionally, give me some basic information about these artists from Soundcloud.",
+      "relevant": [
+        "0aba6fb5f278967ca0f6b821a96f932fd795751db6cba1b2c292b7a586e04e09",
+        "71b1ef94ca608b60895b10680b9a5dc2f5fc438cec41e57d3afeb5311be23e3c",
+        "f3cfa043b8ca00028c3f33a729de94d2488cb5adc47583820a87ac87f22a18b4"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:51400",
+      "text": "As the CEO of my company, I need to arrange transportation for our upcoming business trip. Fetch the available car years, makes, and models using the Car API to find the most suitable vehicles. Additionally, provide live aircraft positioning for a specific ICAO HEX Code to book flights for our team.",
+      "relevant": [
+        "478a1dade64391856e6306cf8eaf3695b116b6e6f816f6c875a8a400006a5c69",
+        "a516728d2594abc7f80ee325f7789687b700005a795934c94c198e4d36081985",
+        "fadae547b7aa767d9e264257da66ac3e336d58b0da5e15e40cd0a99fd47a3bbe"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:41336",
+      "text": "I want to organize a family gathering and I need suggestions for activities and places to visit. Can you provide me with ideas for family-friendly activities and popular tourist spots in my area?",
+      "relevant": [
+        "2e16ff11fcbfc722dafb74e63a40a2fb56771e5c1a8e4ab57fd33f632f9f8b08",
+        "61fa6b234a3d90b89580ae95100d0410b42dd267d689e9968263f04df4b90f91",
+        "678ad01878d6d9bcdbbef73337e2b8942f58fa706c1300add3608aa25d36b33b"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:75392",
+      "text": "I'm a filmmaker working on a documentary about climate change. Can you help me find news articles related to climate change with positive sentiment? I need articles published between January 1, 2023, and May 8, 2023, that mention Superman. Additionally, recommend any movies on climate change that I can reference for my documentary.",
+      "relevant": [
+        "587717f47bcb83a59879bf159157b23a4572628707772f576bc9a4c87ed03a7b",
+        "83e8122765136dfe9790eeb430669969857788a9df2d778cba857e4b3cc4bbc3",
+        "edb3975621c9d8dde347e26f5e966d8067cd6de0014042f8f07e2c7851cf2533",
+        "f18f6ee1cb280c815fd22604ca8a860c6ee3d0a6cbfb69bcef6eb5175d2a03bf"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:15359",
+      "text": "I need to analyze the sentiment of customer feedback for my company's new website design. Can you search tweets containing the website name and provide me with the sentiment scores and overall sentiment for each feedback?",
+      "relevant": [
+        "27fd92f6c4289b1265c746f88d564fb401e93f39243f948601a8dbf54141c38a",
+        "5d4c3b717de8f45f820ad4058a8d51ab7666a0d7475ad4aa55121380575db70a"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:59081",
+      "text": "I'm organizing a company event in a specific location. Please fetch me a list of supported LinkedIn locations. Furthermore, I need to search for the latest data on cryptocurrencies. Provide me with the details for the search term 'bitcoin' from the past month.",
+      "relevant": [
+        "1656ab6d90273c6418bd3e18c7bd8872165d91a47c056041741d551916048cb9",
+        "fab43e1f74035a5a8dee90722cc4e9dfda604f05650c1fd9d61c5672d14af68b"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:4176",
+      "text": "I'm planning a vacation and I want to make a travel video. Can you provide me with MP4 files of different qualities and sizes for my video? Also, I need to check if the images I captured during my trip contain any NSFW content. Please help me with that.",
+      "relevant": [
+        "0e8549398ecd614c238ff4b85664d343e1e350819ce662beed72841a7b65d783",
+        "f0451107fd443daba489bc47c4b97d8b31d8e3fb613dc94aaa2b4aee0bd9c4a6"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:5186",
+      "text": "I'm a cryptocurrency enthusiast and I want to explore the different coins available in the market. Can you provide me with a list of coins along with their market caps, prices, and 24-hour volumes? I'm also interested in the historical rates of the top three coins for the past month.",
+      "relevant": [
+        "500974eca44927cbb1f42648c0106616089dac3c7e293b89c7d8da0c3efda925",
+        "b25cdb0de2a916704ea45cb3a9deae9e7052e9d8518f9a0f1f7a1f5afd47c464",
+        "e532dc56e9f415540820f29493d5acacf9b70a057bc60781fb7fe14853875d68"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:24033",
+      "text": "My friends and I are having a game night and we need some jokes to lighten the mood. Find a funny manatee joke, a Chuck Norris joke, and a random quote for us to enjoy.",
+      "relevant": [
+        "9949ed3dfbe68165249d469f093dfafee030425a2c38d01454c327c4de8aa164",
+        "9aba1d0cf12c9051f0f5356c7772d163ce9372fa66fc65772b762e6c4958d2fa",
+        "a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:19006",
+      "text": "My sister just got a new job and I want to congratulate her. Can you suggest some congratulatory messages for me to send to her using LINE Messaging? Additionally, can you fetch her profile information using her user ID?",
+      "relevant": [
+        "6e3ce6d4bac3204be670f4799a43086aa2d33bfbde7a8d8777ea79f62c537fb6",
+        "c39846cdeea5c027c599011a87f5a4f22c02b7f729d8fa5d13f8338b52895149"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:72634",
+      "text": "I am organizing a cooking competition and I need to gather a list of all available units for measurement conversion. Can you fetch that information for me? Additionally, I want to extract data from a YouTube video with the URL 'https://www.youtube.com/watch?v=RG9TMn1FJzc'. Please provide me with the extracted data.",
+      "relevant": [
+        "2980ca1f04a4e1e2517e13d58c729ec47c60747598066724de036edfdb3db47e",
+        "e2b91097149c5de4a144f5b87a642e52e04aa431a1ac856c3fb315d9bc74ddce"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:80740",
+      "text": "I'm planning a family vacation to explore different dog breeds. Can you provide me with the vital characteristics and more information about the Shiba Inu breed? Additionally, I want to check the current price of Ethereum on Uniswap V2 to decide on my investment strategy.",
+      "relevant": [
+        "21657a23f0c8eacce5ebe695701187b049021e1325f3d16353da65edb67ae778",
+        "5a6762be97acdf9f2edef3469d39b8b3846e774a385051152eefaf8ddf659516",
+        "fd01c57d046ca5cdbd8351282234e7365fdf010100f09ffea5c25759d58b8f93"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:6847",
+      "text": "I'm planning a family gathering and I want to make some non-alcoholic cocktails for the kids. Can you suggest some fun and colorful mocktail recipes? Also, provide me with the contact details of a brewery that offers non-alcoholic beer options.",
+      "relevant": [
+        "41d2a77802bd8623a92b99831ce1501518c238094b31e149ceb1daafb4c4c56f",
+        "5a6c65e9ac67dfa9af440695eebb86f653b20a3ccca8b101867fdc5ca684758c",
+        "7a6cbe66bba74363f00dcddea7c2a5095350f08437a89a12afdf2c0e29732322"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:34614",
+      "text": "I'm planning a family vacation and I need some inspiration for our destination. Can you help me find the current top 100 stories from Hacker News and provide me with the details of the story with the id 8863? Additionally, I would like to fetch the details of a specific video from AOL On Network using its video ID. Can you assist me with this?",
+      "relevant": [
+        "2b4a46aa1b5dcc8d04adbfaa6d044ce570a462e2d40dcfeb7b5909d6d7ee13ba",
+        "3e592c9857f4658778b4eccd4c21220f4e56ebe5ccb615083d66966f7d2312d1",
+        "63dc3a9f36ab7b6d9e40f4dcdef68d4c416bceec29252b950b953ed9a89de17d"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:44728",
+      "text": "I am organizing a company event and I need to send out reminders to all the attendees. Could you assist me in retrieving a personalized greeting for each employee using the 'View a personalized greeting' API? Furthermore, I want to include some motivational quotes in the reminders. Can you fetch a list of album titles from the 'albums' API to provide me with some inspiring quotes to include in the reminders?",
+      "relevant": [
+        "306b3850e316b2d91e26af0a165e84345bff48e3dae184984c6fa678d08717e2",
+        "8a81a81eda59d1568972d02c44119c9fa67dc19b55246279f0c628657b3f0070"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:65607",
+      "text": "I'm planning a family picnic and need to validate the email addresses of all the attendees. Please validate the emails 'john.doe@gmail.com', 'jane.smith@yahoo.com', and 'mike.williams@hotmail.com'. Also, provide the normalized forms of these email addresses. Additionally, check the status of the Mailcheap API to ensure smooth communication for the event.",
+      "relevant": [
+        "01024bda3d722b606a0ae6ec573cf814b2962108ae6668ab1d8c3505349b2677",
+        "5868e3c9144f10ba5d1ec5d2650ccda36d4141c8d1294382b5ae635cf5d6fcba",
+        "75dae89c4f5395eeb9ca8ad0451e0d88efc1798dcc9c09e6159a373b407dc2e9"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:39148",
+      "text": "My company is considering investing in the stock market. Can you fetch the latest stock prices for companies listed on the NASDAQ index? Also, I need information about all available blockchains and the wallet profiles for specific blockchain addresses.",
+      "relevant": [
+        "02f76312af3f0528a4db1423852d37e830f10f0d81397ce7d2c3bc0d8e2413bb",
+        "4365e8f288a7415b2fde3fc3b06b10e70e681d040d1b8a6ed72e7a2f802f2d68",
+        "639b04018775c4cb650f6a025fd7e0133ebffe5b7e8280bf917e4ecb719cba1a",
+        "d91a13cc1e0ba2e1e2186911760fe62dd89f3dc6770ca21e1ae9028f88e20845"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:35462",
+      "text": "Please provide the team statistics for Liverpool's full-time results. Additionally, fetch the head-to-head statistics between Manchester United and Liverpool for the full-time results. Lastly, retrieve the upcoming matches for both teams.",
+      "relevant": [
+        "1d8657f87bf54d2885e1afd5dbf1fce95faf6b6578d65b7c6866cdb432012d6f",
+        "432c8e9b22cc7f0d0d4ee53ffb1ee61c316be04f80828dd269496b5b0aed35f4",
+        "e1e0df8f14da445994dd2c67f1f08ab46278743ad6588ef291a19a8e0a3aa296"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:54815",
+      "text": "I need some tips and suggestions on how to make a delicious low-carb chicken dish. Can you provide me with some recipes that are keto-friendly and dairy-free? Also, I would like to see the reviews and ratings for these recipes.",
+      "relevant": [
+        "1ecdd41c6ede254436a3485990562bb5e5be142b6e907e9502d84bb019ce6989",
+        "6e713bd9906bf324d62ffadd6992609133df96c00d155e2a3ef353483f02c260",
+        "9d1330ff416fbde801ed4c686853dbfefa4b6b5d0fdfd8a0deabda128f51d37a"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:12686",
+      "text": "I'm organizing a company retreat and need to find a suitable location. Can you search for hotels in a 50-mile radius of our office? Additionally, check the pollen levels in each location to ensure a comfortable stay for our team. Finally, provide a list of nearby team-building activities and their availability.",
+      "relevant": [
+        "2d272588186a4b5d41da420abd87b265f0efb22d233b2202900c43c2d69c16d8",
+        "73e29894af4f6947740e785b1ec33c3fb571010cea5ba45af72499ba834fa7b3"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18982",
+      "text": "I'm curious about a famous actor's career. Can you provide details about their filmography, including their best-known titles and streaming availability on Netflix, Hulu, and Prime Video? Also, share some interesting facts about the actor.",
+      "relevant": [
+        "49f2c232322ee0c698fb27b50634a2344f108416e74bf062d78d0b8695a6c2e7",
+        "a22041d4ee40191bb3e1aa58c54549bfb362d17875f1d5d86ccf05d7770ffc8e",
+        "de5f5ff561cd3fc3018936bc2ae76d5930105517fee83cef991ff5c6ca2d690d"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:9294",
+      "text": "I am planning a company event and we need to gather some data on the sentiment statistics of various stocks and cryptocurrencies. Can you fetch the sentiment statistics from Twitter for the top 10 stocks and cryptocurrencies? Furthermore, we would like to include some average rates for today in our presentation. Lastly, could you provide us with some alerts for any changes in trading or financial news related to the stocks we are discussing?",
+      "relevant": [
+        "dab02c2d259f76d5e09130b73606871921762cb314dba160697668a84e9a21ac",
+        "e390401c0e812a59404c6342a5bfd0b12544432e98e12611af6be4675928b2d1",
+        "eb29704befecb0e6770ae2f0d07328055fb4d0f62557a07e30f42db73de3368f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:10312",
+      "text": "I want to plan a vacation to Asia and I need to find the best cities to visit. Can you provide me with a list of Asian cities sorted by their overall score? Also, give me the gas prices in those cities so I can plan my budget accordingly.",
+      "relevant": [
+        "0a2d12b7aaac83580f2e9dc99d9e918877a1f6ac0eaa57f902fdff67b9f2c7c3",
+        "7fd6bd7dcdda913dc4e6acd85a0340621a30bbce21276f027bd85585386d870f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:32908",
+      "text": "I want to surprise my family with a visit to a unique brewery. Can you suggest a brewery known for its special brews? Also, fetch the technology information for a specific tech.",
+      "relevant": [
+        "72be994f523b0e566d5596f03c89b4c613c4ae768a8b6def166ae68bd8699165",
+        "c40ed2f0136b40e313d2d38a87fa65f4faba3132090ce3f1c1ed5bfd0bdd6626"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:3534",
+      "text": "I'm organizing a film-themed event and I want to showcase quotes from a specific actor. Can you fetch me the quotes from the actor 'Al Pacino'? Also, provide me with some interesting facts about the different types of titles in the MoviesDatabase API.",
+      "relevant": [
+        "0528fe5dc2680c3ddbdc6b54d7a7c41b1c70a04a709e583226d708a62c6ce23c",
+        "403fbcb74a33680263eeed34adb1035ab6fb75117aa350698c2ff42eb79e0297"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:29593",
+      "text": "I'm planning a family vacation and we need to ship some essentials to the destination. Can you help me track the package using the reference number? Also, find out the list of carriers available for shipping and their details.",
+      "relevant": [
+        "335ed1fa962779db42538dd71ed3d6066c5b3bb5f790045f80de8d88980b828c",
+        "4918eb7487a101e5937a9839220a16cb22068233562f9ef068b4d0f020c024f5",
+        "721b6ad5704f958fab5ec8e0e7768f6e68c5f128ecfa861c83581e07f236f655"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:58266",
+      "text": "I'm working on a project and I need to get an answer to a specific question. Can you help me with that? Please provide me with the necessary URL and instructions to get an answer. Additionally, I would like to send an SMS to my team members to update them on the project progress. Can you assist me with that as well?",
+      "relevant": [
+        "0a7ff9131f56d79e67e44125dd09a5909620d3c2da560f2bf36fb5dc9f05e445",
+        "d601b137fe0045913c77b3bc291c3fb0149bf6b99ffa30e87e45b1247776a868",
+        "f9a958f8775c6d44fc0471cb15747c53df7c6f2d46eff2b90a40d8096f486f49"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:75603",
+      "text": "I'm a journalist covering climate change and I need to gather all the news articles related to climate change from Swiss media outlets. Can you fetch these articles for me? Additionally, provide me with the latest IPL news from around the world.",
+      "relevant": [
+        "edb3975621c9d8dde347e26f5e966d8067cd6de0014042f8f07e2c7851cf2533",
+        "f249a3e6a92e82fd08b8191480454881f1f9b2ef2f574b85ba0616bac66e9788"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:13951",
+      "text": "I need to convert a list of usernames to UUIDs for my company's database migration. Additionally, generate a random set of colors to assign to each user. Finally, create a QR code image with the URL 'www.example.com' for each user's profile.",
+      "relevant": [
+        "21cb52502b95a50bd044f7bf3a6ef1febeb9ca97aa963324e25602443fb82b30",
+        "91613f16aaf0454b6859b726c0370033c45b029d2e9fe2ac3d2306c60cb600b6",
+        "b000f2c097d6dada2f2bfe00f11612b0d5307a90c0b79fc6cb71dc8865583562"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:74319",
+      "text": "I'm hosting a company movie night and I need to find engaging movies for my colleagues. Can you search for popular movies in theaters nearby? It would be helpful if you could also fetch the user ratings and tomato ratings for these movies. Additionally, provide me with some news about artificial intelligence to discuss during the event.",
+      "relevant": [
+        "04d4cc8e16cb4310172f363258ceeda4964ae3643c8cb7facac36a4384350ec9",
+        "3a340678a47ad098f2d9900a139cae075dffc96d006cd196e9ebf42df48872d7",
+        "b11637a409533795b84b55aae55226873eaff6d15e357c4fe8df71d1507ccd7e"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:83220",
+      "text": "I'm planning a road trip with my family and want to ensure the safety of our transactions. Could you verify the transactions made from my wallet address '0x39D2f3eF8a5C7f2Ee3bD4EaB6B9e5d4B6D4a2b1C'? Additionally, I need to generate a red color QR code for the URL 'www.familyroadtrip.com'.",
+      "relevant": [
+        "847b827c9d0dbf8120f4282645db45db70baa4d69fc5400a7575dc52806e241d",
+        "f9e974496bf07fab6300d65afe9ee32bc75056f2f27ff6092f1f7e1f6e62968d"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:48639",
+      "text": "I'm organizing a company event and I need to find pharmacies de garde in Nouvelle-Calédonie for the date of the event. Can you fetch me the list of available pharmacies along with their types? Also, I would like to know the current location of our company terminal for security purposes.",
+      "relevant": [
+        "8ba49b3fbfd7d9fe39b82851a0c7f353fa09e5f91f444f5e6c6b93fce15b8e04",
+        "ca6d0e5eda054e7aceaa051f5999fc44f3316c06d34d1f259b90611f9e948aa9"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:68715",
+      "text": "My friends and I are planning a Eurotrip and we need help with our itinerary. Can you provide us with the cheapest non-stop tickets from Rome to Barcelona for a 7-day stay in the month of August? Additionally, recommend some special offers from airline companies for our travel dates. Lastly, suggest some popular tourist attractions in each city.",
+      "relevant": [
+        "3484ac0ad83165f15a6ea9af5635b6d062fa7173458492ef1ddb119d46f02778",
+        "45b51daa9e66dc998d795cdda55bc256a152b1082619558e47e96697d0f34367",
+        "b84cad1598dc5e89f40d6b1a779586e785bd9c2457ed7a43ec518c4ba492add5"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:37981",
+      "text": "I am interested in cryptocurrencies and want to check my current positions. List my current positions for each crypto. Additionally, provide me with the supply chain information for IBM.",
+      "relevant": [
+        "27dc8294e555496d57d97bb8a2ffa34c8163097b4b7cf65f3527e30d475e1292",
+        "2d2865efcb006857424746b68946ec00379912591918c296a1a100c456aa7f1d"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:9349",
+      "text": "I want to create a playlist for my workout sessions. Get me the category info for 'music', the channel info for 'Spotify', and the comments for the video with ID '012345'. Also, find a website where I can stream or download a workout music mix with the ID 'UxxajLWwzqY'.",
+      "relevant": [
+        "6ff458d358ee0b9dcda3b0bcdd892608ea1957cefefe5abfea3e78fa869fb7bc",
+        "8c13a18f1d14a096087c3e953fc3bff33cb583205ae1f296078abb4075d163a7",
+        "9a8991099ebcf639c69054f74284f583d7106bd67861bf9da73108f68ce2bcc2",
+        "9eac7160f1f49568d7134f2ed38850e067c8f3b6c4bb23d95521c14dd43067f4"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:21862",
+      "text": "I am planning a surprise party for my best friend's birthday and I need some ideas for decorations. Can you give me synonyms for the word 'celebrate'? I want to create a unique and exciting party atmosphere. Additionally, could you translate the number 123456789 into words? It would be fun to use the translated value as a secret code for the party invitations.",
+      "relevant": [
+        "89829141d44664677912823e2777f59f481614e0605ecf1e21434845cb7ae9ca",
+        "8f621b8c74cbf9f726dc772938ea49bfcc2a2973beb674a7433c09ddb969a0d8"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:41461",
+      "text": "I'm planning a beach picnic with my family and I need some interesting words to play a word association game. Can you provide me with random words from the Random Words - Spanish and French API? Also, suggest some other beach games we can enjoy.",
+      "relevant": [
+        "30a66a724ebcb18b14768d01f8a21dc386c4f8803b26eec8e575a6857930a9e8",
+        "43fd6e421a6d9c811d369cf10567e74e5206250a2324987c4a32182d659d1510",
+        "4fcb48b85403cb4fcb0cfc09d111215b0b230e67ba879e00c104505e57a112f8",
+        "cb6c1854b62854ee4a240161b8bb7a49c9f91f7717013c3ed0333ace86fbdceb",
+        "db69e9f56c63192ae93dca834474d60fed86ed82f7e31680469231a0ee0b6cc8"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:29044",
+      "text": "I'm hosting a conference and I want to provide attendees with a digital program. Can you generate a QR code with the event schedule and speaker information? Additionally, fetch the pending messages from my TrumpetBox Cloud account to check for any last-minute changes requested by speakers. Lastly, gather the details of the specific device '24680' in my TrumpetBox Cloud account.",
+      "relevant": [
+        "483c12b8e766e84c0785b4441701e325ad4711ca8e43d33b7bc1100dfd0b6d12",
+        "c7a4bd95e34df1bb22df3962da4909f182b5e0b80b3af84543ff81f6a3e2cfb0",
+        "ea3bcd24ac38d2879c3b03988e35f9daa85731c5a347ca6fb8f77a394453a563"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:34667",
+      "text": "I'm organizing a charity event and I need to gather information about various marketplaces. Can you provide me with a list of marketplaces we can use to fetch data? Additionally, fetch the comments for a specific product with the ID B094NVF2V1 using the Amazon Data_v3 API.",
+      "relevant": [
+        "9310da237a2e5c874d7e511d715709528c80da7c861f404f1853603717a7de50",
+        "f2ccdbe7251eabb742454c71973f126229f1cd18b35acddeeaaa967c3147148b"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:43752",
+      "text": "I want to surprise my family with personalized avatars for each member. Can you recommend avatar designs that represent their personalities, provide me with a proxy to access online shopping for personalized gifts, and generate QR codes for family photo albums? Also, give me the prayer times for our home location.",
+      "relevant": [
+        "2c324a79d406f5b111abba1e0b6c304fbad5243ec1b80c73abebed5efbb58ce0",
+        "90ebdce290644582bc33a0d08501af0a7ecfab4cf5c3035ca86391036c57b9dd",
+        "b000f2c097d6dada2f2bfe00f11612b0d5307a90c0b79fc6cb71dc8865583562",
+        "edda5fce878faeeef99806d9410044c6277aad29d988f41e7c664ce750756de3"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:4641",
+      "text": "Could you help me analyze the financial performance of Apple Inc. (AAPL)? I would like to get the cash flow statement and income statement. Additionally, can you calculate the investment returns, compound interest, and annual percentage yield for an investment of $30,000 with a 6% interest rate over 36 months?",
+      "relevant": [
+        "3efbc8e52debeaf056edb89daf4feb4e566608988da750bb10927e0116c6ea04",
+        "4cf7621d4790285a5cd83494ab9c0a4c94672b0fac98a5bd0f6c8f8deaa4da01",
+        "8e8efa5d1260b190031a4a7f0d827dfac786db931ef7178dc62a9a450012f8c1"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:19281",
+      "text": "I'm organizing a movie-themed event for my company and I need some information about the cast member with the peopleid 'nm0000375'. Can you fetch the name, profession, birth year, and best titles associated with this cast member? Also, provide the streaming sources available in the US and Canada for these titles.",
+      "relevant": [
+        "405e2df8fe2cf4c9680121f36805021bec63941b4fd2542324e7bae522393859",
+        "a22041d4ee40191bb3e1aa58c54549bfb362d17875f1d5d86ccf05d7770ffc8e"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:66042",
+      "text": "I'm planning a trip to Europe with my friends and we need to exchange 100,000 Iraqi Dinars to Turkish Lira. Can you provide me with the exchange rate, including the buy and sell fees? Also, let me know the withdrawal fee in percentage. Furthermore, I would like to know the current price of the Euro and its asset information.",
+      "relevant": [
+        "08f4cc813d082c6a072f9f99739f31df4076bbf8947ee426c59ebbf004eda747",
+        "8f6b3a6e13f00ed3ed8bfe80a7e4c3f95790afc432dfec268715d4079500440e",
+        "abaf69c6f9bf7733e6d948ed2fa600e65faed9a0fc00255ff9db8b0d117e705b",
+        "d0c67729cf6899e69db054b2bcf1b37754433794956db838a0ce5bb4bbfe330a"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:16081",
+      "text": "I'm planning a road trip with my family and we need some entertaining stories. Fetch a random track from Deezer and provide a trivia fact about the track's lyrics. Also, share a Chuck Norris joke to add some humor to our journey.",
+      "relevant": [
+        "11afa12444637cbad44b54fa2abdc2306911bf793fffcf4d6feef95a88117c7e",
+        "a0b13e9bfd6120435872f20efaa3df412701eb5de7102ffca225efdc853fc5f2",
+        "cc6edfbae05b3033d80652fae6fe4c89a252df18ca40625ddffda6daec3c2a44"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:12769",
+      "text": "My family is planning a road trip across the United States. Can you suggest some must-visit landmarks and attractions along our route? We also need information on pet-friendly hotels and accommodations. Additionally, we want to capture memorable moments during the trip. Can you recommend a reliable and affordable camera for photography?",
+      "relevant": [
+        "372cc8f0b3185113f27723e0a0e5be9dd2bec802776d9c62342f2ef1a9c78045",
+        "ce9d8f706f2c338acfd665d1367b7ce44832da08353f90626a79841f9ce11a7f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:21682",
+      "text": "I'm trying to find a new series to watch. Can you recommend some popular TV shows that are currently streaming on platforms like Netflix, Prime Video, and Hulu? Additionally, provide me with the seasons of the TV show 'Friends'.",
+      "relevant": [
+        "2810faf511e56f797162fc8f518f62d10efca197c3c9563e97b61e1bd4158488",
+        "59ec727ecf358593bc6fa34b60a74254e8c5b337d9f237de0efa4de4c3a3f933",
+        "aa477ae2dead847bd8697d3e61a00c1487f61af324024be6d47a3ca0507b497c",
+        "b42ec35429447856a699eb9c98be3086fe8e454b8d6132154443ffcb51101fcd"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:12142",
+      "text": "I'm a language enthusiast and I'm interested in learning about different languages and their origins. Can you provide me with a translation of the word 'language' in different languages? Additionally, could you suggest some TED talks on the topic of language diversity and the importance of preserving endangered languages?",
+      "relevant": [
+        "7b4d146f24c56504753df4a8202d1464a8e0e88634b2723aa142337b6eb6cc0c",
+        "8df2afb1014e25b4c9be21a728ef48c634e2618481ca14187e58a14cbabc8766"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:81441",
+      "text": "I'm organizing a movie marathon with my friends and we want to watch action movies. Can you generate a movie ID for an action movie and provide its details? Additionally, create a Drake Likes and Hates meme with the texts 'action-packed' and 'intense plot' for the movie.",
+      "relevant": [
+        "344cb813dbdd2c867bdb4f4f1cc03ffd35a76169987072963a9d5edd0189b768",
+        "414962ed4b357247108f08235afe0d144d7a52752aaeece7fdc9695e94e80687",
+        "cac604e43d55cc645d2e7d29d66ada93b99ba3df13403582d370454d891d8561"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:55560",
+      "text": "I'm planning a surprise birthday party for my friend and I need some assistance with the preparations. Can you suggest some grocery items that are popular for birthday parties? It would also be great if you could provide me with a list of all the KFC restaurants in our city, along with their addresses and contact information for ordering party food.",
+      "relevant": [
+        "347eb730e586c674a86eb47481e243cc6b6e46bc60b7968a330886ea6ce9b16c",
+        "6811e8a5fc32adc1fe01719cd75429015995d82f1d8e8b16f931574eac896a14"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:75212",
+      "text": "I'm a student researching climate change and its impact on energy prices. Can you provide me with articles from multiple sources and specifically from Sky News? Additionally, fetch climate change news from The Times. Also, suggest some renewable energy projects in Europe.",
+      "relevant": [
+        "09ad7041160f90519772251deb5f6f6dba5e2e8ae1bdf0f0bbc3a8d4a4ad76bd",
+        "17fdf86486074d1fa03e7838da78c39a3a270dc7bbb7ab609bd7edcece187a8f",
+        "e5e79b9a4027bb10802c7f9102a19ee584bcd7a307aba68944f8c8c94e1356fa",
+        "fb8b8da018daa09497c1b8807707145d8658d770a78b560b37ec93ae9eec130c"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:18565",
+      "text": "I'm organizing a company picnic and I want to ensure the weather is perfect. Fetch the current weather data for our location in San Francisco. Also, provide me with the list of available product types with active products from the National Weather Service API. Additionally, recommend some outdoor activities and nearby restaurants for our picnic.",
+      "relevant": [
+        "7ca7ec29bc7116a24a6dcf54ecaa5fe4437c84359eca0f0daa6ae784ab5b375f",
+        "9decf6133459fe83f219547ad72346cdba51f476860dc171e7fbfe97d607a6ac",
+        "e216b9e5b2034734df308fec11a6931095228b84f27a63a71aec798e4776abec"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:3077",
+      "text": "My company is looking to hire new employees. Can you provide me with the job count and advertisement count for Apple using the Fresh LinkedIn Company Data API? Also, fetch the latest news articles about job openings in the technology industry from the Vietnamese News API.",
+      "relevant": [
+        "0d04e7b64c4d166e7c0c4314d3153f4a3be27f347b0a5800f6bba6f2d9623f9a",
+        "47af7b13bf2985226ae8f965e0c410540586c2a9f19e707a93f18c1d48912d73",
+        "7ef2bd715f4d0e7686bbfb70fa948b90c4c9bdd2094c9dcb9a98099c796a5b84"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:76160",
+      "text": "I'm a history enthusiast and I want to create a timeline of significant events throughout history. Can you provide me with a list of historical events from different time periods? It would be helpful if you could include the dates and brief descriptions of each event.",
+      "relevant": [
+        "7c0ae589b06c3df1d26c3b2fecbcc78da73abaa5adef825ac0817da7c5b1957d",
+        "cbbb80dd22dfd99d89d8230641f379804489ab739f8ddd0891b9bb15d8589f4d"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:30754",
+      "text": "I'm organizing a company event in Las Vegas and I need to find a venue with specific amenities. Can you help me search for venues in Las Vegas that have conference rooms and catering services? Additionally, I need to generate some payment card numbers for the event expenses. Could you please generate five American Express card numbers for me?",
+      "relevant": [
+        "0b89685e0d70c3f66f9d266d22d40d8019c7500301d3173fb2653427b2075ca8",
+        "25ce93921bbd1e8d9fbaa53de000420250422ba2c5ac8b47cf06ba51475a7545"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:34035",
+      "text": "I'm interested in knowing the balance of my Aave (AAVE) holdings in my Ethereum wallet with the address 0x28C6c06298d514Db089934071355E5743bf21d60. Can you fetch the balance for me using the Cryptocurrency balance API? Moreover, I would like to convert some BTC to ETH. Can you help me with that using the Currency Converter_v2 API?",
+      "relevant": [
+        "4f6812fd926be88deda092d2bcc8019a56e9dc95bf2e1285ecede1326d1aa870",
+        "500df29158744e6de26544c0361382f3e65f7d33601deacca7389b8cc6311fdb"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:2079",
+      "text": "My friends and I are organizing a language exchange event. We need some captivating and challenging custom captchas for our registration form. Can you generate a custom captcha with the string 'language123' and provide us with some interesting facts about different provinces in Thailand to include in our event presentation?",
+      "relevant": [
+        "a46127906e485c3c6f3ac868e995ff2cb09f24fc482d4681a48a41dee616c7e1",
+        "aa74b8974bf4c8a05c98c694683f4167232bfad1240cc9cb982e7dd6f97432c6"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:3740",
+      "text": "I'm planning a movie night with my family and we want to watch movies from a specific year. Can you recommend some movies from the year 2005 and provide their details like title, director, and cast? Also, find out if these movies are available in the inventory and share the manufacturer's information.",
+      "relevant": [
+        "84a286f12592b8fe726895875706f7ad2cef4803f5bbef24d7be4e8c0b90edd8",
+        "ea433f89e973c9d7891eca7f39eb77c24a1c71327343fa8c1c1c72cfb1369334"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:20154",
+      "text": "I want to surprise my family with a delicious homemade dinner. Can you recommend some popular recipes using Italian and French languages? Also, help me find some interesting posts from food subreddits and provide me with a TikTok video tutorial for a mouthwatering dessert recipe.",
+      "relevant": [
+        "2fb2539fb7eab168cfe3955460f8ab01096fad9cf061bdca1926ecc5ad84d36d",
+        "5bbf0e4689f5551bbb935bf25e06b507230d610ce2dd319f2411933a6ab1d501",
+        "6361ab7bbc48fd3aa135f22572062a851acf9d92b9269c5f74f47d0a60b9b887",
+        "ece26a7cec9e3a46ec5b6743cf0602996e991f671500bc1b0fea2eb12921ba36"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:57716",
+      "text": "I'm organizing a tech conference in San Francisco and I'm in need of some job stories from YC Hacker news official to include in my presentation. Can you provide me with the latest job stories related to technology and software engineering? Additionally, categorize the job titles mentioned in these stories to get an idea of the different roles available. Also, retrieve the LD details for an employee with the ID '12345' using the LD API.",
+      "relevant": [
+        "7bcd282d77c4c8b755b0d60bacfa6be7143b389ad41c832843e08e7915f8ffe2",
+        "ed1257e548de20922f7b7dabd94a07dcd6a14f9d3098f387a60487601db8c597",
+        "f74e5127bb45fd0e6bccb0506ca2c1bcd8fde784f744aecd75d7f470d8d4a4dc"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:66331",
+      "text": "I'm planning a surprise party for my best friend's birthday. Can you help me find the current prices of gold and silver? Also, suggest some trending stocks on Twitter with bearish sentiment that I can invest in as a gift for my friend.",
+      "relevant": [
+        "3b7c3df2e39611302dd878d997af8074b609a4c6ff41179c3804dc905d216009",
+        "cc367feb043f214c9b82ba10dc0260a024d0269ffe9d7f645a47cc4a10b03a79"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:40661",
+      "text": "I'm considering a career change and I'm interested in working for a tech company that promotes diversity and inclusivity. Can you recommend some companies that support women in tech? Also, I need to verify if there are any criminal records for George Zimmerman in the Complete Criminal Checks Offender Data API.",
+      "relevant": [
+        "5dfba91432464f3d22e4633eb3eca14d72069c569a4f404fbbf01ee8cab6f735",
+        "a8af740299ea5abbde0e3a3daddb6616e25bfea9b78ca633c6373f71491f13bf"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:17233",
+      "text": "I'm a movie blogger and I'm looking for interesting movie trivia to share with my audience. Can you fetch some interesting facts about movies using the Movies details API? Additionally, could you provide me with sentiment analysis of an article about a classic movie using the News Sentiment API?",
+      "relevant": [
+        "6d91aed74a2e714e1b6426db31f782d58342f71898effc259909dcfd4173439f",
+        "f569311405c116ad1a90c38ecd91aa853617a0a4d624d61982fa55c5c25c64a4"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:41174",
+      "text": "My family and I are planning a vacation and we want to attend a sports event during our trip. Can you find us tickets for a football match in Barcelona? Additionally, give us an update on the COVID-19 situation in the city.",
+      "relevant": [
+        "d974c6faa144d8913bad0ea4b9aaa1ba53982b6da08b3e8c18856dd37a8e1250",
+        "f5daabba6f7cf7e6e68ab3b862a0ac9fcd333464e9f3628acdf532daa7e6e935"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:10292",
+      "text": "I'm planning a road trip from Birmingham, Alabama to Sacramento, California. Can you provide me with the distance in miles and kilometers between these two cities? Also, I need a list of all available traffic cameras along the route to ensure a safe journey.",
+      "relevant": [
+        "91f9920f397e929c9090dfb8f6d34333cf9dc788fd41aed90dbbab5acb728779",
+        "ae2de7bb6e3f3425bd58e9720b4869452af8f4bf981f96f79b0ffa47cbb67cfc",
+        "bcf8c6b9752085b95c81de4864c253092389a0a57bb5c8a2a49120e0d8ba97e4"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:55671",
+      "text": "I'm organizing a company event in Mumbai and need to calculate the fuel expenses for our fleet of vehicles. Can you provide me with the current petrol and diesel prices in Mumbai? Also, I would like to retrieve the full details of a specific compensation linked to our account.",
+      "relevant": [
+        "bd5af296d0afe585d7f7c0cadbcc8fd4ac79d4f4596338f7c257837bccfa1bfc",
+        "c72d1098662022c0df1a8301b95b5d589d52adacfaa36c0c0c1035cb4d84ff76"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:81256",
+      "text": "I'm organizing a book fair and I need to showcase the award-winning books of the year. Fetch me the list of the best books of 2021 along with their winning categories. Additionally, I'm curious about the favorite artists of some SongMeanings users. Can you retrieve their favorite lyrics? Lastly, I need to search for information about a specific book with the ID '56597885'. Can you provide me with its synopsis and authors?",
+      "relevant": [
+        "0569f91911268f910705748ae6c5d9b8e4cc119c377a2fd06fd030c19201ba09",
+        "0fb2892bad5db27d55c9b8d4e614a358fe3006a6ab75ab879274bdfb1bdcb08e",
+        "6dbca86125904a5812ed46d7622566e5b164e36cac682d94eeeb05b4c03604d9"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:54101",
+      "text": "I'm planning a romantic date night and want to watch a romantic movie. Can you recommend some romantic movies from Disney? Additionally, I would appreciate a funny movement to add some laughter to the evening.",
+      "relevant": [
+        "250e86133b015788a040de55a458717c89f0f55e4baa14e0f6ee8f008017f164",
+        "3ff08d6024d5bb6836c6c6019c7fecbb26e16d4f1a8ee7b46bf67dfc9c4ffc59"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:70435",
+      "text": "I'm planning to observe the sunrise and sunset from a hilltop. Can you provide me with the sunrise and sunset times for tomorrow? Additionally, fetch the positions of celestial bodies like stars and planets at that time to enhance the experience.",
+      "relevant": [
+        "91c28302cf17ecd21507cd558b25436367d2f4bc8604666d25843f6bde0b59d2",
+        "cd453311e52bbadb8518766b06e1f6dc5bbcaf774ca9211dab277e7a4aab01b3"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:11649",
+      "text": "I'm organizing a team building activity for my company. Can you help me create a short URL for the event details? Also, suggest some domain options for the team building link. Furthermore, provide me with a list of available domains for branding the short link.",
+      "relevant": [
+        "1cd629d65e59e77bd414bd3352ff2dbe66ac402ffd99e1163c00b2b1e0ee64d5",
+        "2ac97af9e1c9692cfb5c23875bd894ed616fa7f5550e98147f94ab5f5b0caef4",
+        "d6dcfb5ca3ed696a3f6f33abcb048d4a91d9533909e64498c441d3c936fab107"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G3_instruction"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:7627",
+      "text": "I want to explore the natural beauty of Washington state. Can you suggest some hiking trails and camping sites? Also, provide me with a map of the trails and their difficulty levels.",
+      "relevant": [
+        "117c1792129aee8ba77d0bed647419f17a84cb544eb5b3f8ff3fc2ceafad540e",
+        "a096f12c6597eaaf32661c06709d13bdf3c120f15f36c9b388e9f69e0eee7439"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G3:5556",
+      "text": "I'm planning a trip to Sydney and I need a map for navigation. Can you fetch a map tile with zoom level 3 for the coordinates (33.8688° S, 151.2093° E)? Additionally, I'm interested in the average price of a used or refurbished Apple MacBook Pro 13\" 2020 (manufacturer number TVdQNzJEL0E=) in Sydney.",
+      "relevant": [
+        "b2ee846204e29cfd07503504cfc28de4536e0dbf8cc0e713fce90ea1b7a99409",
+        "fc761c9c04998c7a6d75458b7cdc6c039de0ba2c663a2448cd7c3d48da7f674a"
+      ],
+      "group": "G3",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:78029",
+      "text": "I'm a social media analyst and I'm conducting a study on user engagement. Can you provide me with a list of users who follow a specific Instagram account? Additionally, I would like to know the details of a popular TikTok video and gather information about the users who have engaged with it. It would be great if you could also give me some information about the Instagram user who posted the video on their profile.",
+      "relevant": [
+        "9f62b553367923a2fdae25c91d9f5a4b1a3eb21487707c40ba23c7d5aa79ceaa",
+        "d101525da31f9433f9b71d028c67bda96334b82193e727bbef04fc81f6142395",
+        "e33ef2486056d5bec6649613c7e825cd33c55cdb9506d1a60d697dc5a03001c7",
+        "f0f3c44aff4424cdd8b05d14ba5af52a848fca8904352544a2411d5d4ee2a7da"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:7719",
+      "text": "I'm organizing a company event in Munich and need to find a suitable venue. Could you fetch the city boundaries of Munich using the de-boundaries-io API? In addition, please recommend some nearby places within a 1 km radius where we can host the event.",
+      "relevant": [
+        "41722396ea21141861156e418842113ed4794d33c098a65d64653245b1a2280e",
+        "b36afcd7fa6d7cf3d7e782fbac69723da701a47497ce38b4406d2699e1c6726e"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:14333",
+      "text": "My company is launching a new product and we need to check if the domain names we have in mind are available. Can you please check the availability of domains like innovativesolutions.com, futuretech.org, and globalmarket.io? Additionally, we want to generate a QR code for the product's name, 'TechXcel'. Can you generate the QR code for us?",
+      "relevant": [
+        "6e63e304656232b32b7a35af9b92a2e66b5cd3e7e09a995dfc8493293f45dc89",
+        "7ecb185e69db884e0d70d828ab0af8ecedc0ae6cd41391647e58f6259c8ac274"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:71980",
+      "text": "Our company is planning to launch a new product and we want to optimize our email marketing strategy. Can you provide me with comprehensive data on email marketing? Also, generate a QR code for our website URL to drive customer engagement.",
+      "relevant": [
+        "1d2bfa28bad93d6587a89b87a531a866550543ddc62548816f4e72d4786722a1",
+        "228277aaba4ca755af46e2ce6df9eef2b6ec3cbb1f4a668e50ca561771993011"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": true,
+      "solvable_source_groups": [
+        "G2_category"
+      ],
+      "oracle_capacity": {
+        "3": true,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    },
+    {
+      "id": "G2:72754",
+      "text": "I'm designing a new website for my photography portfolio. Generate a captcha for the contact form and verify it. Additionally, provide me with the latest PHP versions to ensure compatibility with the website's backend. Finally, recommend a captcha generator tool that offers customizable options for photographers.",
+      "relevant": [
+        "0c921aaeec424f24e5a86d212d65186fc5a708e8f85c93224c62ba5b92e5ece8",
+        "0dbb922d79bc6c1cfe40a71b2e6491a8aa68a3f0b5deba75f4d0c99152ccb53d",
+        "4863b5e1c74b47653b817d5c04e400f5eba7a621600aae4f09aa5a43990a1831",
+        "9713bcdb47f9cb5b5caabdf01bd0cdcc44012442b4cd4425f4722cc84adfe12f"
+      ],
+      "group": "G2",
+      "split": "test",
+      "known_solvable": false,
+      "solvable_source_groups": [],
+      "oracle_capacity": {
+        "3": false,
+        "5": true,
+        "10": true,
+        "20": true
+      }
+    }
+  ]
+}

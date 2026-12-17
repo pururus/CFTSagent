@@ -3,3 +3,14 @@
 /data/ToolLens/*
 !/data/ToolLens/process_data.ipynb
 */__pycache__/
+/data/ToolBench/raw/
+/.venv/
+/data/tool_selection/raw/
+/data/tool_selection/prepared/
+/output/tool_selection/reproduction/
+/pdf/*.aux
+/pdf/*.fdb_latexmk
+/pdf/*.fls
+/pdf/*.log
+/pdf/*.out
+/pdf/*.xdv

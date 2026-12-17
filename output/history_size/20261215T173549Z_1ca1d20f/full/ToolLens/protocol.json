@@ -1,0 +1,118 @@
+{
+  "source": "ToolLens",
+  "api_format": "full",
+  "fractions": [
+    0.01,
+    0.05,
+    0.2,
+    1.0
+  ],
+  "seed": 67,
+  "bootstrap_seed": 68,
+  "bootstrap_repetitions": 1000,
+  "device": "cpu",
+  "checkpoint_key": "de7572abec118d05fcbb2b13b82976368c0eebebe565f8b6ea6be4a4c28cab4c",
+  "selection_dir": "/Users/izvezdin/Documents/CFTSagent/output/cf_experiments/20261202T214754Z_25d58862/full/ToolLens",
+  "models": {
+    "BGE": {
+      "base_model": "BGE",
+      "fit_config": {
+        "batch_size": 32,
+        "max_length": 512,
+        "query_instruction": "Represent this sentence for searching relevant passages: "
+      },
+      "inference_config": {},
+      "trial_id": "25f1511e44ff85a2"
+    },
+    "Projected BGE": {
+      "base_model": "Projected BGE",
+      "fit_config": {
+        "batch_size": 32,
+        "epochs": 10,
+        "learning_rate": 0.01,
+        "max_length": 512,
+        "projection_dim": 64,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "temperature": 0.05
+      },
+      "inference_config": {},
+      "trial_id": "a2df8958a6a68c0e"
+    },
+    "Query-KNN CF": {
+      "base_model": "Query-KNN CF",
+      "fit_config": {
+        "batch_size": 128,
+        "encoder_batch_size": 32,
+        "epochs": 5,
+        "factors": 64,
+        "learning_rate": 0.01,
+        "loss": "bpr",
+        "max_length": 512,
+        "negative_sampling": "random",
+        "negatives_per_positive": 1,
+        "query_instruction": "",
+        "regularization": 0.1
+      },
+      "inference_config": {
+        "n_neighbors": 10,
+        "neighbor_weighting": "cosine"
+      },
+      "trial_id": "3ed190b05522124e"
+    },
+    "Family CF": {
+      "base_model": "Family CF",
+      "fit_config": {
+        "aggregation": "frequency",
+        "batch_size": 128,
+        "clustering": "dbscan",
+        "count_transform": "count",
+        "encoder_batch_size": 32,
+        "epochs": 5,
+        "eps": 0.1,
+        "factors": 16,
+        "learning_rate": 0.01,
+        "loss": "bpr",
+        "max_length": 512,
+        "min_samples": 5,
+        "negative_sampling": "random",
+        "negatives_per_positive": 1,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "regularization": 0.1
+      },
+      "inference_config": {
+        "n_neighbors": 10,
+        "neighbor_weighting": "cosine"
+      },
+      "trial_id": "3d5bb4b805412c31"
+    },
+    "Projected CF": {
+      "base_model": "Projected CF",
+      "fit_config": {
+        "batch_size": 128,
+        "encoder_batch_size": 32,
+        "epochs": 5,
+        "factors": 64,
+        "learning_rate": 0.01,
+        "loss": "bpr",
+        "max_length": 512,
+        "negative_sampling": "random",
+        "negatives_per_positive": 1,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "regularization": 0.1
+      },
+      "inference_config": {},
+      "trial_id": "f8202e3df8206809"
+    }
+  },
+  "hybrid_base": "Projected BGE",
+  "hybrid_weights": [
+    0.5,
+    0.5
+  ],
+  "duplicate_threshold": 0.9,
+  "data_hashes": {
+    "apis.parquet": "7f3f6fa2a9b8afe45b254342f93a3892634b956cc1559d87b775567916b9c0ad",
+    "requests.parquet": "40e5d94950682167537e01e2f11b087aebf4a810d782f6ae02d7ab0fe96e366f",
+    "interactions.parquet": "82ab57b8f760e86f7d3f61ceaa1a55d97a88ea18c515a5575244d30804650d36"
+  }
+}

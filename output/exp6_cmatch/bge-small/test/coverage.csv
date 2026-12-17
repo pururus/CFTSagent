@@ -1,0 +1,2 @@
+split,queries,evaluated_queries,excluded_no_positive,catalogue_size,known_candidates,in_catalogue_macro,in_catalogue_micro,in_train_history_macro,in_train_history_micro,all_relevant_in_train_queries,all_relevant_in_train_share,train_history_queries
+test,1877,1877,0,464,320,1.0,1.0,0.6141893091813178,0.6077802285943453,592,0.3153969099627065,1738
