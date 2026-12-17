@@ -28,6 +28,14 @@ def publish_best(component, fmt, source, target, split, best):
         [pd.read_csv(path, keep_default_na=False) for path in sorted(series.glob("*.csv"))],
         ignore_index=True,
     )
+    # Расширенная сетка уже включает исходные варианты Projected BGE.
+    # Обе серии QSA используют один и тот же контроль Popularity.
+    for original, preferred in (
+        ("cf · Projected BGE", "cold_start · Projected BGE"),
+        ("qsa-search · Popularity", "qsa-default · Popularity"),
+    ):
+        if combined["model"].eq(preferred).any():
+            combined = combined.loc[combined["model"].ne(original)]
     combined.to_csv(directory / "best.csv", index=False)
     save_best_plot(combined, directory / "best.png", context=f"{target} {split} · {fmt}",
                    validation_source=f"{source} validation")
