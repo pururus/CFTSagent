@@ -8,15 +8,16 @@ from uuid import uuid4
 import pandas as pd
 
 from experiments.cf_experiment_data import (
-    API_FORMATS, SOURCES, TOOLBENCH, TOOLLENS, data_with_catalogues,
+    API_FORMATS, DATASETS, SOURCES, TABLES, TOOLBENCH, TOOLLENS, data_with_catalogues,
     load_experiment_inputs, select_splits, transfer_mappings,
 )
 from experiments.cf_experiment_resume import available_stage_path, load_validation_checkpoint, stage_paths
-from experiments.dataset_io import apply_api_mapping
+from experiments.dataset_io import CachedEncoder, apply_api_mapping
+from experiments.exp1_shared import EXP1_ROOT, publish_best
 from experiments.hyperparameter_search import build_grid, run_grid, run_hybrids, run_transfer
 from experiments.model_suite import resolve_device
 from experiments.search_plots import save_best_plot, save_search_plots
-from experiments.workflow import write_json
+from experiments.workflow import file_digest, write_json
 
 
 def _read_json(path):
@@ -39,6 +40,54 @@ def _validation_saved(path):
     except (OSError, ValueError):
         return False
     return isinstance(configs, dict) and bool(configs)
+
+
+def _cold_start_compatible(archive, checkpoint_key, hashes):
+    """Проверить канонические этапы архива, которые читает расширение CF."""
+    try:
+        for fmt in API_FORMATS:
+            for source in SOURCES:
+                scope = archive / fmt / source.name.replace(' ', '-')
+                protocol = _read_json(scope / 'protocol.json')
+                validation = scope / 'validation'
+                manifest = _read_json(validation / 'manifest.json')
+                if (protocol['source_tables']['hashes'] != hashes[fmt, source]
+                        or manifest['checkpoint_key'] != checkpoint_key
+                        or not (validation / 'best.csv').is_file()):
+                    return False
+                targets = {source: scope / 'in_domain/test'}
+                for target in DATASETS:
+                    if target != source:
+                        targets[target] = scope / 'transfer' / target.dataset / (target.group or 'test')
+                for target, path in targets.items():
+                    if (not (path / 'best.csv').is_file()
+                            or _read_json(path / 'data_source.json')['hashes'] != hashes[fmt, target]):
+                        return False
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    return True
+
+
+def cold_start_archive(root, weights, archive=None):
+    """Найти полный исходный запуск CF или построить его для cold start."""
+    if archive is not None:
+        return Path(archive).expanduser().resolve()
+    archives = EXP1_ROOT / 'cf'
+    candidates = [path.parent for path in sorted(archives.glob('*/summary.csv'), reverse=True)
+                  if _saved_summary(path) is not None]
+    if candidates:
+        checkpoint_key = CachedEncoder.checkpoint_key(weights)
+        hashes = {(fmt, dataset): {
+            table: file_digest(dataset.directory(root, fmt) / table) for table in TABLES
+        } for fmt in API_FORMATS for dataset in DATASETS}
+        for candidate in candidates:
+            if _cold_start_compatible(candidate, checkpoint_key, hashes):
+                return candidate
+    output, _ = run_cf_experiments(
+        root, weights=weights, output_root=archives,
+        cache_dir=Path(root) / 'output/embedding_cache',
+    )
+    return output
 
 
 def _completed_evaluation(directory, run, groups, plot_paths, provenance, expected):
@@ -116,6 +165,8 @@ def _run_source(source, datasets, provenance, mappings, trials, run, api_format,
         save_search_plots(validation, hybrids, available_stage_path(validation_plots),
                           context=f'{validation_source} · {api_format}',
                           semantic_model=hybrid_selection['bge_model'], validation_source=validation_source)
+    source_label = source.name.replace(' ', '-')
+    publish_best('cf', api_format, source_label, source_label, 'validation', validation['best'])
 
     def evaluate(locations, directory, *, same_source=False):
         group_locations, plot_paths = {}, {}
@@ -134,6 +185,9 @@ def _run_source(source, datasets, provenance, mappings, trials, run, api_format,
                         evaluation_split=f'{dataset_name} test', selection_split=validation_source)
         for candidate in stage_paths(directory, suffix='winners'):
             if _completed_evaluation(candidate, run, group_locations, plot_paths, provenance, expected):
+                for key, location in group_locations.items():
+                    best = pd.read_csv(candidate / key / 'best.csv')
+                    publish_best('cf', api_format, source_label, location.name.replace(' ', '-'), 'test', best)
                 print(f'Подхвачен test: {candidate}', flush=True)
                 return
         directory = available_stage_path(directory, suffix='winners')
@@ -163,6 +217,7 @@ def _run_source(source, datasets, provenance, mappings, trials, run, api_format,
                            validation_source=validation_source)
             write_json(directory / key / 'data_source.json',
                        {**provenance[location], 'best_plot': str(best_plot.relative_to(run))})
+            publish_best('cf', api_format, source_label, location.name.replace(' ', '-'), 'test', result['best'])
 
     evaluate((source,), run / 'in_domain', same_source=True)
     toolbench_targets = tuple(location for location in TOOLBENCH if location != source)
@@ -176,7 +231,7 @@ def _run_source(source, datasets, provenance, mappings, trials, run, api_format,
                 selected_methods=len(validation['best']), directory=str(run))
 
 
-def run_cf_experiments(root, *, weights, output_root, cache_dir, device='auto',
+def run_cf_experiments(root, *, weights, output_root=EXP1_ROOT / 'cf', cache_dir, device='auto',
                        seed=67, bootstrap_seed=68, numeric_mode='axis', verbose=True,
                        bge_batch_sizes=(32, 16), projected_bge_batch_sizes=(32, 16),
                        cf_batch_sizes=(128, 64), cf_encoder_batch_sizes=(32, 16), cf_factors=(16, 32, 64),

@@ -138,7 +138,7 @@ def save_best_plot(best, path, *, context, validation_source='ToolLens validatio
 def save_search_plots(result, hybrids, directory, *, context, semantic_model,
                       validation_source='ToolLens validation'):
     """Сохранить графики успешных trials, выбранных конфигураций и гибридов."""
-    directory.mkdir(parents=True)
+    directory.mkdir(parents=True, exist_ok=True)
     families = result['trials'].loc[lambda frame: frame['status'].eq('ok')]
     best = result['best']
     best_ids = best.set_index('model')['trial_id']
@@ -151,7 +151,7 @@ def save_search_plots(result, hybrids, directory, *, context, semantic_model,
     for model, frame in families.groupby('model', sort=False):
         if model == 'Popularity':
             continue
-        slug = model.lower().replace(' + ', ' ').replace(' ', '-')
+        slug = model.lower().replace('/', '-').replace(' + ', ' ').replace(' ', '-')
         configs = [_parameters(row) for row in frame.itertuples(index=False)]
         best_id = best_ids.get(model)
         save_k_plot(
